@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""End-to-end Playwright smoke test for softwear-lab/garment-shaping-calc."""
+"""End-to-end Playwright smoke & export test for softwear-lab/garment-shaping-calc."""
 
 import http.server
 import socketserver
@@ -29,7 +29,7 @@ def run_suite() -> int:
     try:
         with sync_playwright() as p:
             browser = p.chromium.launch(headless=True)
-            page = browser.new_page(viewport={"width": 1440, "height": 900})
+            page = browser.new_page(viewport={"width": 1440, "height": 900}, accept_downloads=True)
             page_errors = []
             page.on("pageerror", lambda err: page_errors.append(str(err)))
 
@@ -51,7 +51,42 @@ def run_suite() -> int:
             assert page.inner_text("#progress-badge").startswith("0 /")
             print("[PASS] Checkable RC progress persists across reload & resets cleanly")
 
-            # 3. Sloped Shoulder & Curved Armhole tabs + cm/sts unit switch
+            # 3. 2-Tab Help modal via '?' shortcut & Esc close
+            page.locator("body").click(position={"x": 10, "y": 10})
+            page.keyboard.press("?")
+            page.wait_for_timeout(120)
+            assert page.is_visible("#help-modal"), "'?' shortcut did not open Help modal"
+            page.click(".help-tab-btn[data-help-tab='tips']")
+            page.wait_for_timeout(100)
+            assert page.is_visible("#help-panel-tips"), "Shortcuts & Tips tab did not activate"
+            page.keyboard.press("Escape")
+            page.wait_for_timeout(100)
+            assert not page.is_visible("#help-modal"), "Esc did not close Help modal"
+            print("[PASS] 2-Tab Help Modal (? shortcut, Shortcuts & Tips tab, Esc close)")
+
+            # 4. Export options drawer: Markdown (.md), CSV (.csv), Diagram (.svg)
+            page.click("#export-options-details > summary")
+            page.wait_for_timeout(120)
+
+            with page.expect_download() as dl_md:
+                page.click("#btn-export-md")
+            md_text = Path(dl_md.value.path()).read_text(encoding="utf-8")
+            assert dl_md.value.suggested_filename.endswith(".md") and "- [ ] **RC " in md_text
+            print(f"[PASS] Markdown export ({dl_md.value.suggested_filename})")
+
+            with page.expect_download() as dl_csv:
+                page.click("#btn-export-csv")
+            csv_text = Path(dl_csv.value.path()).read_text(encoding="utf-8")
+            assert dl_csv.value.suggested_filename.endswith(".csv") and '"RC","Action","Needles"' in csv_text
+            print(f"[PASS] CSV export ({dl_csv.value.suggested_filename})")
+
+            with page.expect_download() as dl_svg:
+                page.click("#btn-export-svg")
+            svg_text = Path(dl_svg.value.path()).read_text(encoding="utf-8")
+            assert dl_svg.value.suggested_filename.endswith(".svg") and svg_text.startswith("<svg") and "</svg>" in svg_text
+            print(f"[PASS] SVG diagram export ({dl_svg.value.suggested_filename})")
+
+            # 5. Sloped Shoulder & Curved Armhole tabs + cm/sts unit switch
             page.click(".mode-tab[data-mode='shoulder']")
             page.wait_for_timeout(120)
             assert "H-turns" in page.inner_text("#bed-range-note")
@@ -70,7 +105,7 @@ def run_suite() -> int:
             page.wait_for_timeout(120)
             print("[PASS] cm <-> sts unit switcher")
 
-            # 4. EN / PL toggle & embedded mode (?embed=1) postMessage sync
+            # 6. EN / PL toggle & embedded mode (?embed=1) postMessage sync
             page.click("#lang-toggle-btn")
             page.wait_for_timeout(100)
             assert "Kopiuj" in page.inner_text("#btn-copy-schedule")
@@ -80,10 +115,11 @@ def run_suite() -> int:
 
             page.goto(f"http://127.0.0.1:{port}/index.html?embed=1", wait_until="networkidle")
             assert page.evaluate("() => document.documentElement.getAttribute('data-embed') === 'true'")
+            assert page.is_visible("#btn-help"), "Footer Help button should stay visible in embed mode"
             page.evaluate("() => window.postMessage({ type: 'lang-change', lang: 'pl' }, '*')")
             page.wait_for_timeout(100)
             assert "Kopiuj" in page.inner_text("#btn-copy-schedule")
-            print("[PASS] EN / PL bilingual & embedded hub postMessage sync")
+            print("[PASS] EN / PL bilingual, footer Help & embedded hub postMessage sync")
 
             if page_errors:
                 failures.append(f"Page errors: {page_errors}")

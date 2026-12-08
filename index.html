@@ -31,7 +31,7 @@
   </script>
 
   <link rel="stylesheet" href="tokens.css?v=1">
-  <link rel="stylesheet" href="style.css?v=1">
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
   <div class="app-container">
@@ -45,6 +45,9 @@
         <h1>garment-shaping-calc</h1>
         <div class="header-right-controls">
           <button type="button" class="lang-toggle-btn" id="lang-toggle-btn" aria-label="Switch language" title="Switch language (EN / PL)">EN</button>
+          <button type="button" class="icon-btn" id="btn-help-header" aria-label="Help &amp; Shortcuts (?)" title="Help &amp; Shortcuts (?)">
+            <svg class="sl-icon sl-icon-md" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </button>
           <button type="button" class="icon-btn theme-toggle-btn" id="theme-toggle-btn" aria-label="Switch theme" title="Switch theme">
             <svg class="sl-icon sl-icon-md" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
           </button>
@@ -61,7 +64,10 @@
           <!-- Shared Swatch Gauge Card -->
           <section class="sidebar-group">
             <div class="group-header-row">
-              <div class="group-heading" data-i18n="gaugeHeading">Swatch Gauge (10×10 cm)</div>
+              <div class="group-heading label-with-tip">
+                <span data-i18n="gaugeHeading">Swatch Gauge (10×10 cm)</span>
+                <span class="sl-tip" tabindex="0" data-tip-i18n="tipGauge" data-tip="Measure a washed/blocked tension swatch over 10×10 cm. Used to convert cm measurements into Brother needle counts & rows.">?</span>
+              </div>
               <div class="unit-switch" role="radiogroup" aria-label="Input units">
                 <button type="button" class="unit-btn active" data-unit="cm" id="unit-btn-cm">cm</button>
                 <button type="button" class="unit-btn" data-unit="sts" id="unit-btn-sts" data-i18n="unitSts">sts</button>
@@ -118,13 +124,19 @@
             </div>
             <label class="checkbox-row">
               <input type="checkbox" id="taper-both-sides" checked>
-              <span data-i18n="bothSides">Shape symmetrically on both sides</span>
+              <span class="label-with-tip">
+                <span data-i18n="bothSides">Shape symmetrically on both sides</span>
+                <span class="sl-tip" tabindex="0" data-tip-i18n="tipBothSides" data-tip="Increases/decreases 1 stitch at both left & right edges on each shaping row (2 sts/row). Uncheck for one-sided V-neck halves.">?</span>
+              </span>
             </label>
           </section>
 
           <!-- Panel B: Sloped Shoulder Inputs -->
           <section class="sidebar-group mode-panel hidden" id="panel-shoulder">
-            <div class="group-heading" data-i18n="shoulderInputs">Short-Row Sloped Shoulder (H Cam)</div>
+            <div class="group-heading label-with-tip">
+              <span data-i18n="shoulderInputs">Short-Row Sloped Shoulder (H Cam)</span>
+              <span class="sl-tip" tabindex="0" data-tip-i18n="tipHoldCam" data-tip="Set Brother carriage cam lever to H (Hold). Every 2 rows, push the next group of needles to E on the side opposite the carriage and wrap the first held needle.">?</span>
+            </div>
             <div class="two-col-inputs">
               <label class="num-field">
                 <span class="lbl-sh-w" data-i18n="shoulderWidthCm">Shoulder Width (cm)</span>
@@ -143,7 +155,10 @@
 
           <!-- Panel C: Curved Armhole / Neckline Inputs -->
           <section class="sidebar-group mode-panel hidden" id="panel-curve">
-            <div class="group-heading" data-i18n="curveInputs">Curved Armhole / Half-Neckline</div>
+            <div class="group-heading label-with-tip">
+              <span data-i18n="curveInputs">Curved Armhole / Half-Neckline</span>
+              <span class="sl-tip" tabindex="0" data-tip-i18n="tipCurve" data-tip="Quarter-ellipse shaping for one side of an armhole or half-neckline: initial ~30% base bind-off followed by smooth 2-row decreases.">?</span>
+            </div>
             <div class="two-col-inputs">
               <label class="num-field">
                 <span class="lbl-cv-w" data-i18n="curveWidthCm">Curve Width / side (cm)</span>
@@ -162,8 +177,28 @@
 
         </div>
 
-        <!-- Sticky Export Footer -->
+        <!-- Unified Sticky Export & Help Footer -->
         <footer class="sidebar-sticky-footer">
+          <details class="export-options-details" id="export-options-details">
+            <summary class="export-options-summary">
+              <span data-i18n="exportOptions">Export options</span>
+              <svg class="sl-icon sl-icon-sm summary-chevron" viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
+            </summary>
+            <div class="export-options-body">
+              <div class="export-utility-row">
+                <button type="button" class="btn btn-secondary btn-xs" id="btn-export-md" title="Download Markdown pattern notes (.md)">
+                  <span data-i18n="exportMd">Notes .MD</span>
+                </button>
+                <button type="button" class="btn btn-secondary btn-xs" id="btn-export-csv" title="Download RC schedule spreadsheet (.csv)">
+                  <span data-i18n="exportCsv">Table .CSV</span>
+                </button>
+                <button type="button" class="btn btn-secondary btn-xs" id="btn-export-svg" title="Download piece silhouette &amp; needle-bed diagram (.svg)">
+                  <span data-i18n="exportSvg">Diagram .SVG</span>
+                </button>
+              </div>
+            </div>
+          </details>
+
           <div class="export-row">
             <button type="button" class="btn btn-primary" id="btn-copy-schedule">
               <svg class="sl-icon sl-icon-sm" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
@@ -174,9 +209,16 @@
               <span data-i18n="printSheet">Print</span>
             </button>
           </div>
+
           <div class="sidebar-footer-meta">
-            <span id="bed-range-note">L31–0–R31 → L50–0–R50</span>
-            <span class="kh930-pill ok" id="kh930-pill">KH-930 OK</span>
+            <div class="footer-meta-left">
+              <span id="bed-range-note">L31–0–R31 → L50–0–R50</span>
+              <span class="kh930-pill ok" id="kh930-pill">KH-930 OK</span>
+            </div>
+            <button type="button" class="footer-help-btn" id="btn-help" title="Help &amp; Shortcuts (?)">
+              <svg class="sl-icon sl-icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              <span data-i18n="help">Help</span>
+            </button>
           </div>
         </footer>
       </aside>
@@ -228,11 +270,89 @@
     </main>
   </div>
 
+  <!-- 2-Tab Help & Shortcuts Modal -->
+  <div id="help-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="help-modal-title">
+    <div class="modal-content">
+      <div class="modal-header-row">
+        <h2 id="help-modal-title" data-i18n="helpTitle">Garment Shaping Calculator — Help</h2>
+        <button class="icon-btn modal-close" id="btn-close-modal" type="button" aria-label="Close modal">
+          <svg class="sl-icon sl-icon-md" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="help-tabs" role="tablist">
+        <button type="button" class="help-tab-btn active" data-help-tab="guide" role="tab" aria-selected="true" data-i18n="helpTabGuide">Guide</button>
+        <button type="button" class="help-tab-btn" data-help-tab="tips" role="tab" aria-selected="false" data-i18n="helpTabTips">Shortcuts &amp; Tips</button>
+      </div>
+
+      <div class="modal-body help-panel" id="help-panel-guide">
+        <div class="help-step">
+          <span class="help-num">1</span>
+          <div class="help-text">
+            <h3 data-i18n="helpS1Title">Enter Your Swatch Gauge</h3>
+            <p data-i18n-html="helpS1Body">Input <strong>Sts / 10cm</strong> and <strong>Rows / 10cm</strong> from a blocked tension swatch. Toggle between <code>cm</code> and <code>sts</code> units at any time — values convert automatically.</p>
+          </div>
+        </div>
+        <div class="help-step">
+          <span class="help-num">2</span>
+          <div class="help-text">
+            <h3 data-i18n="helpS2Title">Choose Shaping Mode</h3>
+            <p data-i18n-html="helpS2Body">Pick <strong>Taper</strong> (sleeves, waist, raglan, V-neck), <strong>Shoulder</strong> (Brother short-row Holding <code>H</code> cam), or <strong>Curve</strong> (stepped armhole / half-neckline).</p>
+          </div>
+        </div>
+        <div class="help-step">
+          <span class="help-num">3</span>
+          <div class="help-text">
+            <h3 data-i18n="helpS3Title">Track Rows at the Machine</h3>
+            <p data-i18n-html="helpS3Body">Click any row in the <strong>Brother Row Counter (RC) Schedule</strong> to check it off as you knit. Checkmarks auto-save locally in your browser.</p>
+          </div>
+        </div>
+        <div class="help-step">
+          <span class="help-num">4</span>
+          <div class="help-text">
+            <h3 data-i18n="helpS4Title">Copy, Print, or Export Notes</h3>
+            <p data-i18n-html="helpS4Body">Use <strong>Copy Schedule</strong> or <strong>Print</strong> for a clean workshop sheet, or expand <strong>Export options</strong> to download <strong>Notes .MD</strong>, <strong>Table .CSV</strong>, or the <strong>Diagram .SVG</strong>.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-body help-panel hidden" id="help-panel-tips">
+        <div class="help-section">
+          <h3 data-i18n="helpShortcutsHeading">Keyboard Shortcuts</h3>
+          <table class="shortcut-table">
+            <tbody>
+              <tr><td><kbd>?</kbd></td><td data-i18n="scHelp">Open or close this Help modal</td></tr>
+              <tr><td><kbd>Esc</kbd></td><td data-i18n="scEsc">Close Help modal</td></tr>
+              <tr><td><kbd>1</kbd> / <kbd>2</kbd> / <kbd>3</kbd></td><td data-i18n="scModes">Switch between Taper, Shoulder &amp; Curve tabs</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="help-section">
+          <h3 data-i18n="helpMachineHeading">Brother KH-930 / KR-850 Tips</h3>
+          <ul class="help-list">
+            <li data-i18n-html="tipMachine1"><strong>Centered Needle Bed:</strong> Needles are listed symmetrically around <code>0</code> (e.g. <code>L31–0–R31</code>) so piece tension stays balanced across the KH-930 200-needle bed.</li>
+            <li data-i18n-html="tipMachine2"><strong>Short-Row Wrapping:</strong> On Holding (<code>H</code>) cam turns, always bring needles to <code>E</code> on the side <em>opposite</em> the carriage and wrap the yarn under the first held needle to avoid holes.</li>
+            <li data-i18n-html="tipMachine3"><strong>Full-Fashioned Decreases:</strong> Transfer 2–3 edge stitches inward with a multi-prong tool for neat selvedge seams.</li>
+          </ul>
+        </div>
+
+        <div class="help-section">
+          <h3 data-i18n="helpFaqHeading">Troubleshooting</h3>
+          <ul class="help-list">
+            <li data-i18n-html="faq1"><strong>Steep taper note:</strong> If shaping requires &gt;1 stitch per row on an edge, switch to the <strong>Curve</strong> tab for stepped bind-offs instead of single-stitch transfers.</li>
+            <li data-i18n-html="faq2"><strong>Over 200 needles warning:</strong> Your piece exceeds the KH-930 bed width — knit in two panels or use a slightly finer tension dial.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast -->
   <div class="sl-toast" id="toast" data-type="success" role="status" aria-live="polite">
     <span class="toast-message"></span>
   </div>
 
-  <script src="app.js?v=1"></script>
+  <script src="app.js?v=2"></script>
 </body>
 </html>

@@ -38,8 +38,13 @@
       curveHeightCm: 'Curve Height (cm)',
       curveWidthSts: 'Curve Stitches / side',
       curveHeightRows: 'Curve Rows',
+      exportOptions: 'Export options',
+      exportMd: 'Notes .MD',
+      exportCsv: 'Table .CSV',
+      exportSvg: 'Diagram .SVG',
       copySchedule: 'Copy Schedule',
       printSheet: 'Print',
+      help: 'Help',
       diagramTitle: 'Piece Silhouette & Brother KH-930 Needle Bed',
       scheduleTitle: 'Brother Row Counter (RC) Schedule',
       resetProgress: 'Reset Checks',
@@ -63,8 +68,35 @@
       curveBind: 'Bind off / hold {n} sts',
       curveDec: 'Decrease 1 st',
       toastCopied: 'Schedule copied to clipboard',
+      toastDownloaded: 'Downloaded ',
       shoulderSummary: '{sts} sts · {rows} rows ({turns} turns)',
-      curveSummary: '{sts} sts/side · {rows} rows ({steps} steps)'
+      curveSummary: '{sts} sts/side · {rows} rows ({steps} steps)',
+      tipGauge: 'Measure a washed/blocked tension swatch over 10×10 cm. Used to convert cm measurements into Brother needle counts & rows.',
+      tipBothSides: 'Increases/decreases 1 stitch at both left & right edges on each shaping row (2 sts/row). Uncheck for one-sided V-neck halves.',
+      tipHoldCam: 'Set Brother carriage cam lever to H (Hold). Every 2 rows, push the next group of needles to E on the side opposite the carriage and wrap the first held needle.',
+      tipCurve: 'Quarter-ellipse shaping for one side of an armhole or half-neckline: initial ~30% base bind-off followed by smooth 2-row decreases.',
+      helpTitle: 'Garment Shaping Calculator — Help',
+      helpTabGuide: 'Guide',
+      helpTabTips: 'Shortcuts & Tips',
+      helpS1Title: 'Enter Your Swatch Gauge',
+      helpS1Body: 'Input <strong>Sts / 10cm</strong> and <strong>Rows / 10cm</strong> from a blocked tension swatch. Toggle between <code>cm</code> and <code>sts</code> units at any time — values convert automatically.',
+      helpS2Title: 'Choose Shaping Mode',
+      helpS2Body: 'Pick <strong>Taper</strong> (sleeves, waist, raglan, V-neck), <strong>Shoulder</strong> (Brother short-row Holding <code>H</code> cam), or <strong>Curve</strong> (stepped armhole / half-neckline).',
+      helpS3Title: 'Track Rows at the Machine',
+      helpS3Body: 'Click any row in the <strong>Brother Row Counter (RC) Schedule</strong> to check it off as you knit. Checkmarks auto-save locally in your browser.',
+      helpS4Title: 'Copy, Print, or Export Notes',
+      helpS4Body: 'Use <strong>Copy Schedule</strong> or <strong>Print</strong> for a clean workshop sheet, or expand <strong>Export options</strong> to download <strong>Notes .MD</strong>, <strong>Table .CSV</strong>, or the <strong>Diagram .SVG</strong>.',
+      helpShortcutsHeading: 'Keyboard Shortcuts',
+      scHelp: 'Open or close this Help modal',
+      scEsc: 'Close Help modal',
+      scModes: 'Switch between Taper, Shoulder & Curve tabs',
+      helpMachineHeading: 'Brother KH-930 / KR-850 Tips',
+      tipMachine1: '<strong>Centered Needle Bed:</strong> Needles are listed symmetrically around <code>0</code> (e.g. <code>L31–0–R31</code>) so piece tension stays balanced across the KH-930 200-needle bed.',
+      tipMachine2: '<strong>Short-Row Wrapping:</strong> On Holding (<code>H</code>) cam turns, always bring needles to <code>E</code> on the side <em>opposite</em> the carriage and wrap the yarn under the first held needle to avoid holes.',
+      tipMachine3: '<strong>Full-Fashioned Decreases:</strong> Transfer 2–3 edge stitches inward with a multi-prong tool for neat selvedge seams.',
+      helpFaqHeading: 'Troubleshooting',
+      faq1: '<strong>Steep taper note:</strong> If shaping requires &gt;1 stitch per row on an edge, switch to the <strong>Curve</strong> tab for stepped bind-offs instead of single-stitch transfers.',
+      faq2: '<strong>Over 200 needles warning:</strong> Your piece exceeds the KH-930 bed width — knit in two panels or use a slightly finer tension dial.'
     },
     pl: {
       gaugeHeading: 'Próbka Ściegu (10×10 cm)',
@@ -94,8 +126,13 @@
       curveHeightCm: 'Wysokość podkroju (cm)',
       curveWidthSts: 'Oczka podkroju / str.',
       curveHeightRows: 'Rzędy podkroju',
+      exportOptions: 'Opcje eksportu',
+      exportMd: 'Notatki .MD',
+      exportCsv: 'Tabela .CSV',
+      exportSvg: 'Schemat .SVG',
       copySchedule: 'Kopiuj Harmonogram',
       printSheet: 'Drukuj',
+      help: 'Pomoc',
       diagramTitle: 'Sylwetka Wykroju i Łoże Igłowe Brother KH-930',
       scheduleTitle: 'Harmonogram Licznika Rzędów (RC)',
       resetProgress: 'Wyczyść',
@@ -119,8 +156,35 @@
       curveBind: 'Zamknij / wysuń {n} ocz.',
       curveDec: 'Odejmij 1 oczko',
       toastCopied: 'Skopiowano harmonogram do schowka',
+      toastDownloaded: 'Pobrano ',
       shoulderSummary: '{sts} ocz. · {rows} rz. ({turns} skróceń)',
-      curveSummary: '{sts} ocz./str. · {rows} rz. ({steps} kroków)'
+      curveSummary: '{sts} ocz./str. · {rows} rz. ({steps} kroków)',
+      tipGauge: 'Zmierz wypraną i zblokowaną próbkę 10×10 cm. Służy do przeliczania wymiarów cm na igły i rzędy Brother.',
+      tipBothSides: 'Dodaje/odejmuje po 1 oczku na lewej i prawej krawędzi w każdym rzędzie modelowania (2 ocz./rz.). Odznacz dla połówki dekoltu V.',
+      tipHoldCam: 'Ustaw dźwignię sanek Brother na H (Hold). Co 2 rzędy wysuwaj kolejną grupę igieł do pozycji E po stronie przeciwnej do sanek i owijaj pierwszą igłę.',
+      tipCurve: 'Ćwierć-elipsa dla jednej strony podkroju pachy lub dekoltu: początkowe zamknięcie ~30% podstawy, a potem płynne ujmowanie co 2 rzędy.',
+      helpTitle: 'Kalkulator Wykrojów — Pomoc',
+      helpTabGuide: 'Instrukcja',
+      helpTabTips: 'Skróty i Wskazówki',
+      helpS1Title: 'Podaj Próbkę Ściegu',
+      helpS1Body: 'Wpisz <strong>Oczka / 10cm</strong> i <strong>Rzędy / 10cm</strong> z zblokowanej próbki. Możesz w każdej chwili przełączać jednostki <code>cm</code> / <code>ocz.</code>.',
+      helpS2Title: 'Wybierz Tryb Modelowania',
+      helpS2Body: 'Wybierz <strong>Skos / Rękaw</strong> (rękawy, talia, reglan), <strong>Ramię</strong> (rzędy skrócone <code>H</code>) lub <strong>Pacha / Dekolt</strong> (łuk podkroju).',
+      helpS3Title: 'Odznaczaj Rzędy przy Maszynie',
+      helpS3Body: 'Kliknij dowolny wiersz w <strong>Harmonogramie RC</strong>, aby go odhaczyć podczas dziania. Postęp zapisuje się automatycznie lokalnie.',
+      helpS4Title: 'Kopiuj, Drukuj lub Eksportuj',
+      helpS4Body: 'Użyj <strong>Kopiuj Harmonogram</strong> lub <strong>Drukuj</strong>, albo rozwiń <strong>Opcje eksportu</strong>, aby pobrać <strong>Notatki .MD</strong>, <strong>Tabelę .CSV</strong> lub <strong>Schemat .SVG</strong>.',
+      helpShortcutsHeading: 'Skróty Klawiszowe',
+      scHelp: 'Otwórz lub zamknij okno Pomocy',
+      scEsc: 'Zamknij okno Pomocy',
+      scModes: 'Przełączaj zakładki Skos / Ramię / Pacha',
+      helpMachineHeading: 'Wskazówki Brother KH-930 / KR-850',
+      tipMachine1: '<strong>Wyśrodkowanie na łożu:</strong> Igły są liczone symetrycznie wokół <code>0</code> (np. <code>L31–0–R31</code>), co zapewnia równe obciążenie łoża KH-930.',
+      tipMachine2: '<strong>Owijanie w rzędach skróconych:</strong> Na pozycji <code>H</code> zawsze wysuwaj igły do <code>E</code> po stronie przeciwnej do sanek i owijaj pierwszą igłę, aby uniknąć dziurek.',
+      tipMachine3: '<strong>Zamykanie ozdobne:</strong> Przenoś 2–3 skrajne oczka do środka wielooczkowym przenośnikiem dla estetycznych szwów.',
+      helpFaqHeading: 'Rozwiązywanie Problemów',
+      faq1: '<strong>Ostry skos:</strong> Gdy modelowanie wymaga &gt;1 oczka na rząd po jednej stronie, przełącz na zakładkę <strong>Pacha / Dekolt</strong>.',
+      faq2: '<strong>Ponad 200 igieł:</strong> Szerokość przekracza łoże KH-930 — podziel element na dwie części lub użyj ciaśniejszej gęstości.'
     }
   };
 
@@ -163,7 +227,6 @@
     return `L${left}–0–R${right}`;
   }
 
-  // Exact Bresenham-like shaping distribution from garment_shaping.py
   function distributeShaping(totalSteps, totalRows, startRow) {
     if (totalSteps <= 0 || totalRows <= 0) return [];
     const base = Math.floor(totalRows / totalSteps);
@@ -365,10 +428,8 @@
     };
   }
 
-  function renderDiagramSvg(res) {
-    const stage = document.getElementById('svg-stage');
-    if (!stage) return;
-    const isLight = currentTheme === 'light';
+  function buildDiagramSvgString(res, forceLight = false) {
+    const isLight = forceLight ? true : (currentTheme === 'light');
     const strokeAccent = isLight ? '#d9487b' : '#f472b6';
     const fillSoft = isLight ? 'rgba(217, 72, 123, 0.14)' : 'rgba(244, 114, 182, 0.14)';
     const textCol = isLight ? '#3d3038' : '#d6c8d2';
@@ -381,13 +442,15 @@
     const topY = 26;
     const botY = 156;
     const bedY = 178;
-    const bedHalfW = 310; // represents 100 needles per side (L100 .. 0 .. R100)
+    const bedHalfW = 310;
 
     const parts = [
-      `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Garment shaping silhouette and Brother needle bed">`
+      `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Garment shaping silhouette and Brother needle bed">`
     ];
+    if (forceLight) {
+      parts.push(`<rect width="100%" height="100%" fill="#ffffff"/>`);
+    }
 
-    // Brother KH-930 Needle Bed Ruler (L100 .. 0 .. R100)
     parts.push(`<rect x="${cx - bedHalfW}" y="${bedY}" width="${bedHalfW * 2}" height="12" rx="3" fill="${rulerBg}" stroke="${dimCol}" stroke-width="0.8"/>`);
     for (let n = -100; n <= 100; n += 10) {
       const x = cx + (n / 100) * bedHalfW;
@@ -399,7 +462,6 @@
       }
     }
 
-    // Center axis line
     parts.push(`<line x1="${cx}" y1="${topY - 8}" x2="${cx}" y2="${bedY}" stroke="${dimCol}" stroke-dasharray="3 3" stroke-width="0.9"/>`);
 
     if (res.mode === 'taper') {
@@ -408,7 +470,6 @@
       const wEnd = Math.min(bedHalfW, (res.endSts / 2) * scale);
       const poly = `${(cx - wStart).toFixed(1)},${botY} ${(cx + wStart).toFixed(1)},${botY} ${(cx + wEnd).toFixed(1)},${topY} ${(cx - wEnd).toFixed(1)},${topY}`;
       parts.push(`<polygon points="${poly}" fill="${fillSoft}" stroke="${strokeAccent}" stroke-width="2"/>`);
-      // Highlight active cast-on range on needle bed
       parts.push(`<rect x="${(cx - Math.max(wStart, wEnd)).toFixed(1)}" y="${bedY + 2}" width="${(Math.max(wStart, wEnd) * 2).toFixed(1)}" height="8" rx="2" fill="${strokeAccent}" opacity="0.45"/>`);
       parts.push(`<text x="${cx}" y="${topY - 8}" fill="${textCol}" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" text-anchor="middle">${res.endSts} sts (${formatNeedles(res.endSts)})</text>`);
       parts.push(`<text x="${cx}" y="${botY + 14}" fill="${textCol}" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle">${res.startSts} sts (${formatNeedles(res.startSts)})</text>`);
@@ -419,7 +480,6 @@
       const x1 = cx + boxW / 2;
       const baseTop = topY + 14;
       const dropY = botY - 16;
-      // Draw stepped short-row wedge
       const pts = [`${x0},${botY}`, `${x1},${botY}`, `${x1},${baseTop}`];
       let accSts = 0;
       for (let i = 0; i < res.groups.length; i++) {
@@ -434,11 +494,9 @@
       parts.push(`<text x="${cx}" y="${topY - 4}" fill="${textCol}" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" text-anchor="middle">${res.shoulderSts} sts · ${res.passes} short-row turns (H cam)</text>`);
       parts.push(`<text x="${x1 + 12}" y="${(baseTop + dropY) / 2 + 4}" fill="${dimCol}" font-family="JetBrains Mono, monospace" font-size="11">${res.slopeRows} rows</text>`);
     } else {
-      // Curved armhole / neckline stepped silhouette
       const boxW = 240;
       const x0 = cx - boxW / 2;
       const x1 = cx + boxW / 2;
-      const pts = [`${x0},${botY}`, `${x1},${botY}`, `${x1},${topY}`];
       let removed = 0;
       const stepPoints = [];
       for (const st of res.steps) {
@@ -455,7 +513,12 @@
     }
 
     parts.push('</svg>');
-    stage.innerHTML = parts.join('');
+    return parts.join('');
+  }
+
+  function renderDiagramSvg(res) {
+    const stage = document.getElementById('svg-stage');
+    if (stage) stage.innerHTML = buildDiagramSvgString(res, false);
   }
 
   function renderScheduleTable(res) {
@@ -463,10 +526,8 @@
     if (!tbody) return;
     tbody.innerHTML = '';
 
-    let doneCount = 0;
     for (const row of res.rows) {
       const isDone = Boolean(checkedMap[row.key]);
-      if (isDone) doneCount++;
       const tr = document.createElement('tr');
       if (isDone) tr.classList.add('done');
 
@@ -579,6 +640,14 @@
       const k = el.getAttribute('data-i18n');
       if (k) el.textContent = t(k);
     });
+    document.querySelectorAll('[data-i18n-html]').forEach(el => {
+      const k = el.getAttribute('data-i18n-html');
+      if (k) el.innerHTML = t(k);
+    });
+    document.querySelectorAll('[data-tip-i18n]').forEach(el => {
+      const k = el.getAttribute('data-tip-i18n');
+      if (k) el.setAttribute('data-tip', t(k));
+    });
     const langBtn = document.getElementById('lang-toggle-btn');
     if (langBtn) langBtn.textContent = currentLang.toUpperCase();
     updateUnitLabels();
@@ -619,23 +688,87 @@
     toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
   }
 
-  function buildPlainTextSchedule() {
+  function buildMarkdownSchedule() {
     if (!lastResult) return '';
     const g = getGauge();
     const lines = [
-      `Brother KH-930 / KR-850 Garment Shaping Schedule (${lastResult.mode.toUpperCase()})`,
-      `Gauge: ${g.sts10} sts x ${g.rows10} rows / 10cm (Aspect ${g.aspect.toFixed(2)})`,
-      `Summary: ${lastResult.subtitle}`,
+      `# Brother KH-930 / KR-850 Garment Shaping Schedule (${lastResult.mode.toUpperCase()})`,
+      '',
+      `- **Swatch Gauge:** ${g.sts10} sts × ${g.rows10} rows / 10 cm (Aspect ${g.aspect.toFixed(2)})`,
+      `- **Summary:** ${lastResult.subtitle}`,
+      `- **Needle Bed:** ${lastResult.bedRange}`,
+      '',
+      '## Row Counter (RC) Checklist',
       ''
     ];
     for (const r of lastResult.rows) {
-      const mark = checkedMap[r.key] ? '[x]' : '[ ]';
-      lines.push(`${mark} RC ${String(r.rc).padStart(3, '0')} | ${r.action} | ${r.needles} | ${r.totalSts} sts`);
+      const mark = checkedMap[r.key] ? 'x' : ' ';
+      lines.push(`- [${mark}] **RC ${String(r.rc).padStart(3, '0')}** — ${r.action} · \`${r.needles}\` (${r.totalSts} sts)`);
     }
-    return lines.join('\n');
+    return lines.join('\n') + '\n';
+  }
+
+  function buildCsvSchedule() {
+    if (!lastResult) return '';
+    const esc = (v) => `"${String(v).replaceAll('"', '""')}"`;
+    const rows = [['RC', 'Action', 'Needles', 'TotalSts', 'Done'].map(esc).join(',')];
+    for (const r of lastResult.rows) {
+      rows.push([
+        `RC ${String(r.rc).padStart(3, '0')}`,
+        r.action,
+        r.needles,
+        r.totalSts,
+        checkedMap[r.key] ? 'true' : 'false'
+      ].map(esc).join(','));
+    }
+    return rows.join('\n') + '\n';
+  }
+
+  function downloadBlob(content, mime, filename) {
+    const blob = new Blob([content], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.download = filename;
+    a.href = url;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showToast(t('toastDownloaded') + filename);
+  }
+
+  function setupHelpModal() {
+    const modal = document.getElementById('help-modal');
+    if (!modal) return null;
+    const openModal = () => modal.classList.remove('hidden');
+    const closeModal = () => modal.classList.add('hidden');
+    const toggleModal = () => modal.classList.toggle('hidden');
+
+    ['btn-help', 'btn-help-header'].forEach(id => {
+      const btn = document.getElementById(id);
+      if (btn) btn.addEventListener('click', openModal);
+    });
+    const closeBtn = document.getElementById('btn-close-modal');
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+
+    modal.querySelectorAll('.help-tab-btn').forEach(tabBtn => {
+      tabBtn.addEventListener('click', () => {
+        const target = tabBtn.getAttribute('data-help-tab');
+        modal.querySelectorAll('.help-tab-btn').forEach(b => {
+          const on = b === tabBtn;
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        modal.querySelectorAll('.help-panel').forEach(panel => {
+          panel.classList.toggle('hidden', panel.id !== `help-panel-${target}`);
+        });
+      });
+    });
+
+    return { openModal, closeModal, toggleModal, isOpen: () => !modal.classList.contains('hidden') };
   }
 
   document.addEventListener('DOMContentLoaded', () => {
+    const helpCtrl = setupHelpModal();
     loadProgress();
     applyTheme(currentTheme);
 
@@ -650,7 +783,19 @@
     const langBtn = document.getElementById('lang-toggle-btn');
     if (langBtn) langBtn.addEventListener('click', () => applyLanguage(currentLang === 'pl' ? 'en' : 'pl', true));
 
-    // Unit switcher (converts values proportionally when switching between cm and sts/rows)
+    const selectMode = (mode) => {
+      activeMode = mode;
+      document.querySelectorAll('.mode-tab').forEach(b => {
+        const on = b.getAttribute('data-mode') === mode;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      document.querySelectorAll('.mode-panel').forEach(panel => {
+        panel.classList.toggle('hidden', panel.id !== `panel-${activeMode}`);
+      });
+      recalculate();
+    };
+
     document.querySelectorAll('.unit-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         const nextUnit = btn.getAttribute('data-unit');
@@ -677,23 +822,10 @@
       });
     });
 
-    // Mode tabs
     document.querySelectorAll('.mode-tab').forEach(btn => {
-      btn.addEventListener('click', () => {
-        activeMode = btn.getAttribute('data-mode');
-        document.querySelectorAll('.mode-tab').forEach(b => {
-          const on = b === btn;
-          b.classList.toggle('active', on);
-          b.setAttribute('aria-selected', on ? 'true' : 'false');
-        });
-        document.querySelectorAll('.mode-panel').forEach(panel => {
-          panel.classList.toggle('hidden', panel.id !== `panel-${activeMode}`);
-        });
-        recalculate();
-      });
+      btn.addEventListener('click', () => selectMode(btn.getAttribute('data-mode')));
     });
 
-    // All numeric & checkbox inputs trigger instant recalculation
     [
       'gauge-sts', 'gauge-rows',
       'taper-start', 'taper-end', 'taper-length', 'taper-start-rc',
@@ -712,8 +844,29 @@
       renderScheduleTable(lastResult);
     });
 
+    // Global keyboard shortcuts (?, Esc, 1/2/3)
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && helpCtrl && helpCtrl.isOpen()) {
+        helpCtrl.closeModal();
+        return;
+      }
+      const tag = document.activeElement ? document.activeElement.tagName : '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      if (e.key === '?') {
+        e.preventDefault();
+        if (helpCtrl) helpCtrl.toggleModal();
+      } else if (e.key === '1') {
+        selectMode('taper');
+      } else if (e.key === '2') {
+        selectMode('shoulder');
+      } else if (e.key === '3') {
+        selectMode('curve');
+      }
+    });
+
+    // Exports
     document.getElementById('btn-copy-schedule').addEventListener('click', () => {
-      const text = buildPlainTextSchedule();
+      const text = buildMarkdownSchedule();
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(() => showToast(t('toastCopied'))).catch(() => showToast(t('toastCopied')));
       } else {
@@ -722,6 +875,22 @@
     });
 
     document.getElementById('btn-print-schedule').addEventListener('click', () => window.print());
+
+    document.getElementById('btn-export-md').addEventListener('click', () => {
+      if (!lastResult) return;
+      downloadBlob(buildMarkdownSchedule(), 'text/markdown;charset=utf-8', `shaping_${lastResult.mode}_schedule.md`);
+    });
+
+    document.getElementById('btn-export-csv').addEventListener('click', () => {
+      if (!lastResult) return;
+      downloadBlob(buildCsvSchedule(), 'text/csv;charset=utf-8', `shaping_${lastResult.mode}_schedule.csv`);
+    });
+
+    document.getElementById('btn-export-svg').addEventListener('click', () => {
+      if (!lastResult) return;
+      const svg = buildDiagramSvgString(lastResult, true);
+      downloadBlob(svg, 'image/svg+xml;charset=utf-8', `shaping_${lastResult.mode}_diagram.svg`);
+    });
 
     applyLanguage(savedLang, false);
   });

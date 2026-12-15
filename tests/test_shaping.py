@@ -138,13 +138,15 @@ def run_suite() -> int:
             page.wait_for_timeout(100)
             assert "Copy" in page.inner_text("#btn-copy-schedule")
 
-            page.goto(f"http://127.0.0.1:{port}/index.html?embed=1", wait_until="networkidle")
+            page.goto(f"http://127.0.0.1:{port}/index.html?mode=sock&embed=1", wait_until="networkidle")
             assert page.evaluate("() => document.documentElement.getAttribute('data-embed') === 'true'")
+            assert page.locator(".mode-tab[data-mode='sock']").evaluate("el => el.classList.contains('active')"), "?mode=sock should activate Sock tab on load"
+            assert page.is_visible("#panel-sock"), "?mode=sock should show Sock panel on load"
             assert page.is_visible("#btn-help"), "Footer Help button should stay visible in embed mode"
             page.evaluate("() => window.postMessage({ type: 'lang-change', lang: 'pl' }, '*')")
             page.wait_for_timeout(100)
             assert "Kopiuj" in page.inner_text("#btn-copy-schedule")
-            print("[PASS] EN / PL bilingual, footer Help & embedded hub postMessage sync")
+            print("[PASS] EN / PL bilingual, ?mode=sock deep link, footer Help & embedded hub postMessage sync")
 
             if page_errors:
                 failures.append(f"Page errors: {page_errors}")

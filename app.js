@@ -1154,6 +1154,13 @@
       downloadBlob(svg, 'image/svg+xml;charset=utf-8', `shaping_${lastResult.mode}_diagram.svg`);
     });
 
+    let initialMode = null;
+    try {
+      const m = (new URLSearchParams(window.location.search).get('mode') || '').toLowerCase();
+      if (['taper', 'shoulder', 'curve', 'sock'].includes(m)) initialMode = m;
+    } catch (e) {}
+
     applyLanguage(savedLang, false);
+    if (initialMode) selectMode(initialMode);
   });
 })();

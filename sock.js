@@ -81,7 +81,7 @@
     const footLen = o.footLengthCm ? o.footLengthCm : base[0];
     const footCirc = o.footCircCm ? o.footCircCm : base[1];
     const heelSide = o.heelSide === 'right' ? 'right' : 'left';
-    const startFrom = o.startFrom === 'heel' ? 'heel' : 'cuff';
+    const startFrom = o.startFrom === 'toe' ? 'toe' : 'cuff';
     const stsCm = o.sts10 / 10;
     const rowsCm = o.rows10 / 10;
 
@@ -104,25 +104,24 @@
 
     const steps = [];
     let rc = 0;
-    if (startFrom === 'heel') {
+    if (startFrom === 'toe') {
       steps.push({ section: 'cast-on', rc, kind: 'caston_all', needles: bed, working: n });
-      steps.push({ section: 'heel', rc, kind: 'holdhalf', needles: instepRange, working: half });
-      steps.push(...shortRowSteps('heel', rc, heelSide, half, k));
+      steps.push({ section: 'toe', rc, kind: 'holdhalf', needles: instepRange, working: half });
+      steps.push(...shortRowSteps('toe', rc, heelSide, half, k));
       rc += shortRows;
       steps.push({ section: 'foot', rc, kind: 'releasehalf', needles: instepRange, working: n });
       steps.push({ section: 'foot', rc, kind: 'knit', rows: footRows, tension: 'T6', working: n });
       rc += footRows;
-      steps.push({ section: 'toe', rc, kind: 'holdhalf', needles: instepRange, working: half });
-      steps.push(...shortRowSteps('toe', rc, heelSide, half, k));
+      steps.push({ section: 'heel', rc, kind: 'holdhalf', needles: instepRange, working: half });
+      steps.push(...shortRowSteps('heel', rc, heelSide, half, k));
       rc += shortRows;
-      steps.push({ section: 'finish', rc, kind: 'waste', rows: WASTE_ROWS, working: n });
-      steps.push({ section: 'finish', rc, kind: 'graft', needles: `${soleRange} ↔ ${instepRange}`, working: half });
-      steps.push({ section: 'leg', rc, kind: 'rehang', needles: bed, working: n });
+      steps.push({ section: 'leg', rc, kind: 'releasehalf', needles: instepRange, working: n });
       steps.push({ section: 'leg', rc, kind: 'knit', rows: legRows, tension: 'T6', working: n });
       rc += legRows;
       steps.push({ section: 'cuff', rc, kind: 'knit', rows: cuffRows, tension: 'T3', working: n });
       rc += cuffRows;
       steps.push({ section: 'cuff', rc, kind: 'tophem', working: n });
+      steps.push({ section: 'finish', rc, kind: 'graft_start', needles: `${soleRange} ↔ ${instepRange}`, working: half });
       steps.push({ section: 'finish', rc, kind: 'seam_simple', working: n });
     } else {
       steps.push({ section: 'cast-on', rc, kind: 'caston', needles: bed, working: half });

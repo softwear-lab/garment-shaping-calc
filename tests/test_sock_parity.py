@@ -16,9 +16,9 @@ DEFAULT_CLI = REPO_ROOT.parent / "machine-knitting-workspace" / "tools" / "garme
 
 CASES = [
     dict(sts10=32, rows10=44, euSize="39-40", heelSide="left"),
-    dict(sts10=32, rows10=44, euSize="39-40", heelSide="left", startFrom="heel"),
+    dict(sts10=32, rows10=44, euSize="39-40", heelSide="left", startFrom="toe"),
     dict(sts10=28, rows10=40, euSize="37-38", heelSide="left"),
-    dict(sts10=36, rows10=50, euSize="41-42", heelSide="right", startFrom="heel"),
+    dict(sts10=36, rows10=50, euSize="41-42", heelSide="right", startFrom="toe"),
     dict(sts10=30, rows10=42, euSize="45-46", heelSide="right", easePct=10, legCm=20, cuffCm=4),
     dict(sts10=26, rows10=36, euSize="35-36", footLengthCm=23.2, footCircCm=21.0),
 ]

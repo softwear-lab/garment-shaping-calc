@@ -16,8 +16,9 @@ DEFAULT_CLI = REPO_ROOT.parent / "machine-knitting-workspace" / "tools" / "garme
 
 CASES = [
     dict(sts10=32, rows10=44, euSize="39-40", heelSide="left"),
+    dict(sts10=32, rows10=44, euSize="39-40", heelSide="left", startFrom="heel"),
     dict(sts10=28, rows10=40, euSize="37-38", heelSide="left"),
-    dict(sts10=36, rows10=50, euSize="41-42", heelSide="right"),
+    dict(sts10=36, rows10=50, euSize="41-42", heelSide="right", startFrom="heel"),
     dict(sts10=30, rows10=42, euSize="45-46", heelSide="right", easePct=10, legCm=20, cuffCm=4),
     dict(sts10=26, rows10=36, euSize="35-36", footLengthCm=23.2, footCircCm=21.0),
 ]
@@ -46,7 +47,8 @@ def main() -> int:
         pp = mod.compute_sock_plan(case["sts10"], case["rows10"], case.get("euSize"),
                                    case.get("footLengthCm"), case.get("footCircCm"),
                                    case.get("easePct", 13.0), case.get("legCm", 15.0),
-                                   case.get("cuffCm", 3.0), case.get("heelSide", "left"))
+                                   case.get("cuffCm", 3.0), case.get("heelSide", "left"),
+                                   case.get("startFrom", "cuff"))
         # Normalise numbers (Python floats vs JS ints) through JSON round-trip with float coercion.
         norm = lambda d: json.loads(json.dumps(d), parse_int=float)
         if norm(pp) != norm(jp):

@@ -120,7 +120,15 @@ def run_suite() -> int:
                 page.click("#btn-export-md")
             sock_md = Path(dl_sock_md.value.path()).read_text(encoding="utf-8")
             assert dl_sock_md.value.suggested_filename == "shaping_sock_schedule.md" and "[Heel]" in sock_md
-            print(f"[PASS] Sock tab ({sock_summary!r}, {sock_rows} RC rows, MD export)")
+
+            page.select_option("#sock-start-from", "heel")
+            page.wait_for_timeout(150)
+            assert "REHANG" in page.inner_html("#svg-stage")
+            first_heel_rc = page.locator("#rc-tbody tr", has_text="HEEL").first.inner_text()
+            assert "RC 000" in first_heel_rc, f"Expected heel to start at RC 000, got {first_heel_rc!r}"
+            page.select_option("#sock-start-from", "cuff")
+            page.wait_for_timeout(100)
+            print(f"[PASS] Sock tab ({sock_summary!r}, {sock_rows} RC rows, cuff/heel start, MD export)")
 
             # 6. EN / PL toggle & embedded mode (?embed=1) postMessage sync
             page.click("#lang-toggle-btn")

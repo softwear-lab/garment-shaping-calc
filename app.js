@@ -131,7 +131,14 @@
       sReturn1: 'Push {needle} to D, knit 1 row',
       sWaste: 'Instep needles to D, cam lever N; knit {rows} rows waste yarn on all {n} needles, release',
       sGraft: 'Kitchener-graft the toe: {needles}',
-      sSeam: 'Mattress-stitch the side seam toe → cuff; unpick cuff waste yarn'
+      sSeam: 'Mattress-stitch the side seam toe → cuff; unpick cuff waste yarn',
+      sockStartFrom: 'Start from',
+      sockFromCuff: 'Cuff (top-down)',
+      sockFromHeel: 'Heel (heel → toe, then leg)',
+      sCastonAll: 'Waste-yarn cast-on across all {n} needles ({bed}), ~8 rows waste yarn + ravel cord; carriage on the right',
+      sTopHem: 'Folded cuff hem: hang loops of the 1st T3 row onto the needles, knit 1 loose row (T10) & latch bind-off',
+      sRehang: 'Rehang the {n} live ankle stitches from the starting ravel cord onto {bed}, pull out ravel cord; carriage on the right',
+      sSeamSimple: 'Mattress-stitch the side seam toe → cuff; weave in ends'
     },
     pl: {
       gaugeHeading: 'Próbka Ściegu (10×10 cm)',
@@ -254,7 +261,14 @@
       sReturn1: 'Przesuń {needle} do D, przerób 1 rz.',
       sWaste: 'Podbicie do D, dźwignia N; przerób {rows} rz. włóczką pomocniczą na wszystkich {n} igłach i zdejmij',
       sGraft: 'Zszyj palce ściegiem Kitchener: {needles}',
-      sSeam: 'Zszyj szew boczny ściegiem materacowym od palców do mankietu; wypruj włóczkę pomocniczą'
+      sSeam: 'Zszyj szew boczny ściegiem materacowym od palców do mankietu; wypruj włóczkę pomocniczą',
+      sockStartFrom: 'Zacznij od',
+      sockFromCuff: 'Mankietu (od góry)',
+      sockFromHeel: 'Pięty (pięta → palce, potem cholewka)',
+      sCastonAll: 'Nabierz włóczką pomocniczą wszystkie {n} igły ({bed}), ~8 rz. pomocniczą + nitka do prucia; sanki po prawej',
+      sTopHem: 'Podwinięty mankiet: zawieś oczka 1. rzędu T3 na igły, przerób 1 luźny rząd (T10) i zamknij szydełkiem dziewiarskim',
+      sRehang: 'Zawieś {n} żywych oczek z nitki początkowej na {bed}, wyciągnij nitkę; sanki po prawej',
+      sSeamSimple: 'Zszyj szew boczny ściegiem materacowym od palców do mankietu; schowaj nitki'
     }
   };
 
@@ -514,8 +528,11 @@
   function formatSockStep(s, plan) {
     const kind = s.kind;
     if (kind === 'caston') return t('sCaston', { bed: s.needles, half: plan.half });
+    if (kind === 'caston_all') return t('sCastonAll', { bed: s.needles, n: plan.n });
     if (kind === 'knit') return t('sKnit', { t: s.tension, rows: s.rows });
     if (kind === 'hem') return t('sHem');
+    if (kind === 'tophem') return t('sTopHem');
+    if (kind === 'rehang') return t('sRehang', { bed: s.needles, n: plan.n });
     if (kind === 'holdhalf') return t('sHoldHalf', { needles: s.needles });
     if (kind === 'releasehalf') return t('sReleaseHalf', { needles: s.needles });
     if (kind === 'hold') return t('sHold', { needle: s.needle, edge: t(s.edge === 'left' ? 'edgeLeft' : 'edgeRight') });
@@ -526,6 +543,7 @@
     if (kind === 'waste') return t('sWaste', { rows: s.rows, n: plan.n });
     if (kind === 'graft') return t('sGraft', { needles: s.needles });
     if (kind === 'seam') return t('sSeam');
+    if (kind === 'seam_simple') return t('sSeamSimple');
     return kind;
   }
 
@@ -538,6 +556,8 @@
     const legCm = Math.max(3, parseFloat(document.getElementById('sock-leg').value) || 15);
     const cuffCm = Math.max(1, parseFloat(document.getElementById('sock-cuff').value) || 3);
     const heelSide = (document.getElementById('sock-heel-side').value === 'right') ? 'right' : 'left';
+    const startFromEl = document.getElementById('sock-start-from');
+    const startFrom = (startFromEl && startFromEl.value === 'heel') ? 'heel' : 'cuff';
 
     const plan = window.SockPlan.compute({
       sts10: g.sts10,
@@ -548,7 +568,8 @@
       easePct,
       legCm,
       cuffCm,
-      heelSide
+      heelSide,
+      startFrom
     });
 
     const rows = plan.steps.map((s, idx) => ({
@@ -660,16 +681,28 @@
       // Full flat sock body (cuff + leg + foot)
       parts.push(`<rect x="${xL.toFixed(1)}" y="${topY}" width="${(halfW * 2).toFixed(1)}" height="${botY - topY}" fill="${fillSoft}" stroke="${strokeAccent}" stroke-width="2"/>`);
 
-      // Horizontal bands: cuff (bottom), leg, heel, foot, toe (top)
+      // Horizontal bands (bottom -> top)
       const tot = Math.max(1, p.totalRows);
-      const yCuff = botY - (p.cuffRows / tot) * (botY - topY);
-      const yHeel0 = yCuff - (p.legRows / tot) * (botY - topY);
-      const yHeel1 = yHeel0 - (p.heelRows / tot) * (botY - topY);
-      const yToe0 = yHeel1 - (p.footRows / tot) * (botY - topY);
-      const yToe1 = topY;
-
-      // Cuff fold line
-      parts.push(`<line x1="${xL.toFixed(1)}" y1="${yCuff.toFixed(1)}" x2="${xR.toFixed(1)}" y2="${yCuff.toFixed(1)}" stroke="${strokeAccent}" stroke-dasharray="4 2" stroke-width="1.2"/>`);
+      const scaleY = (rows) => (rows / tot) * (botY - topY);
+      let yHeel0, yHeel1, yToe0, yToe1, yCuff;
+      if (p.startFrom === 'heel') {
+        yHeel0 = botY;
+        yHeel1 = yHeel0 - scaleY(p.heelRows);
+        yToe0 = yHeel1 - scaleY(p.footRows);
+        yToe1 = yToe0 - scaleY(p.toeRows);
+        const yRehang = yToe1;
+        yCuff = topY + scaleY(p.cuffRows);
+        parts.push(`<line x1="${xL.toFixed(1)}" y1="${yRehang.toFixed(1)}" x2="${xR.toFixed(1)}" y2="${yRehang.toFixed(1)}" stroke="${strokeAccent}" stroke-dasharray="2 3" stroke-width="1.4"/>`);
+        parts.push(`<text x="${(xR + 6).toFixed(1)}" y="${(yRehang + 3).toFixed(1)}" fill="${dimCol}" font-family="JetBrains Mono, monospace" font-size="9">REHANG</text>`);
+        parts.push(`<line x1="${xL.toFixed(1)}" y1="${yCuff.toFixed(1)}" x2="${xR.toFixed(1)}" y2="${yCuff.toFixed(1)}" stroke="${strokeAccent}" stroke-dasharray="4 2" stroke-width="1.2"/>`);
+      } else {
+        yCuff = botY - scaleY(p.cuffRows);
+        yHeel0 = yCuff - scaleY(p.legRows);
+        yHeel1 = yHeel0 - scaleY(p.heelRows);
+        yToe0 = yHeel1 - scaleY(p.footRows);
+        yToe1 = topY;
+        parts.push(`<line x1="${xL.toFixed(1)}" y1="${yCuff.toFixed(1)}" x2="${xR.toFixed(1)}" y2="${yCuff.toFixed(1)}" stroke="${strokeAccent}" stroke-dasharray="4 2" stroke-width="1.2"/>`);
+      }
 
       // Heel & Toe short-row hourglass wedges on sole half
       const drawCup = (y0, y1, label) => {
@@ -1061,6 +1094,8 @@
     }
     const sockHeelEl = document.getElementById('sock-heel-side');
     if (sockHeelEl) sockHeelEl.addEventListener('change', recalculate);
+    const sockStartEl = document.getElementById('sock-start-from');
+    if (sockStartEl) sockStartEl.addEventListener('change', recalculate);
 
     document.getElementById('btn-reset-progress').addEventListener('click', () => {
       if (!lastResult) return;

@@ -105,6 +105,23 @@ def run_suite() -> int:
             page.wait_for_timeout(120)
             print("[PASS] cm <-> sts unit switcher")
 
+            # 5b. Sock tab (EUR 39-40 at 32x44 gauge -> 64 sts, 11/side -> 10 centre, 99 RC steps)
+            page.fill("#gauge-sts", "32")
+            page.fill("#gauge-rows", "44")
+            page.click(".mode-tab[data-mode='sock']")
+            page.wait_for_timeout(150)
+            assert page.locator("#svg-stage svg").is_visible(), "Sock SVG diagram should render"
+            sock_summary = page.inner_text("#summary-chip")
+            assert "64 sts" in sock_summary and "11/side" in sock_summary and "10 centre" in sock_summary, f"Unexpected sock summary: {sock_summary!r}"
+            assert "L32–R32" in page.inner_text("#bed-range-note")
+            sock_rows = page.locator("#rc-tbody tr").count()
+            assert sock_rows == 99, f"Expected 99 sock RC rows, got {sock_rows}"
+            with page.expect_download() as dl_sock_md:
+                page.click("#btn-export-md")
+            sock_md = Path(dl_sock_md.value.path()).read_text(encoding="utf-8")
+            assert dl_sock_md.value.suggested_filename == "shaping_sock_schedule.md" and "[Heel]" in sock_md
+            print(f"[PASS] Sock tab ({sock_summary!r}, {sock_rows} RC rows, MD export)")
+
             # 6. EN / PL toggle & embedded mode (?embed=1) postMessage sync
             page.click("#lang-toggle-btn")
             page.wait_for_timeout(100)

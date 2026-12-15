@@ -81,7 +81,7 @@
       helpS1Title: 'Enter Your Swatch Gauge',
       helpS1Body: 'Input <strong>Sts / 10cm</strong> and <strong>Rows / 10cm</strong> from a blocked tension swatch. Toggle between <code>cm</code> and <code>sts</code> units at any time — values convert automatically.',
       helpS2Title: 'Choose Shaping Mode',
-      helpS2Body: 'Pick <strong>Taper</strong> (sleeves, waist, raglan, V-neck), <strong>Shoulder</strong> (Brother short-row Holding <code>H</code> cam), or <strong>Curve</strong> (stepped armhole / half-neckline).',
+      helpS2Body: 'Pick <strong>Taper</strong> (sleeves, waist, raglan, V-neck), <strong>Shoulder</strong> (Brother short-row Holding <code>H</code> cam), <strong>Curve</strong> (stepped armhole / half-neckline), or <strong>Sock</strong> (complete simple flat sock with short-row heel & toe by EU size).',
       helpS3Title: 'Track Rows at the Machine',
       helpS3Body: 'Click any row in the <strong>Brother Row Counter (RC) Schedule</strong> to check it off as you knit. Checkmarks auto-save locally in your browser.',
       helpS4Title: 'Copy, Print, or Export Notes',
@@ -89,14 +89,49 @@
       helpShortcutsHeading: 'Keyboard Shortcuts',
       scHelp: 'Open or close this Help modal',
       scEsc: 'Close Help modal',
-      scModes: 'Switch between Taper, Shoulder & Curve tabs',
+      scModes: 'Switch between Taper, Shoulder, Curve & Sock tabs',
       helpMachineHeading: 'Brother KH-930 / KR-850 Tips',
       tipMachine1: '<strong>Centered Needle Bed:</strong> Needles are listed symmetrically around <code>0</code> (e.g. <code>L31–0–R31</code>) so piece tension stays balanced across the KH-930 200-needle bed.',
       tipMachine2: '<strong>Short-Row Wrapping:</strong> On Holding (<code>H</code>) cam turns, always bring needles to <code>E</code> on the side <em>opposite</em> the carriage and wrap the yarn under the first held needle to avoid holes.',
       tipMachine3: '<strong>Full-Fashioned Decreases:</strong> Transfer 2–3 edge stitches inward with a multi-prong tool for neat selvedge seams.',
       helpFaqHeading: 'Troubleshooting',
       faq1: '<strong>Steep taper note:</strong> If shaping requires &gt;1 stitch per row on an edge, switch to the <strong>Curve</strong> tab for stepped bind-offs instead of single-stitch transfers.',
-      faq2: '<strong>Over 200 needles warning:</strong> Your piece exceeds the KH-930 bed width — knit in two panels or use a slightly finer tension dial.'
+      faq2: '<strong>Over 200 needles warning:</strong> Your piece exceeds the KH-930 bed width — knit in two panels or use a slightly finer tension dial.',
+      tabSock: 'Sock',
+      sockInputs: 'Simple Flat Sock (single bed)',
+      tipSock: 'Single-bed flat sock: mock-rib hem cuff, short-row heel & toe on half the needles (the instep waits in E), one side seam, grafted toe. Sock inputs are always in cm.',
+      sockSize: 'EU shoe size',
+      sockCustom: 'Custom',
+      sockFootLen: 'Foot length (cm)',
+      sockFootCirc: 'Foot circumference (cm)',
+      sockEase: 'Negative ease (%)',
+      sockLeg: 'Leg incl. cuff (cm)',
+      sockCuff: 'Cuff height (cm)',
+      sockHeelSide: 'Heel & toe on',
+      sockLeft: 'Left half (L)',
+      sockRight: 'Right half (R)',
+      sockSummary: '{n} sts · hold {k}/side → {c} centre · RC {total}',
+      sockSubtitle: 'Cuff {cuff} · leg {leg} · heel {heel} · foot {foot} · toe {toe} rows',
+      secCaston: 'Cast-on',
+      secCuff: 'Cuff',
+      secLeg: 'Leg',
+      secHeel: 'Heel',
+      secFoot: 'Foot',
+      secToe: 'Toe',
+      secFinish: 'Finish',
+      edgeLeft: 'left',
+      edgeRight: 'right',
+      sCaston: 'Waste-yarn cast-on on every other needle (1×1) across {bed} ({half} needles in B), ~8 rows waste yarn + ravel cord; carriage on the right',
+      sKnit: 'Main yarn, {t}: knit {rows} rows',
+      sHem: 'Mock-rib hem: bring empty needles to B, hang the bars of the 1st main-yarn row on them; set T6',
+      sHoldHalf: 'Holding cam lever H; push instep needles {needles} to E',
+      sReleaseHalf: 'Push instep needles {needles} from E back to B',
+      sHold: 'Bring {needle} ({edge} edge) to E, knit 1 row',
+      sReturn2: 'Push {needle} + {partner} to D, put {partner} back to E, knit 1 row',
+      sReturn1: 'Push {needle} to D, knit 1 row',
+      sWaste: 'Instep needles to D, cam lever N; knit {rows} rows waste yarn on all {n} needles, release',
+      sGraft: 'Kitchener-graft the toe: {needles}',
+      sSeam: 'Mattress-stitch the side seam toe → cuff; unpick cuff waste yarn'
     },
     pl: {
       gaugeHeading: 'Próbka Ściegu (10×10 cm)',
@@ -169,7 +204,7 @@
       helpS1Title: 'Podaj Próbkę Ściegu',
       helpS1Body: 'Wpisz <strong>Oczka / 10cm</strong> i <strong>Rzędy / 10cm</strong> z zblokowanej próbki. Możesz w każdej chwili przełączać jednostki <code>cm</code> / <code>ocz.</code>.',
       helpS2Title: 'Wybierz Tryb Modelowania',
-      helpS2Body: 'Wybierz <strong>Skos / Rękaw</strong> (rękawy, talia, reglan), <strong>Ramię</strong> (rzędy skrócone <code>H</code>) lub <strong>Pacha / Dekolt</strong> (łuk podkroju).',
+      helpS2Body: 'Wybierz <strong>Skos / Rękaw</strong> (rękawy, talia, reglan), <strong>Ramię</strong> (rzędy skrócone <code>H</code>) <strong>Pacha / Dekolt</strong> (łuk podkroju) lub <strong>Skarpeta</strong> (cała prosta skarpeta z piętą i palcami z rzędów skróconych wg rozmiaru EU).',
       helpS3Title: 'Odznaczaj Rzędy przy Maszynie',
       helpS3Body: 'Kliknij dowolny wiersz w <strong>Harmonogramie RC</strong>, aby go odhaczyć podczas dziania. Postęp zapisuje się automatycznie lokalnie.',
       helpS4Title: 'Kopiuj, Drukuj lub Eksportuj',
@@ -177,14 +212,49 @@
       helpShortcutsHeading: 'Skróty Klawiszowe',
       scHelp: 'Otwórz lub zamknij okno Pomocy',
       scEsc: 'Zamknij okno Pomocy',
-      scModes: 'Przełączaj zakładki Skos / Ramię / Pacha',
+      scModes: 'Przełączaj zakładki Skos / Ramię / Pacha / Skarpeta',
       helpMachineHeading: 'Wskazówki Brother KH-930 / KR-850',
       tipMachine1: '<strong>Wyśrodkowanie na łożu:</strong> Igły są liczone symetrycznie wokół <code>0</code> (np. <code>L31–0–R31</code>), co zapewnia równe obciążenie łoża KH-930.',
       tipMachine2: '<strong>Owijanie w rzędach skróconych:</strong> Na pozycji <code>H</code> zawsze wysuwaj igły do <code>E</code> po stronie przeciwnej do sanek i owijaj pierwszą igłę, aby uniknąć dziurek.',
       tipMachine3: '<strong>Zamykanie ozdobne:</strong> Przenoś 2–3 skrajne oczka do środka wielooczkowym przenośnikiem dla estetycznych szwów.',
       helpFaqHeading: 'Rozwiązywanie Problemów',
       faq1: '<strong>Ostry skos:</strong> Gdy modelowanie wymaga &gt;1 oczka na rząd po jednej stronie, przełącz na zakładkę <strong>Pacha / Dekolt</strong>.',
-      faq2: '<strong>Ponad 200 igieł:</strong> Szerokość przekracza łoże KH-930 — podziel element na dwie części lub użyj ciaśniejszej gęstości.'
+      faq2: '<strong>Ponad 200 igieł:</strong> Szerokość przekracza łoże KH-930 — podziel element na dwie części lub użyj ciaśniejszej gęstości.',
+      tabSock: 'Skarpeta',
+      sockInputs: 'Prosta Skarpeta (jedno łoże)',
+      tipSock: 'Skarpeta dziana płasko na jednym łożu: mankiet z imitacji ściągacza, pięta i palce rzędami skróconymi na połowie igieł (podbicie czeka w E), jeden szew boczny, palce zszyte ściegiem Kitchener. Wymiary skarpety zawsze w cm.',
+      sockSize: 'Rozmiar buta EU',
+      sockCustom: 'Własny',
+      sockFootLen: 'Długość stopy (cm)',
+      sockFootCirc: 'Obwód stopy (cm)',
+      sockEase: 'Luz ujemny (%)',
+      sockLeg: 'Cholewka z mankietem (cm)',
+      sockCuff: 'Wysokość mankietu (cm)',
+      sockHeelSide: 'Pięta i palce na',
+      sockLeft: 'Lewej połowie (L)',
+      sockRight: 'Prawej połowie (R)',
+      sockSummary: '{n} ocz. · {k}/str. w E → {c} w środku · RC {total}',
+      sockSubtitle: 'Mankiet {cuff} · cholewka {leg} · pięta {heel} · stopa {foot} · palce {toe} rz.',
+      secCaston: 'Nabieranie',
+      secCuff: 'Mankiet',
+      secLeg: 'Cholewka',
+      secHeel: 'Pięta',
+      secFoot: 'Stopa',
+      secToe: 'Palce',
+      secFinish: 'Wykończenie',
+      edgeLeft: 'lewa',
+      edgeRight: 'prawa',
+      sCaston: 'Nabierz włóczką pomocniczą co drugą igłę (1×1) na {bed} ({half} igieł w B), ~8 rz. pomocniczą + nitka do prucia; sanki po prawej',
+      sKnit: 'Włóczka główna, {t}: przerób {rows} rz.',
+      sHem: 'Lamówka (imitacja ściągacza): puste igły do B, zawieś na nich poprzeczki 1. rzędu włóczki głównej; ustaw T6',
+      sHoldHalf: 'Dźwignia H; igły podbicia {needles} wysuń do E',
+      sReleaseHalf: 'Igły podbicia {needles} przesuń z E z powrotem do B',
+      sHold: 'Wysuń {needle} (krawędź {edge}) do E, przerób 1 rz.',
+      sReturn2: 'Przesuń {needle} + {partner} do D, {partner} z powrotem do E, przerób 1 rz.',
+      sReturn1: 'Przesuń {needle} do D, przerób 1 rz.',
+      sWaste: 'Podbicie do D, dźwignia N; przerób {rows} rz. włóczką pomocniczą na wszystkich {n} igłach i zdejmij',
+      sGraft: 'Zszyj palce ściegiem Kitchener: {needles}',
+      sSeam: 'Zszyj szew boczny ściegiem materacowym od palców do mankietu; wypruj włóczkę pomocniczą'
     }
   };
 
@@ -428,6 +498,85 @@
     };
   }
 
+  function sockSectionLabel(sec) {
+    const map = {
+      'cast-on': 'secCaston',
+      cuff: 'secCuff',
+      leg: 'secLeg',
+      heel: 'secHeel',
+      foot: 'secFoot',
+      toe: 'secToe',
+      finish: 'secFinish'
+    };
+    return t(map[sec] || sec);
+  }
+
+  function formatSockStep(s, plan) {
+    const kind = s.kind;
+    if (kind === 'caston') return t('sCaston', { bed: s.needles, half: plan.half });
+    if (kind === 'knit') return t('sKnit', { t: s.tension, rows: s.rows });
+    if (kind === 'hem') return t('sHem');
+    if (kind === 'holdhalf') return t('sHoldHalf', { needles: s.needles });
+    if (kind === 'releasehalf') return t('sReleaseHalf', { needles: s.needles });
+    if (kind === 'hold') return t('sHold', { needle: s.needle, edge: t(s.edge === 'left' ? 'edgeLeft' : 'edgeRight') });
+    if (kind === 'return') {
+      if (s.partner) return t('sReturn2', { needle: s.needle, partner: s.partner });
+      return t('sReturn1', { needle: s.needle });
+    }
+    if (kind === 'waste') return t('sWaste', { rows: s.rows, n: plan.n });
+    if (kind === 'graft') return t('sGraft', { needles: s.needles });
+    if (kind === 'seam') return t('sSeam');
+    return kind;
+  }
+
+  function computeSock(g) {
+    const sizeSel = document.getElementById('sock-size');
+    const euSize = sizeSel ? sizeSel.value : '39-40';
+    const footLen = parseFloat(document.getElementById('sock-foot-len').value) || 25;
+    const footCirc = parseFloat(document.getElementById('sock-foot-circ').value) || 23;
+    const easePct = Math.max(0, parseFloat(document.getElementById('sock-ease').value) || 13);
+    const legCm = Math.max(3, parseFloat(document.getElementById('sock-leg').value) || 15);
+    const cuffCm = Math.max(1, parseFloat(document.getElementById('sock-cuff').value) || 3);
+    const heelSide = (document.getElementById('sock-heel-side').value === 'right') ? 'right' : 'left';
+
+    const plan = window.SockPlan.compute({
+      sts10: g.sts10,
+      rows10: g.rows10,
+      euSize: euSize === 'custom' ? null : euSize,
+      footLengthCm: footLen,
+      footCircCm: footCirc,
+      easePct,
+      legCm,
+      cuffCm,
+      heelSide
+    });
+
+    const rows = plan.steps.map((s, idx) => ({
+      key: `sock-${idx}-${s.section}-${s.rc}-${s.kind}`,
+      rc: s.rc,
+      sectionLabel: sockSectionLabel(s.section),
+      action: formatSockStep(s, plan),
+      needles: s.needles || s.needle || plan.bed,
+      totalSts: s.working
+    }));
+
+    return {
+      mode: 'sock',
+      plan,
+      maxSts: plan.n,
+      bedRange: `${plan.bed} (${plan.n} sts · ${plan.soleRange} heel/toe)`,
+      summary: t('sockSummary', { n: plan.n, k: plan.k, c: plan.centre, total: plan.totalRows }),
+      subtitle: t('sockSubtitle', {
+        cuff: plan.cuffRows,
+        leg: plan.legRows,
+        heel: plan.heelRows,
+        foot: plan.footRows,
+        toe: plan.toeRows
+      }),
+      rows
+    };
+  }
+
   function buildDiagramSvgString(res, forceLight = false) {
     const isLight = forceLight ? true : (currentTheme === 'light');
     const strokeAccent = isLight ? '#d9487b' : '#f472b6';
@@ -493,6 +642,54 @@
       parts.push(`<polygon points="${pts.join(' ')}" fill="${fillSoft}" stroke="${strokeAccent}" stroke-width="2"/>`);
       parts.push(`<text x="${cx}" y="${topY - 4}" fill="${textCol}" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" text-anchor="middle">${res.shoulderSts} sts · ${res.passes} short-row turns (H cam)</text>`);
       parts.push(`<text x="${x1 + 12}" y="${(baseTop + dropY) / 2 + 4}" fill="${dimCol}" font-family="JetBrains Mono, monospace" font-size="11">${res.slopeRows} rows</text>`);
+    } else if (res.mode === 'sock') {
+      const p = res.plan;
+      const scale = bedHalfW / 100;
+      const halfW = Math.min(bedHalfW, p.half * scale);
+      const xL = cx - halfW;
+      const xR = cx + halfW;
+      const soleX0 = p.heelSide === 'left' ? xL : cx;
+      const soleX1 = p.heelSide === 'left' ? cx : xR;
+      const soleMid = (soleX0 + soleX1) / 2;
+      const cFrac = p.centre / p.half;
+      const neckHalf = (halfW * cFrac) / 2;
+
+      // Highlight active needles on the bed ruler
+      parts.push(`<rect x="${xL.toFixed(1)}" y="${bedY + 2}" width="${(halfW * 2).toFixed(1)}" height="8" rx="2" fill="${strokeAccent}" opacity="0.45"/>`);
+
+      // Full flat sock body (cuff + leg + foot)
+      parts.push(`<rect x="${xL.toFixed(1)}" y="${topY}" width="${(halfW * 2).toFixed(1)}" height="${botY - topY}" fill="${fillSoft}" stroke="${strokeAccent}" stroke-width="2"/>`);
+
+      // Horizontal bands: cuff (bottom), leg, heel, foot, toe (top)
+      const tot = Math.max(1, p.totalRows);
+      const yCuff = botY - (p.cuffRows / tot) * (botY - topY);
+      const yHeel0 = yCuff - (p.legRows / tot) * (botY - topY);
+      const yHeel1 = yHeel0 - (p.heelRows / tot) * (botY - topY);
+      const yToe0 = yHeel1 - (p.footRows / tot) * (botY - topY);
+      const yToe1 = topY;
+
+      // Cuff fold line
+      parts.push(`<line x1="${xL.toFixed(1)}" y1="${yCuff.toFixed(1)}" x2="${xR.toFixed(1)}" y2="${yCuff.toFixed(1)}" stroke="${strokeAccent}" stroke-dasharray="4 2" stroke-width="1.2"/>`);
+
+      // Heel & Toe short-row hourglass wedges on sole half
+      const drawCup = (y0, y1, label) => {
+        const ym = (y0 + y1) / 2;
+        const pts = [
+          `${soleX0.toFixed(1)},${y0.toFixed(1)}`,
+          `${(soleMid - neckHalf).toFixed(1)},${ym.toFixed(1)}`,
+          `${soleX0.toFixed(1)},${y1.toFixed(1)}`,
+          `${soleX1.toFixed(1)},${y1.toFixed(1)}`,
+          `${(soleMid + neckHalf).toFixed(1)},${ym.toFixed(1)}`,
+          `${soleX1.toFixed(1)},${y0.toFixed(1)}`
+        ].join(' ');
+        parts.push(`<polygon points="${pts}" fill="${strokeAccent}" fill-opacity="0.22" stroke="${strokeAccent}" stroke-width="1.4"/>`);
+        parts.push(`<text x="${soleMid.toFixed(1)}" y="${(ym + 3).toFixed(1)}" fill="${textCol}" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" text-anchor="middle">${label}</text>`);
+      };
+      drawCup(yHeel0, yHeel1, 'HEEL');
+      drawCup(yToe0, yToe1, 'TOE');
+
+      parts.push(`<text x="${cx}" y="${topY - 8}" fill="${textCol}" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" text-anchor="middle">${p.n} sts (${p.bed}) · ${p.totalRows} rows total</text>`);
+      parts.push(`<text x="${(p.heelSide === 'left' ? cx + halfW / 2 : cx - halfW / 2).toFixed(1)}" y="${((topY + botY) / 2).toFixed(1)}" fill="${dimCol}" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle">INSTEP</text>`);
     } else {
       const boxW = 240;
       const x0 = cx - boxW / 2;
@@ -543,7 +740,13 @@
       tdRc.innerHTML = `<span class="rc-pill">RC ${String(row.rc).padStart(3, '0')}</span>`;
 
       const tdAct = document.createElement('td');
-      tdAct.textContent = row.action;
+      if (row.sectionLabel) {
+        const pill = document.createElement('span');
+        pill.className = 'section-pill';
+        pill.textContent = row.sectionLabel;
+        tdAct.appendChild(pill);
+      }
+      tdAct.appendChild(document.createTextNode(row.action));
 
       const tdNeedles = document.createElement('td');
       tdNeedles.textContent = row.needles;
@@ -606,6 +809,7 @@
     let res;
     if (activeMode === 'shoulder') res = computeShoulder(g);
     else if (activeMode === 'curve') res = computeCurve(g);
+    else if (activeMode === 'sock') res = computeSock(g);
     else res = computeTaper(g);
 
     lastResult = res;
@@ -703,7 +907,8 @@
     ];
     for (const r of lastResult.rows) {
       const mark = checkedMap[r.key] ? 'x' : ' ';
-      lines.push(`- [${mark}] **RC ${String(r.rc).padStart(3, '0')}** — ${r.action} · \`${r.needles}\` (${r.totalSts} sts)`);
+      const sec = r.sectionLabel ? `[${r.sectionLabel}] ` : '';
+      lines.push(`- [${mark}] **RC ${String(r.rc).padStart(3, '0')}** — ${sec}${r.action} · \`${r.needles}\` (${r.totalSts} sts)`);
     }
     return lines.join('\n') + '\n';
   }
@@ -830,12 +1035,32 @@
       'gauge-sts', 'gauge-rows',
       'taper-start', 'taper-end', 'taper-length', 'taper-start-rc',
       'shoulder-width', 'shoulder-drop', 'shoulder-start-rc',
-      'curve-width', 'curve-height', 'curve-start-rc'
+      'curve-width', 'curve-height', 'curve-start-rc',
+      'sock-foot-len', 'sock-foot-circ', 'sock-leg', 'sock-cuff', 'sock-ease'
     ].forEach(id => {
       const el = document.getElementById(id);
-      if (el) el.addEventListener('input', recalculate);
+      if (el) el.addEventListener('input', () => {
+        if (id === 'sock-foot-len' || id === 'sock-foot-circ') {
+          const sz = document.getElementById('sock-size');
+          if (sz) sz.value = 'custom';
+        }
+        recalculate();
+      });
     });
     document.getElementById('taper-both-sides').addEventListener('change', recalculate);
+    const sockSizeEl = document.getElementById('sock-size');
+    if (sockSizeEl) {
+      sockSizeEl.addEventListener('change', () => {
+        const pair = window.SockPlan && window.SockPlan.EU_SOCK_SIZES[sockSizeEl.value];
+        if (pair) {
+          document.getElementById('sock-foot-len').value = String(pair[0]);
+          document.getElementById('sock-foot-circ').value = String(pair[1]);
+        }
+        recalculate();
+      });
+    }
+    const sockHeelEl = document.getElementById('sock-heel-side');
+    if (sockHeelEl) sockHeelEl.addEventListener('change', recalculate);
 
     document.getElementById('btn-reset-progress').addEventListener('click', () => {
       if (!lastResult) return;
@@ -844,7 +1069,7 @@
       renderScheduleTable(lastResult);
     });
 
-    // Global keyboard shortcuts (?, Esc, 1/2/3)
+    // Global keyboard shortcuts (?, Esc, 1/2/3/4)
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && helpCtrl && helpCtrl.isOpen()) {
         helpCtrl.closeModal();
@@ -861,6 +1086,8 @@
         selectMode('shoulder');
       } else if (e.key === '3') {
         selectMode('curve');
+      } else if (e.key === '4') {
+        selectMode('sock');
       }
     });
 

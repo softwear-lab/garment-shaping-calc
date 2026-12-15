@@ -1,0 +1,140 @@
+/* ==========================================================================
+   SockPlan — simple flat single-bed sock calculator (Brother KH-930)
+   1:1 port of compute_sock_plan() in
+   softwear-lab/machine-knitting-workspace/tools/garment_shaping.py
+   Works in the browser (window.SockPlan) and in Node (module.exports).
+   ========================================================================== */
+
+(function (root, factory) {
+  const api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.SockPlan = api;
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+
+  const KH930_MAX_NEEDLES = 200;
+  // EU shoe size pair -> [foot length cm, ball-of-foot circumference cm]
+  const EU_SOCK_SIZES = {
+    '35-36': [22.5, 20.5],
+    '37-38': [24.0, 21.5],
+    '39-40': [25.0, 23.0],
+    '41-42': [26.5, 24.0],
+    '43-44': [28.0, 25.0],
+    '45-46': [29.5, 26.0]
+  };
+  const FOOT_LENGTH_FIT = 0.96;
+  const WASTE_ROWS = 8;
+
+  const roundHalfUp = (x) => Math.floor(x + 0.5);
+  const evenRows = (x) => Math.max(2, 2 * roundHalfUp(x / 2));
+  const needleLabel = (side, half, idx) => (side === 'left' ? `L${half - idx}` : `R${idx + 1}`);
+
+  function shortRowSteps(section, rc0, side, half, k) {
+    const steps = [];
+    let heldL = 0;
+    let heldR = 0;
+    let rc = rc0;
+    for (let i = 0; i < 2 * k; i++) {
+      const carriageRight = rc % 2 === 0;
+      let needle;
+      let edge;
+      if (carriageRight) {
+        needle = needleLabel(side, half, heldL);
+        heldL += 1;
+        edge = 'left';
+      } else {
+        needle = needleLabel(side, half, half - 1 - heldR);
+        heldR += 1;
+        edge = 'right';
+      }
+      steps.push({ section, rc, kind: 'hold', needle, edge, working: half - heldL - heldR });
+      rc += 1;
+    }
+    for (let i = 0; i < 2 * k; i++) {
+      const carriageRight = rc % 2 === 0;
+      let needle;
+      let partner;
+      let edge;
+      if (carriageRight) {
+        heldL -= 1;
+        needle = needleLabel(side, half, heldL);
+        partner = heldL > 0 ? needleLabel(side, half, heldL - 1) : null;
+        edge = 'left';
+      } else {
+        heldR -= 1;
+        needle = needleLabel(side, half, half - 1 - heldR);
+        partner = heldR > 0 ? needleLabel(side, half, half - 2 - heldR) : null;
+        edge = 'right';
+      }
+      steps.push({ section, rc, kind: 'return', needle, partner, edge, working: half - heldL - heldR });
+      rc += 1;
+    }
+    return steps;
+  }
+
+  function compute(opts) {
+    const o = Object.assign({
+      sts10: 32, rows10: 44, euSize: '39-40', footLengthCm: null, footCircCm: null,
+      easePct: 13, legCm: 15, cuffCm: 3, heelSide: 'left'
+    }, opts || {});
+    const base = EU_SOCK_SIZES[o.euSize] || EU_SOCK_SIZES['39-40'];
+    const footLen = o.footLengthCm ? o.footLengthCm : base[0];
+    const footCirc = o.footCircCm ? o.footCircCm : base[1];
+    const heelSide = o.heelSide === 'right' ? 'right' : 'left';
+    const stsCm = o.sts10 / 10;
+    const rowsCm = o.rows10 / 10;
+
+    const n = Math.max(24, 4 * roundHalfUp(footCirc * (1 - o.easePct / 100) * stsCm / 4));
+    const half = n / 2;
+    let k = roundHalfUp(half / 3);
+    if (half - 2 * k < 4) k = Math.floor((half - 4) / 2);
+    const centre = half - 2 * k;
+    const shortRows = 4 * k;
+    const cupDepthCm = (2 * k) / rowsCm;
+
+    const cuffRows = evenRows(2 * o.cuffCm * rowsCm);
+    const legRows = evenRows(Math.max(1, o.legCm - o.cuffCm) * rowsCm);
+    const footRows = evenRows(Math.max(1, footLen * FOOT_LENGTH_FIT - cupDepthCm - cupDepthCm / 2) * rowsCm);
+
+    const other = heelSide === 'left' ? 'right' : 'left';
+    const soleRange = heelSide === 'left' ? `L${half}–L1` : `R1–R${half}`;
+    const instepRange = heelSide === 'left' ? `R1–R${half}` : `L${half}–L1`;
+    const bed = `L${half}–R${half}`;
+
+    const steps = [];
+    let rc = 0;
+    steps.push({ section: 'cast-on', rc, kind: 'caston', needles: bed, working: half });
+    steps.push({ section: 'cuff', rc, kind: 'knit', rows: cuffRows, tension: 'T3', working: half });
+    rc += cuffRows;
+    steps.push({ section: 'cuff', rc, kind: 'hem', working: n });
+    steps.push({ section: 'leg', rc, kind: 'knit', rows: legRows, tension: 'T6', working: n });
+    rc += legRows;
+    steps.push({ section: 'heel', rc, kind: 'holdhalf', needles: instepRange, working: half });
+    steps.push(...shortRowSteps('heel', rc, heelSide, half, k));
+    rc += shortRows;
+    steps.push({ section: 'foot', rc, kind: 'releasehalf', needles: instepRange, working: n });
+    steps.push({ section: 'foot', rc, kind: 'knit', rows: footRows, tension: 'T6', working: n });
+    rc += footRows;
+    steps.push({ section: 'toe', rc, kind: 'holdhalf', needles: instepRange, working: half });
+    steps.push(...shortRowSteps('toe', rc, heelSide, half, k));
+    rc += shortRows;
+    steps.push({ section: 'finish', rc, kind: 'waste', rows: WASTE_ROWS, working: n });
+    steps.push({ section: 'finish', rc, kind: 'graft', needles: `${soleRange} ↔ ${instepRange}`, working: half });
+    steps.push({ section: 'finish', rc, kind: 'seam', working: n });
+
+    const warnings = [];
+    if (n > KH930_MAX_NEEDLES) warnings.push(`${n} needles exceeds the KH-930 200-needle bed`);
+    if (centre < 6) warnings.push(`Only ${centre} centre needles left in heel/toe – consider a finer gauge`);
+
+    return {
+      gauge: { sts10: o.sts10, rows10: o.rows10 },
+      footLengthCm: footLen, footCircCm: footCirc, easePct: o.easePct,
+      legCm: o.legCm, cuffCm: o.cuffCm, heelSide, instepSide: other,
+      n, half, k, centre,
+      cuffRows, legRows, heelRows: shortRows, footRows, toeRows: shortRows, totalRows: rc,
+      bed, soleRange, instepRange, warnings, steps
+    };
+  }
+
+  return { compute, EU_SOCK_SIZES, KH930_MAX_NEEDLES };
+});

@@ -207,7 +207,8 @@ html[data-embed="true"] .app-header {
   color: var(--sl-text-muted);
 }
 
-.num-field input[type="number"] {
+.num-field input[type="number"],
+.num-field select {
   width: 100%;
   padding: 0.38rem 0.5rem;
   background: var(--sl-bg-inset);
@@ -219,7 +220,8 @@ html[data-embed="true"] .app-header {
   outline: none;
 }
 
-.num-field input[type="number"]:focus {
+.num-field input[type="number"]:focus,
+.num-field select:focus {
   border-color: var(--sl-accent);
 }
 
@@ -237,7 +239,7 @@ html[data-embed="true"] .app-header {
 
 .mode-tabs {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0.25rem;
   padding: 0.2rem;
   background: var(--sl-bg-inset);
@@ -532,6 +534,20 @@ html[data-theme="light"] .kh930-pill.warn {
   border: 1px solid var(--sl-border);
   font-weight: 700;
   color: var(--sl-accent);
+}
+
+.section-pill {
+  display: inline-block;
+  margin-right: 0.45rem;
+  padding: 0.06rem 0.36rem;
+  border-radius: var(--sl-radius-sm);
+  background: var(--sl-bg-inset);
+  border: 1px solid var(--sl-border-subtle);
+  color: var(--sl-text-muted);
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
 }
 
 /* Toast */

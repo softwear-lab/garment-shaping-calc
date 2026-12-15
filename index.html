@@ -31,7 +31,7 @@
   </script>
 
   <link rel="stylesheet" href="tokens.css?v=1">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
   <div class="app-container">
@@ -96,6 +96,7 @@
               <button type="button" class="mode-tab active" data-mode="taper" role="tab" aria-selected="true" data-i18n="tabTaper">Taper</button>
               <button type="button" class="mode-tab" data-mode="shoulder" role="tab" aria-selected="false" data-i18n="tabShoulder">Shoulder</button>
               <button type="button" class="mode-tab" data-mode="curve" role="tab" aria-selected="false" data-i18n="tabCurve">Curve</button>
+              <button type="button" class="mode-tab" data-mode="sock" role="tab" aria-selected="false" data-i18n="tabSock">Sock</button>
             </div>
           </section>
 
@@ -172,6 +173,59 @@
             <label class="num-field">
               <span data-i18n="startRc">Start RC</span>
               <input type="number" id="curve-start-rc" value="80" min="0" max="999" step="1">
+            </label>
+          </section>
+
+          <!-- Panel D: Simple Flat Sock Inputs -->
+          <section class="sidebar-group mode-panel hidden" id="panel-sock">
+            <div class="group-heading label-with-tip">
+              <span data-i18n="sockInputs">Simple Flat Sock (single bed)</span>
+              <span class="sl-tip" tabindex="0" data-tip-i18n="tipSock" data-tip="Single-bed flat sock: mock-rib hem cuff, short-row heel & toe on half the needles (the instep waits in E), one side seam, grafted toe. Sock inputs are always in cm.">?</span>
+            </div>
+            <div class="two-col-inputs">
+              <label class="num-field">
+                <span data-i18n="sockSize">EU shoe size</span>
+                <select id="sock-size">
+                  <option value="35-36">EU 35–36</option>
+                  <option value="37-38">EU 37–38</option>
+                  <option value="39-40" selected>EU 39–40</option>
+                  <option value="41-42">EU 41–42</option>
+                  <option value="43-44">EU 43–44</option>
+                  <option value="45-46">EU 45–46</option>
+                  <option value="custom" data-i18n="sockCustom">Custom</option>
+                </select>
+              </label>
+              <label class="num-field">
+                <span data-i18n="sockHeelSide">Heel &amp; toe on</span>
+                <select id="sock-heel-side">
+                  <option value="left" selected data-i18n="sockLeft">Left half (L)</option>
+                  <option value="right" data-i18n="sockRight">Right half (R)</option>
+                </select>
+              </label>
+            </div>
+            <div class="two-col-inputs">
+              <label class="num-field">
+                <span data-i18n="sockFootLen">Foot length (cm)</span>
+                <input type="number" id="sock-foot-len" value="25" min="15" max="35" step="0.5">
+              </label>
+              <label class="num-field">
+                <span data-i18n="sockFootCirc">Foot circumference (cm)</span>
+                <input type="number" id="sock-foot-circ" value="23" min="14" max="32" step="0.5">
+              </label>
+            </div>
+            <div class="two-col-inputs">
+              <label class="num-field">
+                <span data-i18n="sockLeg">Leg incl. cuff (cm)</span>
+                <input type="number" id="sock-leg" value="15" min="3" max="45" step="0.5">
+              </label>
+              <label class="num-field">
+                <span data-i18n="sockCuff">Cuff height (cm)</span>
+                <input type="number" id="sock-cuff" value="3" min="1" max="10" step="0.5">
+              </label>
+            </div>
+            <label class="num-field">
+              <span data-i18n="sockEase">Negative ease (%)</span>
+              <input type="number" id="sock-ease" value="13" min="0" max="25" step="1">
             </label>
           </section>
 
@@ -323,7 +377,7 @@
             <tbody>
               <tr><td><kbd>?</kbd></td><td data-i18n="scHelp">Open or close this Help modal</td></tr>
               <tr><td><kbd>Esc</kbd></td><td data-i18n="scEsc">Close Help modal</td></tr>
-              <tr><td><kbd>1</kbd> / <kbd>2</kbd> / <kbd>3</kbd></td><td data-i18n="scModes">Switch between Taper, Shoulder &amp; Curve tabs</td></tr>
+              <tr><td><kbd>1</kbd> / <kbd>2</kbd> / <kbd>3</kbd> / <kbd>4</kbd></td><td data-i18n="scModes">Switch between Taper, Shoulder, Curve &amp; Sock tabs</td></tr>
             </tbody>
           </table>
         </div>
@@ -353,6 +407,7 @@
     <span class="toast-message"></span>
   </div>
 
-  <script src="app.js?v=2"></script>
+  <script src="sock.js?v=1"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>

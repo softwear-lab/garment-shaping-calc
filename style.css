@@ -1078,6 +1078,33 @@ html[data-theme="light"] .kh930-pill.warn {
   color: var(--sl-text-muted);
 }
 
+.glossary-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-top: 0.38rem;
+}
+
+.glossary-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.22rem;
+  padding: 0.14rem 0.42rem;
+  border-radius: var(--sl-radius-sm);
+  background: var(--sl-surface);
+  border: 1px solid var(--sl-border);
+  color: var(--sl-accent);
+  font-size: 0.66rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: var(--sl-transition);
+}
+
+.glossary-link:hover {
+  border-color: var(--sl-accent);
+  background: var(--sl-accent-soft);
+}
+
 @media (max-width: 860px) {
   .glossary-dock {
     position: fixed;

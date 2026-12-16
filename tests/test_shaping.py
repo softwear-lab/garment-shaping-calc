@@ -165,6 +165,7 @@ def run_suite() -> int:
             assert "PR L" in page.locator("#glossary-body svg").text_content()
             assert "H — Hold Cam" in page.inner_text("#glossary-body")
             assert "PR — Ribber Part" in page.inner_text("#glossary-body")
+            assert page.locator("#glossary-body .glossary-link").count() >= 10, "Expected helpful tutorial links in glossary"
             page.click("#glossary-close")
             page.wait_for_timeout(200)
 

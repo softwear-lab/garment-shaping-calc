@@ -1218,12 +1218,33 @@
         group: 'Movements & Techniques',
         items: [
           ['← / → / ←→ Arrows', 'Carriage direction: ← Right to Left, → Left to Right, ←→ back & forth ending on the Right.'],
-          ['Zigzag + 3 Circular Rows', '1×1 rib cast-on: 1 zigzag pass across KH+KR, hang comb + weights, then 3 tubular passes to lock the edge.'],
-          ['2 Down, 1 Up (Wrap)', 'Short-row widening: push 2 held needles (needle + partner) to D, knit 1 row, return partner to E to wrap & prevent holes.'],
-          ['Mock-Rib Hem', 'Single-bed folded cuff: knit 1×1, then hang 1st-row bars onto empty needles to close the hem.'],
-          ['Kitchener Graft', 'Invisible seam joining sole & instep stitches under the foot.'],
-          ['Afterthought Heel', 'Contrast waste-yarn lifeline knit on KH; pick up loops above/below later to knit the heel cup.'],
-          ['Cuff Markers', 'Mark the 1st cuff row (to hang the hem) and cuff end (to align the side seam).']
+          ['Zigzag + 3 Circular Rows', '1×1 rib cast-on: 1 zigzag pass across KH+KR, hang comb + weights, then 3 tubular passes to lock the edge.', [
+            ['Video: Circular Cast-On ↗', 'https://www.youtube.com/watch?v=VQZ_V5a7JLA'],
+            ['Guide: Double-Bed Cast-Ons ↗', 'https://alessandrina.com/2019/05/13/casting-on-double-bed/']
+          ]],
+          ['Tubular Knitting (PART + PR)', 'Seamless circular knitting on KH-930 + KR-850: 1 carriage pass = ½ round (2 passes = 1 full round).', [
+            ['Video: Circular Knitting ↗', 'https://www.youtube.com/watch?v=ePB7iezULno'],
+            ['KR-850 Manual ↗', 'https://drive.google.com/file/d/1ocy97abNixMJy8IKPenNJcZgK5lKgxY9/view']
+          ]],
+          ['2 Down, 1 Up (Wrap)', 'Short-row widening: push 2 held needles (needle + partner) to D, knit 1 row, return partner to E to wrap & prevent holes.', [
+            ['Video: Short-Row Toe ↗', 'https://www.youtube.com/watch?v=lnPHLI43-W8'],
+            ['Video: Sock Heels ↗', 'https://www.youtube.com/watch?v=Y0T6Wm7aEFA']
+          ]],
+          ['Mock-Rib Hem', 'Single-bed folded cuff: knit 1×1, then hang 1st-row bars onto empty needles to close the hem.', [
+            ['Video: 1×1 Mock Rib ↗', 'https://www.youtube.com/watch?v=QGysvcIwsus'],
+            ['Video: Diana Sullivan ↗', 'https://www.youtube.com/watch?v=_tiqQePZ9Jc']
+          ]],
+          ['Kitchener Graft', 'Invisible seam joining sole & instep stitches under the foot.', [
+            ['Video: Kitchener Lesson ↗', 'https://www.youtube.com/watch?v=9DxHy6NGek8'],
+            ['Video: Machine Graft ↗', 'https://www.youtube.com/watch?v=mmNfrAVrXWI']
+          ]],
+          ['Afterthought Heel', 'Contrast waste-yarn lifeline knit on KH; pick up loops above/below later to knit the heel cup.', [
+            ['Video: Machine Afterthought Heel ↗', 'https://www.youtube.com/watch?v=__FE7tuXtT8'],
+            ['Video: Lifelines & Pickup ↗', 'https://www.youtube.com/watch?v=UY20GnIvsk8']
+          ]],
+          ['Cuff Markers', 'Mark the 1st cuff row (to hang the hem) and cuff end (to align the side seam).', [
+            ['KH-930 Manual ↗', 'https://drive.google.com/file/d/1ZNbhDY5lc3iODtzdRT-_stkporKt_0DI/view']
+          ]]
         ]
       }
     ],
@@ -1259,12 +1280,33 @@
         group: 'Ruchy i Techniki',
         items: [
           ['Strzałki ← / → / ←→', 'Kierunek sanek: ← z prawej na lewo, → z lewej na prawo, ←→ tam i z powrotem (koniec po prawej).'],
-          ['Zygzak + 3 rzędy okrągłe', 'Nabieranie 1×1: 1 rząd zygzak po KH+KR, grzebień + obciążniki, potem 3 przejścia okrągłe blokujące brzeg.'],
-          ['2 w dół, 1 w górę (Owijanie)', 'Poszerzanie rzędów skróconych: 2 igły do D, 1 rz., zewnętrzną igłę z powrotem do E, by uniknąć dziurek.'],
-          ['Lamówka (imitacja ściągacza)', 'Podwinięty mankiet na 1 łożu: dzianie 1×1, zawieszenie poprzeczek 1. rzędu na puste igły.'],
-          ['Ścieg Kitchener', 'Niewidoczny szew łączący oczka podeszwy i podbicia pod stopą.'],
-          ['Pięta Afterthought', 'Kontrastowa nitka pomocnicza na KH; później nabiera się oczka nad i pod nią na piętę.'],
-          ['Znaczniki Mankietu', 'Zaznacz 1. rząd mankietu (do zawieszenia lamówki) i koniec mankietu (do równego zszycia szwu).']
+          ['Zygzak + 3 rzędy okrągłe', 'Nabieranie 1×1: 1 rząd zygzak po KH+KR, grzebień + obciążniki, potem 3 przejścia okrągłe blokujące brzeg.', [
+            ['Wideo: Circular Cast-On ↗', 'https://www.youtube.com/watch?v=VQZ_V5a7JLA'],
+            ['Poradnik: Double-Bed Cast-Ons ↗', 'https://alessandrina.com/2019/05/13/casting-on-double-bed/']
+          ]],
+          ['Dzianie okrągłe (PART + PR)', 'Bezszwowa tuba na KH-930 + KR-850: 1 przejście sanek = ½ okrążenia (2 przejścia = 1 pełne okrążenie).', [
+            ['Wideo: Circular Knitting ↗', 'https://www.youtube.com/watch?v=ePB7iezULno'],
+            ['Instrukcja KR-850 ↗', 'https://drive.google.com/file/d/1ocy97abNixMJy8IKPenNJcZgK5lKgxY9/view']
+          ]],
+          ['2 w dół, 1 w górę (Owijanie)', 'Poszerzanie rzędów skróconych: 2 igły do D, 1 rz., zewnętrzną igłę z powrotem do E, by uniknąć dziurek.', [
+            ['Wideo: Short-Row Toe ↗', 'https://www.youtube.com/watch?v=lnPHLI43-W8'],
+            ['Wideo: Sock Heels ↗', 'https://www.youtube.com/watch?v=Y0T6Wm7aEFA']
+          ]],
+          ['Lamówka (imitacja ściągacza)', 'Podwinięty mankiet na 1 łożu: dzianie 1×1, zawieszenie poprzeczek 1. rzędu na puste igły.', [
+            ['Wideo: 1×1 Mock Rib ↗', 'https://www.youtube.com/watch?v=QGysvcIwsus'],
+            ['Wideo: Diana Sullivan ↗', 'https://www.youtube.com/watch?v=_tiqQePZ9Jc']
+          ]],
+          ['Ścieg Kitchener', 'Niewidoczny szew łączący oczka podeszwy i podbicia pod stopą.', [
+            ['Wideo: Kitchener Lesson ↗', 'https://www.youtube.com/watch?v=9DxHy6NGek8'],
+            ['Wideo: Machine Graft ↗', 'https://www.youtube.com/watch?v=mmNfrAVrXWI']
+          ]],
+          ['Pięta Afterthought', 'Kontrastowa nitka pomocnicza na KH; później nabiera się oczka nad i pod nią na piętę.', [
+            ['Wideo: Machine Afterthought Heel ↗', 'https://www.youtube.com/watch?v=__FE7tuXtT8'],
+            ['Wideo: Lifelines & Pickup ↗', 'https://www.youtube.com/watch?v=UY20GnIvsk8']
+          ]],
+          ['Znaczniki Mankietu', 'Zaznacz 1. rząd mankietu (do zawieszenia lamówki) i koniec mankietu (do równego zszycia szwu).', [
+            ['Instrukcja KH-930 ↗', 'https://drive.google.com/file/d/1ZNbhDY5lc3iODtzdRT-_stkporKt_0DI/view']
+          ]]
         ]
       }
     ]
@@ -1346,9 +1388,12 @@
     const groups = GLOSSARY_DATA[currentLang] || GLOSSARY_DATA.en;
     const diagramsHtml = `<div class="glossary-diagrams">${buildGlossaryCarriagesSvg()}</div>`;
     const groupsHtml = groups.map(g => {
-      const itemsHtml = g.items.map(([term, desc]) =>
-        `<div class="glossary-item"><div class="glossary-term">${term}</div><div class="glossary-desc">${desc}</div></div>`
-      ).join('');
+      const itemsHtml = g.items.map(([term, desc, links]) => {
+        const linksHtml = Array.isArray(links) && links.length
+          ? `<div class="glossary-links">${links.map(([lbl, url]) => `<a class="glossary-link" href="${url}" target="_blank" rel="noopener noreferrer">${lbl}</a>`).join('')}</div>`
+          : '';
+        return `<div class="glossary-item"><div class="glossary-term">${term}</div><div class="glossary-desc">${desc}</div>${linksHtml}</div>`;
+      }).join('');
       return `<section class="glossary-group"><div class="glossary-group-title">${g.group}</div><div class="glossary-list">${itemsHtml}</div></section>`;
     }).join('');
     body.innerHTML = diagramsHtml + groupsHtml;

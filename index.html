@@ -31,7 +31,7 @@
   </script>
 
   <link rel="stylesheet" href="tokens.css?v=1">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
   <div class="app-container">
@@ -338,6 +338,23 @@
 
         </div>
       </section>
+
+      <!-- Right-Side Glossary / Vocabulary Dock (hover or click to open) -->
+      <aside class="glossary-dock" id="glossary-dock" aria-label="Glossary">
+        <button type="button" class="glossary-trigger" id="glossary-trigger" aria-expanded="false" aria-controls="glossary-panel" title="Glossary &amp; Machine Controls">
+          <svg class="sl-icon sl-icon-md" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span class="glossary-trigger-label" data-i18n="glossaryLabel">Glossary</span>
+        </button>
+        <div class="glossary-panel" id="glossary-panel" role="region" aria-labelledby="glossary-title">
+          <div class="glossary-header">
+            <h2 id="glossary-title" data-i18n="glossaryTitle">Glossary &amp; Controls</h2>
+            <button type="button" class="icon-btn glossary-close" id="glossary-close" aria-label="Close glossary">
+              <svg class="sl-icon sl-icon-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
+          <div class="glossary-body" id="glossary-body"></div>
+        </div>
+      </aside>
     </main>
   </div>
 
@@ -425,6 +442,6 @@
   </div>
 
   <script src="sock.js?v=4"></script>
-  <script src="app.js?v=8"></script>
+  <script src="app.js?v=9"></script>
 </body>
 </html>

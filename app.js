@@ -154,7 +154,9 @@
       sReleaseHalfDb: 'Re-engage tubular knitting on KH+KR (cancel H, restore circular cams) → all {n} sts in work',
       sLifeline: 'Afterthought heel marker: set KR to slip, knit 2 passes on {needles} with contrasting waste yarn / ravel cord; resume main yarn',
       sWasteDb: 'Cancel H, knit {rows} circular passes waste yarn on KH+KR ({n} sts) & release',
-      sAfterthoughtHeel: 'Afterthought heel: pick up loops above & below waste-yarn lifeline on {needles}, remove lifeline, knit short-row heel cup (or decrease in round & graft)'
+      sAfterthoughtHeel: 'Afterthought heel: pick up loops above & below waste-yarn lifeline on {needles}, remove lifeline, knit short-row heel cup (or decrease in round & graft)',
+      glossaryLabel: 'Glossary',
+      glossaryTitle: 'Glossary & Controls'
     },
     pl: {
       gaugeHeading: 'Próbka Ściegu (10×10 cm)',
@@ -300,7 +302,9 @@
       sReleaseHalfDb: 'Przywróć dzianie okrągłe KH+KR (wyłącz H, ustaw krzywki okrągłe) → wszystkie {n} ocz. w pracy',
       sLifeline: 'Znacznik pięty afterthought: KR na omijanie, przerób 2 przejścia na {needles} kontrastową włóczką / nitką do prucia; wróć do włóczki głównej',
       sWasteDb: 'Wyłącz H, przerób {rows} przejść okrągłych włóczką pomocniczą na KH+KR ({n} ocz.) i zdejmij',
-      sAfterthoughtHeel: 'Pięta afterthought: nabierz oczka nad i pod kontrastową nitką na {needles}, wyprój nitkę i wydziergaj piętę rzędami skróconymi (lub zamknij na okrągło)'
+      sAfterthoughtHeel: 'Pięta afterthought: nabierz oczka nad i pod kontrastową nitką na {needles}, wyprój nitkę i wydziergaj piętę rzędami skróconymi (lub zamknij na okrągło)',
+      glossaryLabel: 'Słownik',
+      glossaryTitle: 'Słownik i Przyciski'
     }
   };
 
@@ -1062,6 +1066,7 @@
     const langBtn = document.getElementById('lang-toggle-btn');
     if (langBtn) langBtn.textContent = currentLang.toUpperCase();
     updateUnitLabels();
+    renderGlossary();
     recalculate();
     if (broadcast) {
       try {
@@ -1180,8 +1185,142 @@
     return { openModal, closeModal, toggleModal, isOpen: () => !modal.classList.contains('hidden') };
   }
 
+  const GLOSSARY_DATA = {
+    en: [
+      {
+        group: 'Needle Positions (KH-930 & KR-850)',
+        items: [
+          ['A — Non-working', 'Needles pushed all the way back; out of work.'],
+          ['B — Working', 'Normal knitting position; knits when cam is N.'],
+          ['D — Upper working', 'Forward working position; used to return held needles or knit off wraps cleanly.'],
+          ['E — Hold', 'Pulled all the way forward; needles wait without knitting when carriage cam is set to H.']
+        ]
+      },
+      {
+        group: 'KH-930 Carriage & Dial',
+        items: [
+          ['N — Normal Cam', 'Standard stockinette cam setting; knits all needles in B and D.'],
+          ['H — Hold Cam', 'Holding cam lever; skips needles in E so you can shape short-row heels, toes, and shoulders.'],
+          ['PART — Slip Button', 'Main-bed slip button; slips needles in one direction for tubular/circular knitting.'],
+          ['T4 / T6 / T10 — Tension', 'Stitch size dial: T4 tight rib/cuff, T6 main sock/garment stockinette, T10 loose row for latch bind-off.'],
+          ['RC — Row Counter', 'Counts carriage passes. In double-bed tubular knitting, 2 carriage passes = 1 circular round.']
+        ]
+      },
+      {
+        group: 'KR-850 Ribber Controls',
+        items: [
+          ['H / P — Pitch Lever', 'Half-pitch (H) staggers KH & KR needles for 1×1 rib/tubular; Full-pitch (P) aligns them.'],
+          ['PR — Ribber Part', 'Ribber slip lever. Pair with opposite KH PART for tubular rounds, or set both PR to hold all KR stitches.'],
+          ['Racking', 'Shifts the ribber bed left/right relative to the main bed.']
+        ]
+      },
+      {
+        group: 'Movements & Techniques',
+        items: [
+          ['← / → / ←→ Arrows', 'Carriage direction: ← Right to Left, → Left to Right, ←→ back & forth ending on the Right.'],
+          ['Zigzag + 3 Circular Rows', '1×1 rib cast-on: 1 zigzag pass across KH+KR, hang comb + weights, then 3 tubular passes to lock the edge.'],
+          ['2 Down, 1 Up (Wrap)', 'Short-row widening: push 2 held needles (needle + partner) to D, knit 1 row, return partner to E to wrap & prevent holes.'],
+          ['Mock-Rib Hem', 'Single-bed folded cuff: knit 1×1, then hang 1st-row bars onto empty needles to close the hem.'],
+          ['Kitchener Graft', 'Invisible seam joining sole & instep stitches under the foot.'],
+          ['Afterthought Heel', 'Contrast waste-yarn lifeline knit on KH; pick up loops above/below later to knit the heel cup.'],
+          ['Cuff Markers', 'Mark the 1st cuff row (to hang the hem) and cuff end (to align the side seam).']
+        ]
+      }
+    ],
+    pl: [
+      {
+        group: 'Pozycje Igieł (KH-930 i KR-850)',
+        items: [
+          ['A — Niepracująca', 'Igły cofnięte do tyłu; wyłączone z pracy.'],
+          ['B — Robocza', 'Standardowa pozycja robocza; dzierga przy ustawieniu N.'],
+          ['D — Górna robocza', 'Wysunięta pozycja robocza; służy do przywracania igieł z E i czystego przerabiania owinięć.'],
+          ['E — Wstrzymana (Hold)', 'Wysunięta maksymalnie do przodu; igły czekają bez dziania, gdy krzywka jest na H.']
+        ]
+      },
+      {
+        group: 'Sanki KH-930 i Pokrętło',
+        items: [
+          ['N — Zwykłe dzianie', 'Standardowy dżersej; przerabia wszystkie igły w pozycjach B i D.'],
+          ['H — Wstrzymanie (Hold)', 'Dźwignia H; omija igły w E przy dzianiu pięty, palców i skosów ramion rzędami skróconymi.'],
+          ['PART — Omijanie', 'Przycisk na sankach głównych; omija igły w jedną stronę przy dzianiu okrągłym.'],
+          ['T4 / T6 / T10 — Gęstość', 'Pokrętło naprężenia: T4 ścisły mankiet/ściągacz, T6 główny ścieg, T10 luźny rząd do zamykania.'],
+          ['RC — Licznik Rzędów', 'Liczy przejścia sanek. W dzianiu okrągłym na dwóch łożach 2 przejścia = 1 okrążenie.']
+        ]
+      },
+      {
+        group: 'Ściągacz KR-850',
+        items: [
+          ['H / P — Podział (Pitch)', 'Połowa podziału (H) mija igły KH i KR do ściągacza 1×1 i tuby; pełny podział (P) ustawia je naprzeciw.'],
+          ['PR — Omijanie KR', 'Dźwignia omijania na KR. Z przeciwnym PART na KH daje dzianie okrągłe; oba PR wstrzymują całe łoże KR.'],
+          ['Przesuw (Racking)', 'Przesuwa łoże ściągacza w lewo/prawo względem łoża głównego.']
+        ]
+      },
+      {
+        group: 'Ruchy i Techniki',
+        items: [
+          ['Strzałki ← / → / ←→', 'Kierunek sanek: ← z prawej na lewo, → z lewej na prawo, ←→ tam i z powrotem (koniec po prawej).'],
+          ['Zygzak + 3 rzędy okrągłe', 'Nabieranie 1×1: 1 rząd zygzak po KH+KR, grzebień + obciążniki, potem 3 przejścia okrągłe blokujące brzeg.'],
+          ['2 w dół, 1 w górę (Owijanie)', 'Poszerzanie rzędów skróconych: 2 igły do D, 1 rz., zewnętrzną igłę z powrotem do E, by uniknąć dziurek.'],
+          ['Lamówka (imitacja ściągacza)', 'Podwinięty mankiet na 1 łożu: dzianie 1×1, zawieszenie poprzeczek 1. rzędu na puste igły.'],
+          ['Ścieg Kitchener', 'Niewidoczny szew łączący oczka podeszwy i podbicia pod stopą.'],
+          ['Pięta Afterthought', 'Kontrastowa nitka pomocnicza na KH; później nabiera się oczka nad i pod nią na piętę.'],
+          ['Znaczniki Mankietu', 'Zaznacz 1. rząd mankietu (do zawieszenia lamówki) i koniec mankietu (do równego zszycia szwu).']
+        ]
+      }
+    ]
+  };
+
+  function renderGlossary() {
+    const body = document.getElementById('glossary-body');
+    if (!body) return;
+    const groups = GLOSSARY_DATA[currentLang] || GLOSSARY_DATA.en;
+    body.innerHTML = groups.map(g => {
+      const itemsHtml = g.items.map(([term, desc]) =>
+        `<div class="glossary-item"><div class="glossary-term">${term}</div><div class="glossary-desc">${desc}</div></div>`
+      ).join('');
+      return `<section class="glossary-group"><div class="glossary-group-title">${g.group}</div><div class="glossary-list">${itemsHtml}</div></section>`;
+    }).join('');
+  }
+
+  function setupGlossaryDock() {
+    const dock = document.getElementById('glossary-dock');
+    const trigger = document.getElementById('glossary-trigger');
+    const closeBtn = document.getElementById('glossary-close');
+    if (!dock || !trigger) return;
+
+    const setOpen = (on) => {
+      dock.classList.toggle('open', on);
+      trigger.setAttribute('aria-expanded', on ? 'true' : 'false');
+    };
+
+    trigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setOpen(!dock.classList.contains('open'));
+    });
+
+    if (closeBtn) {
+      closeBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setOpen(false);
+      });
+    }
+
+    document.addEventListener('click', (e) => {
+      if (dock.classList.contains('open') && !dock.contains(e.target)) {
+        setOpen(false);
+      }
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && dock.classList.contains('open')) {
+        setOpen(false);
+      }
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     const helpCtrl = setupHelpModal();
+    setupGlossaryDock();
     loadProgress();
     applyTheme(currentTheme);
 

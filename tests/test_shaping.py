@@ -155,10 +155,21 @@ def run_suite() -> int:
             assert page.input_value("#sock-start-from") == "cuff", "Switching back to single bed should reset tube to cuff"
             print(f"[PASS] Sock tab ({sock_summary!r}, {sock_rows} RC rows, single & double bed + tube afterthought heel)")
 
-            # 6. EN / PL toggle & embedded mode (?embed=1) postMessage sync
+            # 6. Right-side Glossary dock (click & hover + EN/PL translation)
+            assert page.is_visible("#glossary-trigger"), "Glossary icon trigger should be visible"
+            page.click("#glossary-trigger")
+            page.wait_for_timeout(200)
+            assert page.is_visible("#glossary-panel"), "Clicking glossary trigger should open panel"
+            assert "H — Hold Cam" in page.inner_text("#glossary-body")
+            assert "PR — Ribber Part" in page.inner_text("#glossary-body")
+            page.click("#glossary-close")
+            page.wait_for_timeout(200)
+
+            # 7. EN / PL toggle & embedded mode (?embed=1) postMessage sync
             page.click("#lang-toggle-btn")
             page.wait_for_timeout(100)
             assert "Kopiuj" in page.inner_text("#btn-copy-schedule")
+            assert "słownik" in page.inner_text("#glossary-trigger").lower()
             page.click("#lang-toggle-btn")
             page.wait_for_timeout(100)
             assert "Copy" in page.inner_text("#btn-copy-schedule")

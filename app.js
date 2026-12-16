@@ -692,7 +692,7 @@
     }));
 
     const bedRange = bedMode === 'double'
-      ? `KH+KR ${plan.bed} (${plan.n} sts · ${plan.half}/bed${startFrom === 'tube' ? ' · afterthought heel' : ' · KH heel / KR toe'})`
+      ? `KH+KR ${plan.bed} (${plan.n} sts · ${plan.half}/bed${startFrom === 'tube' ? ' · afterthought heel' : ' · heel & toe on KH'})`
       : `${plan.bed} (${plan.n} sts · ${plan.soleRange} heel / ${plan.instepRange} toe)`;
 
     return {
@@ -850,7 +850,7 @@
           parts.push(`<text x="${cx}" y="${((yToe0 + yToe1) / 2 + 3).toFixed(1)}" fill="${textCol}" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" text-anchor="middle">TOE (DEC)</text>`);
         } else {
           drawDbCup(yHeel0, yHeel1, 'HEEL (KH)');
-          drawDbCup(yToe0, yToe1, 'TOE (KR)');
+          drawDbCup(yToe0, yToe1, 'TOE (KH)');
         }
 
         parts.push(`<text x="${cx}" y="${topY - 8}" fill="${textCol}" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" text-anchor="middle">KH+KR ${p.bed} (${p.n} sts tubular) · ${p.totalRows} RC passes</text>`);

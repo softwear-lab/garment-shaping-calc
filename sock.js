@@ -117,10 +117,10 @@
 
       if (startFrom === 'toe') {
         steps.push({ section: 'cast-on', rc, kind: 'caston_db_toe', needles: dbBed, dir: 'R', working: n });
-        steps.push({ section: 'toe', rc, kind: 'holdhalf_db', needles: khRange, bed: 'KR', working: half });
-        steps.push(...shortRowSteps('toe', rc, 'left', half, k).map(s => Object.assign({}, s, { bed: 'KR' })));
+        steps.push({ section: 'toe', rc, kind: 'holdhalf_db', needles: krRange, bed: 'KH', working: half });
+        steps.push(...shortRowSteps('toe', rc, 'left', half, k).map(s => Object.assign({}, s, { bed: 'KH' })));
         rc += shortRows;
-        steps.push({ section: 'foot', rc, kind: 'releasehalf_db', needles: khRange, working: n });
+        steps.push({ section: 'foot', rc, kind: 'releasehalf_db', needles: krRange, working: n });
         steps.push({ section: 'foot', rc, kind: 'knit_db', rows: footRows, tension: 'T6', dir: 'RL', working: n });
         rc += footRows;
         steps.push({ section: 'heel', rc, kind: 'holdhalf_db', needles: krRange, bed: 'KH', working: half });
@@ -192,8 +192,8 @@
         steps.push({ section: 'foot', rc, kind: 'releasehalf_db', needles: krRange, working: n });
         steps.push({ section: 'foot', rc, kind: 'knit_db', rows: footRows, tension: 'T6', dir: 'RL', working: n });
         rc += footRows;
-        steps.push({ section: 'toe', rc, kind: 'holdhalf_db', needles: khRange, bed: 'KR', working: half });
-        steps.push(...shortRowSteps('toe', rc, 'left', half, k).map(s => Object.assign({}, s, { bed: 'KR' })));
+        steps.push({ section: 'toe', rc, kind: 'holdhalf_db', needles: krRange, bed: 'KH', working: half });
+        steps.push(...shortRowSteps('toe', rc, 'left', half, k).map(s => Object.assign({}, s, { bed: 'KH' })));
         rc += shortRows;
         steps.push({ section: 'finish', rc, kind: 'waste_db', rows: WASTE_ROWS, dir: 'RL', working: n });
         steps.push({ section: 'finish', rc, kind: 'graft', needles: `${khRange} ↔ ${krRange}`, working: half });
@@ -207,7 +207,7 @@
       return {
         gauge: { sts10: o.sts10, rows10: o.rows10 },
         footLengthCm: footLen, footCircCm: footCirc, easePct: o.easePct,
-        legCm: o.legCm, cuffCm: o.cuffCm, bedMode, cuffStyle, heelSide: 'KH', toeSide: 'KR', instepSide: 'KR',
+        legCm: o.legCm, cuffCm: o.cuffCm, bedMode, cuffStyle, heelSide: 'KH', toeSide: 'KH', instepSide: 'KR',
         startFrom,
         n, half, k, centre,
         cuffRows, legRows, heelRows: startFrom === 'tube' ? 2 : shortRows, footRows, toeRows: shortRows, totalRows: rc,

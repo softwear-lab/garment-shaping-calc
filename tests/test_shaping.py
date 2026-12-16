@@ -143,7 +143,8 @@ def run_suite() -> int:
 
             page.select_option("#sock-start-from", "toe")
             page.wait_for_timeout(120)
-            assert "KR" in page.locator("#rc-tbody tr", has_text="TOE").first.inner_text()
+            assert "KH" in page.locator("#rc-tbody tr", has_text="TOE").first.inner_text()
+            assert "[KH]" in page.locator("#rc-tbody tr", has_text="TOE").nth(1).inner_text()
 
             page.select_option("#sock-start-from", "tube")
             page.wait_for_timeout(120)

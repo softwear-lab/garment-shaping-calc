@@ -98,8 +98,11 @@
       faq1: '<strong>Steep taper note:</strong> If shaping requires &gt;1 stitch per row on an edge, switch to the <strong>Curve</strong> tab for stepped bind-offs instead of single-stitch transfers.',
       faq2: '<strong>Over 200 needles warning:</strong> Your piece exceeds the KH-930 bed width — knit in two panels or use a slightly finer tension dial.',
       tabSock: 'Sock',
-      sockInputs: 'Simple Flat Sock (single bed)',
-      tipSock: 'Single-bed flat sock: mock-rib hem cuff (T4) with start/end markers, short-row heel on one half and toe on the opposite half (so the toe graft sits under the foot), one side seam. Sock inputs are always in cm.',
+      sockInputs: 'Sock Shaping (KH-930 / KR-850)',
+      tipSock: 'Choose Single bed (flat, one side seam) or Double bed (tubular KH-930 + KR-850, seamless), cuff-down, toe-up, or tube with afterthought heel. Sock inputs are always in cm.',
+      sockBed: 'Bed setup',
+      sockBedSingle: 'Single bed (flat)',
+      sockBedDouble: 'Double bed (KH+KR)',
       sockSize: 'EU shoe size',
       sockCustom: 'Custom',
       sockFootLen: 'Foot length (cm)',
@@ -133,13 +136,25 @@
       sWaste: 'Held needles to D, cam lever N; knit {rows} rows waste yarn on all {n} needles, release',
       sGraft: 'Kitchener-graft the toe under the foot: {needles}',
       sSeam: 'Mattress-stitch the side seam toe → cuff (align cuff marker); unpick cuff waste yarn',
-      sockStartFrom: 'Start from',
-      sockFromCuff: 'Cuff (cuff-down)',
-      sockFromToe: 'Toe (toe-up)',
+      sockStartFrom: 'Method',
+      sockFromCuff: 'Cuff down',
+      sockFromToe: 'Toe up',
+      sockFromTube: 'Tube + afterthought heel',
       sCastonAll: 'Waste-yarn cast-on across all {n} needles ({bed}), ~8 rows waste yarn + ravel cord; carriage on the right',
       sTopHem: 'Folded cuff hem (cuff end): hang loops of marked 1st T4 row onto the needles, knit 1 loose row (T10) & latch bind-off',
       sGraftStart: 'Remove starting ravel cord/waste yarn & Kitchener-graft the toe under the foot: {needles}',
-      sSeamSimple: 'Mattress-stitch the side seam toe → cuff (align cuff marker); weave in ends'
+      sSeamSimple: 'Mattress-stitch the side seam toe → cuff (align cuff marker); weave in ends',
+      sCastonDb: '1×1 rib cast-on (KH+KR {needles}, H pitch, {n} sts total): zigzag row + 3 circular cast-on rows; carriage on the right',
+      sCastonDbToe: 'Tubular waste-yarn cast-on (KH+KR {needles}, {n} sts total): ~8 rows waste yarn + ravel cord; carriage on the right',
+      sKnitRib: '1×1 Rib cuff ({t}): knit {rows} passes — MARKER: mark cuff start & end for length reference',
+      sTubularStart: 'Switch to tubular (circular) knitting on KH+KR ({needles}): KH PART + KR PR (2 passes = 1 round)',
+      sKnitDb: 'Tubular main yarn, {t}: knit {rows} passes ({rounds} rounds)',
+      sRibBindoff: 'Cuff end: stretchy tubular or latch-tool rib bind-off across all stitches (MARKER: cuff end)',
+      sHoldHalfDb: 'Set {otherBed} to slip both ways (holds {needles}); set {bed} cam to H for short rows',
+      sReleaseHalfDb: 'Re-engage tubular knitting on KH+KR (cancel H, restore circular cams) → all {n} sts in work',
+      sLifeline: 'Afterthought heel marker: set KR to slip, knit 2 passes on {needles} with contrasting waste yarn / ravel cord; resume main yarn',
+      sWasteDb: 'Cancel H, knit {rows} circular passes waste yarn on KH+KR ({n} sts) & release',
+      sAfterthoughtHeel: 'Afterthought heel: pick up loops above & below waste-yarn lifeline on {needles}, remove lifeline, knit short-row heel cup (or decrease in round & graft)'
     },
     pl: {
       gaugeHeading: 'Próbka Ściegu (10×10 cm)',
@@ -229,8 +244,11 @@
       faq1: '<strong>Ostry skos:</strong> Gdy modelowanie wymaga &gt;1 oczka na rząd po jednej stronie, przełącz na zakładkę <strong>Pacha / Dekolt</strong>.',
       faq2: '<strong>Ponad 200 igieł:</strong> Szerokość przekracza łoże KH-930 — podziel element na dwie części lub użyj ciaśniejszej gęstości.',
       tabSock: 'Skarpeta',
-      sockInputs: 'Prosta Skarpeta (jedno łoże)',
-      tipSock: 'Skarpeta dziana płasko na jednym łożu: mankiet z imitacji ściągacza (T4) ze znacznikami początku/końca, pięta na jednej połowie i palce na drugiej (szew palców wypada pod stopą), jeden szew boczny. Wymiary skarpety zawsze w cm.',
+      sockInputs: 'Modelowanie Skarpety (KH-930 / KR-850)',
+      tipSock: 'Wybierz Jedno łoże (dziana płasko, jeden szew boczny) lub Dwa łoża (na okrągło KH-930 + KR-850, bez szwu), od mankietu, od palców lub tuba z piętą afterthought. Wymiary zawsze w cm.',
+      sockBed: 'Układ łóż',
+      sockBedSingle: 'Jedno łoże (płasko)',
+      sockBedDouble: 'Dwa łoża (KH+KR)',
       sockSize: 'Rozmiar buta EU',
       sockCustom: 'Własny',
       sockFootLen: 'Długość stopy (cm)',
@@ -264,13 +282,25 @@
       sWaste: 'Wstrzymane igły do D, dźwignia N; przerób {rows} rz. włóczką pomocniczą na wszystkich {n} igłach i zdejmij',
       sGraft: 'Zszyj palce ściegiem Kitchener pod stopą: {needles}',
       sSeam: 'Zszyj szew boczny ściegiem materacowym od palców do mankietu (wyrównaj znacznik mankietu); wypruj włóczkę pomocniczą',
-      sockStartFrom: 'Zacznij od',
-      sockFromCuff: 'Mankietu (od góry)',
-      sockFromToe: 'Palców (od palców do mankietu)',
+      sockStartFrom: 'Metoda',
+      sockFromCuff: 'Od mankietu',
+      sockFromToe: 'Od palców',
+      sockFromTube: 'Tuba + pięta afterthought',
       sCastonAll: 'Nabierz włóczką pomocniczą wszystkie {n} igły ({bed}), ~8 rz. pomocniczą + nitka do prucia; sanki po prawej',
       sTopHem: 'Podwinięty mankiet (koniec mankietu): zawieś oczka zaznaczonego 1. rzędu T4 na igły, przerób 1 luźny rząd (T10) i zamknij szydełkiem',
       sGraftStart: 'Wyciągnij nitkę początkową / włóczkę pomocniczą i zszyj palce ściegiem Kitchener pod stopą: {needles}',
-      sSeamSimple: 'Zszyj szew boczny ściegiem materacowym od palców do mankietu (wyrównaj znacznik mankietu); schowaj nitki'
+      sSeamSimple: 'Zszyj szew boczny ściegiem materacowym od palców do mankietu (wyrównaj znacznik mankietu); schowaj nitki',
+      sCastonDb: 'Nabieranie ściągacza 1×1 (KH+KR {needles}, podział H, {n} ocz.): rząd zygzak + 3 rzędy okrągłe; sanki po prawej',
+      sCastonDbToe: 'Okrągłe nabieranie włóczką pomocniczą (KH+KR {needles}, {n} ocz.): ~8 rz. pomocniczej + nitka do prucia; sanki po prawej',
+      sKnitRib: 'Ściągacz 1×1 ({t}): przerób {rows} przejść — ZNACZNIK: zaznacz początek i koniec mankietu',
+      sTubularStart: 'Przełącz na dzianie okrągłe KH+KR ({needles}): KH PART + KR PR (2 przejścia = 1 okrążenie)',
+      sKnitDb: 'Dzianie okrągłe, {t}: przerób {rows} przejść ({rounds} okrążeń)',
+      sRibBindoff: 'Koniec mankietu: elastyczne zamknięcie ściągacza lub szydełkiem na wszystkich oczkach (ZNACZNIK: koniec mankietu)',
+      sHoldHalfDb: 'Ustaw {otherBed} na omijanie w obie strony (trzyma {needles}); ustaw {bed} na H do rzędów skróconych',
+      sReleaseHalfDb: 'Przywróć dzianie okrągłe KH+KR (wyłącz H, ustaw krzywki okrągłe) → wszystkie {n} ocz. w pracy',
+      sLifeline: 'Znacznik pięty afterthought: KR na omijanie, przerób 2 przejścia na {needles} kontrastową włóczką / nitką do prucia; wróć do włóczki głównej',
+      sWasteDb: 'Wyłącz H, przerób {rows} przejść okrągłych włóczką pomocniczą na KH+KR ({n} ocz.) i zdejmij',
+      sAfterthoughtHeel: 'Pięta afterthought: nabierz oczka nad i pod kontrastową nitką na {needles}, wyprój nitkę i wydziergaj piętę rzędami skróconymi (lub zamknij na okrągło)'
     }
   };
 
@@ -539,20 +569,57 @@
     if (kind === 'tophem') return t('sTopHem');
     if (kind === 'holdhalf') return t('sHoldHalf', { needles: s.needles });
     if (kind === 'releasehalf') return t('sReleaseHalf', { needles: s.needles });
-    if (kind === 'hold') return t('sHold', { needle: s.needle, edge: t(s.edge === 'left' ? 'edgeLeft' : 'edgeRight') });
+    if (kind === 'hold') {
+      const base = t('sHold', { needle: s.needle, edge: t(s.edge === 'left' ? 'edgeLeft' : 'edgeRight') });
+      return s.bed ? `[${s.bed}] ${base}` : base;
+    }
     if (kind === 'return') {
-      if (s.partner) return t('sReturn2', { needle: s.needle, partner: s.partner });
-      return t('sReturn1', { needle: s.needle });
+      const base = s.partner ? t('sReturn2', { needle: s.needle, partner: s.partner }) : t('sReturn1', { needle: s.needle });
+      return s.bed ? `[${s.bed}] ${base}` : base;
     }
     if (kind === 'waste') return t('sWaste', { rows: s.rows, n: plan.n });
     if (kind === 'graft') return t('sGraft', { needles: s.needles });
     if (kind === 'graft_start') return t('sGraftStart', { needles: s.needles });
     if (kind === 'seam') return t('sSeam');
     if (kind === 'seam_simple') return t('sSeamSimple');
+    if (kind === 'caston_db') return t('sCastonDb', { needles: s.needles, n: plan.n });
+    if (kind === 'caston_db_toe') return t('sCastonDbToe', { needles: s.needles, n: plan.n });
+    if (kind === 'knit_rib') return t('sKnitRib', { t: s.tension, rows: s.rows });
+    if (kind === 'tubular_start') return t('sTubularStart', { needles: s.needles });
+    if (kind === 'knit_db') return t('sKnitDb', { t: s.tension, rows: s.rows, rounds: Math.floor(s.rows / 2) });
+    if (kind === 'rib_bindoff') return t('sRibBindoff');
+    if (kind === 'holdhalf_db') return t('sHoldHalfDb', { bed: s.bed, otherBed: s.bed === 'KH' ? 'KR' : 'KH', needles: s.needles });
+    if (kind === 'releasehalf_db') return t('sReleaseHalfDb', { n: plan.n });
+    if (kind === 'lifeline') return t('sLifeline', { needles: s.needles });
+    if (kind === 'waste_db') return t('sWasteDb', { rows: s.rows, n: plan.n });
+    if (kind === 'afterthought_heel') return t('sAfterthoughtHeel', { needles: s.needles });
     return kind;
   }
 
+  function syncSockBedUi(bedMode) {
+    const tubeOpt = document.getElementById('opt-sock-tube');
+    const startEl = document.getElementById('sock-start-from');
+    const heelWrap = document.getElementById('sock-heel-side-wrap');
+    const isDouble = bedMode === 'double';
+    if (tubeOpt) {
+      tubeOpt.hidden = !isDouble;
+      tubeOpt.disabled = !isDouble;
+    }
+    if (!isDouble && startEl && startEl.value === 'tube') {
+      startEl.value = 'cuff';
+    }
+    if (heelWrap) {
+      heelWrap.style.opacity = isDouble ? '0.45' : '';
+      const sel = document.getElementById('sock-heel-side');
+      if (sel) sel.disabled = isDouble;
+    }
+  }
+
   function computeSock(g) {
+    const bedEl = document.getElementById('sock-bed');
+    const bedMode = (bedEl && bedEl.value === 'double') ? 'double' : 'single';
+    syncSockBedUi(bedMode);
+
     const sizeSel = document.getElementById('sock-size');
     const euSize = sizeSel ? sizeSel.value : '39-40';
     const footLen = parseFloat(document.getElementById('sock-foot-len').value) || 25;
@@ -562,7 +629,8 @@
     const cuffCm = Math.max(1, parseFloat(document.getElementById('sock-cuff').value) || 3);
     const heelSide = (document.getElementById('sock-heel-side').value === 'right') ? 'right' : 'left';
     const startFromEl = document.getElementById('sock-start-from');
-    const startFrom = (startFromEl && startFromEl.value === 'toe') ? 'toe' : 'cuff';
+    const rawStart = startFromEl ? startFromEl.value : 'cuff';
+    const startFrom = rawStart === 'toe' ? 'toe' : (rawStart === 'tube' && bedMode === 'double' ? 'tube' : 'cuff');
 
     const plan = window.SockPlan.compute({
       sts10: g.sts10,
@@ -574,7 +642,8 @@
       legCm,
       cuffCm,
       heelSide,
-      startFrom
+      startFrom,
+      bedMode
     });
 
     const rows = plan.steps.map((s, idx) => ({
@@ -583,15 +652,19 @@
       dir: s.dir || null,
       sectionLabel: sockSectionLabel(s.section),
       action: formatSockStep(s, plan),
-      needles: s.needles || s.needle || plan.bed,
+      needles: s.needles || (s.bed ? `${s.bed} ${s.needle}` : null) || s.needle || plan.bed,
       totalSts: s.working
     }));
+
+    const bedRange = bedMode === 'double'
+      ? `KH+KR ${plan.bed} (${plan.n} sts · ${plan.half}/bed${startFrom === 'tube' ? ' · afterthought heel' : ' · KH heel / KR toe'})`
+      : `${plan.bed} (${plan.n} sts · ${plan.soleRange} heel / ${plan.instepRange} toe)`;
 
     return {
       mode: 'sock',
       plan,
-      maxSts: plan.n,
-      bedRange: `${plan.bed} (${plan.n} sts · ${plan.soleRange} heel / ${plan.instepRange} toe)`,
+      maxSts: bedMode === 'double' ? plan.half : plan.n,
+      bedRange,
       summary: t('sockSummary', { n: plan.n, k: plan.k, c: plan.centre, total: plan.totalRows }),
       subtitle: t('sockSubtitle', {
         cuff: plan.cuffRows,
@@ -672,77 +745,144 @@
     } else if (res.mode === 'sock') {
       const p = res.plan;
       const scale = bedHalfW / 100;
-      const halfW = Math.min(bedHalfW, p.half * scale);
-      const xL = cx - halfW;
-      const xR = cx + halfW;
-      const heelX0 = p.heelSide === 'left' ? xL : cx;
-      const heelX1 = p.heelSide === 'left' ? cx : xR;
-      const toeX0 = p.heelSide === 'left' ? cx : xL;
-      const toeX1 = p.heelSide === 'left' ? xR : cx;
-      const heelMid = (heelX0 + heelX1) / 2;
-      const toeMid = (toeX0 + toeX1) / 2;
-      const cFrac = p.centre / p.half;
-      const neckHalf = (halfW * cFrac) / 2;
+      if (p.bedMode === 'double') {
+        const dbHalfW = Math.min(bedHalfW, (p.half / 2) * scale);
+        const xL = cx - dbHalfW;
+        const xR = cx + dbHalfW;
+        const bedSpan = dbHalfW * 2;
+        const cFrac = p.centre / p.half;
+        const neckHalf = dbHalfW * cFrac;
 
-      // Highlight active needles on the bed ruler
-      parts.push(`<rect x="${xL.toFixed(1)}" y="${bedY + 2}" width="${(halfW * 2).toFixed(1)}" height="8" rx="2" fill="${strokeAccent}" opacity="0.45"/>`);
+        // Highlight active needles on both beds (centered around 0)
+        parts.push(`<rect x="${xL.toFixed(1)}" y="${bedY + 2}" width="${bedSpan.toFixed(1)}" height="8" rx="2" fill="${strokeAccent}" opacity="0.45"/>`);
 
-      // Carriage start & direction indicator on the right of the bed
-      const carX = Math.min(W - 88, xR + 14);
-      parts.push(`<text x="${carX.toFixed(1)}" y="${bedY - 4}" fill="${strokeAccent}" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">← CARRIAGE</text>`);
+        // Carriage start & direction indicator on the right of the bed
+        const carX = Math.min(W - 88, xR + 14);
+        parts.push(`<text x="${carX.toFixed(1)}" y="${bedY - 4}" fill="${strokeAccent}" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">← CARRIAGE</text>`);
 
-      // Full flat sock body (cuff + leg + foot)
-      parts.push(`<rect x="${xL.toFixed(1)}" y="${topY}" width="${(halfW * 2).toFixed(1)}" height="${botY - topY}" fill="${fillSoft}" stroke="${strokeAccent}" stroke-width="2"/>`);
+        // Tubular sock body (KH + KR)
+        parts.push(`<rect x="${xL.toFixed(1)}" y="${topY}" width="${bedSpan.toFixed(1)}" height="${botY - topY}" rx="3" fill="${fillSoft}" stroke="${strokeAccent}" stroke-width="2"/>`);
 
-      // Horizontal bands (bottom -> top)
-      const tot = Math.max(1, p.totalRows);
-      const scaleY = (rows) => (rows / tot) * (botY - topY);
-      let yHeel0, yHeel1, yToe0, yToe1, yCuff, yCuffStart, yLegMid;
-      if (p.startFrom === 'toe') {
-        yToe0 = botY;
-        yToe1 = yToe0 - scaleY(p.toeRows);
-        yHeel0 = yToe1 - scaleY(p.footRows);
-        yHeel1 = yHeel0 - scaleY(p.heelRows);
-        yCuff = topY + scaleY(p.cuffRows);
-        yCuffStart = yCuff;
-        yLegMid = (yHeel1 + yCuff) / 2;
+        const tot = Math.max(1, p.totalRows);
+        const scaleY = (rows) => (rows / tot) * (botY - topY);
+        let yHeel0, yHeel1, yToe0, yToe1, yCuff, yCuffStart;
+        if (p.startFrom === 'toe') {
+          yToe0 = botY;
+          yToe1 = yToe0 - scaleY(p.toeRows);
+          yHeel0 = yToe1 - scaleY(p.footRows);
+          yHeel1 = yHeel0 - scaleY(p.heelRows);
+          yCuff = topY + scaleY(p.cuffRows);
+          yCuffStart = yCuff;
+        } else {
+          yCuff = botY - scaleY(p.cuffRows);
+          yCuffStart = botY;
+          yHeel0 = yCuff - scaleY(p.legRows);
+          yHeel1 = yHeel0 - scaleY(p.heelRows);
+          yToe0 = yHeel1 - scaleY(p.footRows);
+          yToe1 = topY;
+        }
+        parts.push(`<line x1="${xL.toFixed(1)}" y1="${yCuff.toFixed(1)}" x2="${xR.toFixed(1)}" y2="${yCuff.toFixed(1)}" stroke="${strokeAccent}" stroke-dasharray="4 2" stroke-width="1.2"/>`);
+        parts.push(`<circle cx="${xR.toFixed(1)}" cy="${yCuffStart.toFixed(1)}" r="3.2" fill="${strokeAccent}"/>`);
+        parts.push(`<circle cx="${xR.toFixed(1)}" cy="${yCuff.toFixed(1)}" r="3.2" fill="${strokeAccent}"/>`);
+        parts.push(`<text x="${(xR + 8).toFixed(1)}" y="${((yCuffStart + yCuff) / 2 + 3).toFixed(1)}" fill="${textCol}" font-family="JetBrains Mono, monospace" font-size="9">◆ 1×1 RIB (T4) MARKERS</text>`);
+
+        const drawDbCup = (y0, y1, label) => {
+          const ym = (y0 + y1) / 2;
+          const pts = [
+            `${xL.toFixed(1)},${y0.toFixed(1)}`,
+            `${(cx - neckHalf).toFixed(1)},${ym.toFixed(1)}`,
+            `${xL.toFixed(1)},${y1.toFixed(1)}`,
+            `${xR.toFixed(1)},${y1.toFixed(1)}`,
+            `${(cx + neckHalf).toFixed(1)},${ym.toFixed(1)}`,
+            `${xR.toFixed(1)},${y0.toFixed(1)}`
+          ].join(' ');
+          parts.push(`<polygon points="${pts}" fill="${strokeAccent}" fill-opacity="0.22" stroke="${strokeAccent}" stroke-width="1.4"/>`);
+          parts.push(`<text x="${cx}" y="${(ym + 3).toFixed(1)}" fill="${textCol}" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" text-anchor="middle">${label}</text>`);
+        };
+
+        if (p.startFrom === 'tube') {
+          const yLife = (yHeel0 + yHeel1) / 2;
+          parts.push(`<line x1="${xL.toFixed(1)}" y1="${yLife.toFixed(1)}" x2="${xR.toFixed(1)}" y2="${yLife.toFixed(1)}" stroke="${strokeAccent}" stroke-dasharray="5 3" stroke-width="2"/>`);
+          parts.push(`<text x="${(xR + 8).toFixed(1)}" y="${(yLife + 3).toFixed(1)}" fill="${strokeAccent}" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600">← AFTERTHOUGHT HEEL (KH)</text>`);
+        } else {
+          drawDbCup(yHeel0, yHeel1, 'HEEL (KH)');
+        }
+        drawDbCup(yToe0, yToe1, 'TOE (KR)');
+
+        parts.push(`<text x="${cx}" y="${topY - 8}" fill="${textCol}" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" text-anchor="middle">KH+KR ${p.bed} (${p.n} sts tubular) · ${p.totalRows} RC passes</text>`);
       } else {
-        yCuff = botY - scaleY(p.cuffRows);
-        yCuffStart = botY;
-        yHeel0 = yCuff - scaleY(p.legRows);
-        yHeel1 = yHeel0 - scaleY(p.heelRows);
-        yToe0 = yHeel1 - scaleY(p.footRows);
-        yToe1 = topY;
-        yLegMid = (yCuff + yHeel0) / 2;
+        const halfW = Math.min(bedHalfW, p.half * scale);
+        const xL = cx - halfW;
+        const xR = cx + halfW;
+        const heelX0 = p.heelSide === 'left' ? xL : cx;
+        const heelX1 = p.heelSide === 'left' ? cx : xR;
+        const toeX0 = p.heelSide === 'left' ? cx : xL;
+        const toeX1 = p.heelSide === 'left' ? xR : cx;
+        const heelMid = (heelX0 + heelX1) / 2;
+        const toeMid = (toeX0 + toeX1) / 2;
+        const cFrac = p.centre / p.half;
+        const neckHalf = (halfW * cFrac) / 2;
+
+        // Highlight active needles on the bed ruler
+        parts.push(`<rect x="${xL.toFixed(1)}" y="${bedY + 2}" width="${(halfW * 2).toFixed(1)}" height="8" rx="2" fill="${strokeAccent}" opacity="0.45"/>`);
+
+        // Carriage start & direction indicator on the right of the bed
+        const carX = Math.min(W - 88, xR + 14);
+        parts.push(`<text x="${carX.toFixed(1)}" y="${bedY - 4}" fill="${strokeAccent}" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">← CARRIAGE</text>`);
+
+        // Full flat sock body (cuff + leg + foot)
+        parts.push(`<rect x="${xL.toFixed(1)}" y="${topY}" width="${(halfW * 2).toFixed(1)}" height="${botY - topY}" fill="${fillSoft}" stroke="${strokeAccent}" stroke-width="2"/>`);
+
+        // Horizontal bands (bottom -> top)
+        const tot = Math.max(1, p.totalRows);
+        const scaleY = (rows) => (rows / tot) * (botY - topY);
+        let yHeel0, yHeel1, yToe0, yToe1, yCuff, yCuffStart, yLegMid;
+        if (p.startFrom === 'toe') {
+          yToe0 = botY;
+          yToe1 = yToe0 - scaleY(p.toeRows);
+          yHeel0 = yToe1 - scaleY(p.footRows);
+          yHeel1 = yHeel0 - scaleY(p.heelRows);
+          yCuff = topY + scaleY(p.cuffRows);
+          yCuffStart = yCuff;
+          yLegMid = (yHeel1 + yCuff) / 2;
+        } else {
+          yCuff = botY - scaleY(p.cuffRows);
+          yCuffStart = botY;
+          yHeel0 = yCuff - scaleY(p.legRows);
+          yHeel1 = yHeel0 - scaleY(p.heelRows);
+          yToe0 = yHeel1 - scaleY(p.footRows);
+          yToe1 = topY;
+          yLegMid = (yCuff + yHeel0) / 2;
+        }
+        parts.push(`<line x1="${xL.toFixed(1)}" y1="${yCuff.toFixed(1)}" x2="${xR.toFixed(1)}" y2="${yCuff.toFixed(1)}" stroke="${strokeAccent}" stroke-dasharray="4 2" stroke-width="1.2"/>`);
+
+        // Cuff start/end marker callout
+        parts.push(`<circle cx="${xR.toFixed(1)}" cy="${yCuffStart.toFixed(1)}" r="3.2" fill="${strokeAccent}"/>`);
+        parts.push(`<circle cx="${xR.toFixed(1)}" cy="${yCuff.toFixed(1)}" r="3.2" fill="${strokeAccent}"/>`);
+        parts.push(`<text x="${(xR + 8).toFixed(1)}" y="${((yCuffStart + yCuff) / 2 + 3).toFixed(1)}" fill="${textCol}" font-family="JetBrains Mono, monospace" font-size="9">◆ CUFF (T4) MARKERS</text>`);
+
+        // Heel (on heelSide) & Toe (on opposite half, so toe graft is under foot)
+        const drawCup = (x0, x1, y0, y1, label) => {
+          const mid = (x0 + x1) / 2;
+          const ym = (y0 + y1) / 2;
+          const pts = [
+            `${x0.toFixed(1)},${y0.toFixed(1)}`,
+            `${(mid - neckHalf).toFixed(1)},${ym.toFixed(1)}`,
+            `${x0.toFixed(1)},${y1.toFixed(1)}`,
+            `${x1.toFixed(1)},${y1.toFixed(1)}`,
+            `${(mid + neckHalf).toFixed(1)},${ym.toFixed(1)}`,
+            `${x1.toFixed(1)},${y0.toFixed(1)}`
+          ].join(' ');
+          parts.push(`<polygon points="${pts}" fill="${strokeAccent}" fill-opacity="0.22" stroke="${strokeAccent}" stroke-width="1.4"/>`);
+          parts.push(`<text x="${mid.toFixed(1)}" y="${(ym + 3).toFixed(1)}" fill="${textCol}" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" text-anchor="middle">${label}</text>`);
+        };
+        drawCup(heelX0, heelX1, yHeel0, yHeel1, 'HEEL');
+        drawCup(toeX0, toeX1, yToe0, yToe1, 'TOE');
+
+        parts.push(`<text x="${cx}" y="${topY - 8}" fill="${textCol}" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" text-anchor="middle">${p.n} sts (${p.bed}) · ${p.totalRows} rows total</text>`);
+        parts.push(`<text x="${heelMid.toFixed(1)}" y="${(yLegMid + 3).toFixed(1)}" fill="${dimCol}" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">SOLE</text>`);
+        parts.push(`<text x="${toeMid.toFixed(1)}" y="${(yLegMid + 3).toFixed(1)}" fill="${dimCol}" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">INSTEP</text>`);
       }
-      parts.push(`<line x1="${xL.toFixed(1)}" y1="${yCuff.toFixed(1)}" x2="${xR.toFixed(1)}" y2="${yCuff.toFixed(1)}" stroke="${strokeAccent}" stroke-dasharray="4 2" stroke-width="1.2"/>`);
-
-      // Cuff start/end marker callout
-      parts.push(`<circle cx="${xR.toFixed(1)}" cy="${yCuffStart.toFixed(1)}" r="3.2" fill="${strokeAccent}"/>`);
-      parts.push(`<circle cx="${xR.toFixed(1)}" cy="${yCuff.toFixed(1)}" r="3.2" fill="${strokeAccent}"/>`);
-      parts.push(`<text x="${(xR + 8).toFixed(1)}" y="${((yCuffStart + yCuff) / 2 + 3).toFixed(1)}" fill="${textCol}" font-family="JetBrains Mono, monospace" font-size="9">◆ CUFF (T4) MARKERS</text>`);
-
-      // Heel (on heelSide) & Toe (on opposite half, so toe graft is under foot)
-      const drawCup = (x0, x1, y0, y1, label) => {
-        const mid = (x0 + x1) / 2;
-        const ym = (y0 + y1) / 2;
-        const pts = [
-          `${x0.toFixed(1)},${y0.toFixed(1)}`,
-          `${(mid - neckHalf).toFixed(1)},${ym.toFixed(1)}`,
-          `${x0.toFixed(1)},${y1.toFixed(1)}`,
-          `${x1.toFixed(1)},${y1.toFixed(1)}`,
-          `${(mid + neckHalf).toFixed(1)},${ym.toFixed(1)}`,
-          `${x1.toFixed(1)},${y0.toFixed(1)}`
-        ].join(' ');
-        parts.push(`<polygon points="${pts}" fill="${strokeAccent}" fill-opacity="0.22" stroke="${strokeAccent}" stroke-width="1.4"/>`);
-        parts.push(`<text x="${mid.toFixed(1)}" y="${(ym + 3).toFixed(1)}" fill="${textCol}" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" text-anchor="middle">${label}</text>`);
-      };
-      drawCup(heelX0, heelX1, yHeel0, yHeel1, 'HEEL');
-      drawCup(toeX0, toeX1, yToe0, yToe1, 'TOE');
-
-      parts.push(`<text x="${cx}" y="${topY - 8}" fill="${textCol}" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" text-anchor="middle">${p.n} sts (${p.bed}) · ${p.totalRows} rows total</text>`);
-      parts.push(`<text x="${heelMid.toFixed(1)}" y="${(yLegMid + 3).toFixed(1)}" fill="${dimCol}" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">SOLE</text>`);
-      parts.push(`<text x="${toeMid.toFixed(1)}" y="${(yLegMid + 3).toFixed(1)}" fill="${dimCol}" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">INSTEP</text>`);
     } else {
       const boxW = 240;
       const x0 = cx - boxW / 2;
@@ -1127,6 +1267,8 @@
         recalculate();
       });
     }
+    const sockBedEl = document.getElementById('sock-bed');
+    if (sockBedEl) sockBedEl.addEventListener('change', recalculate);
     const sockHeelEl = document.getElementById('sock-heel-side');
     if (sockHeelEl) sockHeelEl.addEventListener('change', recalculate);
     const sockStartEl = document.getElementById('sock-start-from');

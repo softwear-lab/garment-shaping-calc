@@ -134,7 +134,26 @@ def run_suite() -> int:
             assert "RC 116" in first_heel_rc, f"Expected heel at RC 116 (after 44 toe + 72 foot), got {first_heel_rc!r}"
             page.select_option("#sock-start-from", "cuff")
             page.wait_for_timeout(100)
-            print(f"[PASS] Sock tab ({sock_summary!r}, {sock_rows} RC rows, T4 cuff, markers, arrows, opposite toe, MD export)")
+
+            # 5c. Double-bed sock methods: cuff-down, toe-up, tube + afterthought heel
+            page.select_option("#sock-bed", "double")
+            page.wait_for_timeout(120)
+            assert "KH+KR L16–R16" in page.inner_text("#bed-range-note")
+            assert page.locator("#opt-sock-tube").is_enabled(), "Tube option should be enabled in double-bed mode"
+
+            page.select_option("#sock-start-from", "toe")
+            page.wait_for_timeout(120)
+            assert "KR" in page.locator("#rc-tbody tr", has_text="TOE").first.inner_text()
+
+            page.select_option("#sock-start-from", "tube")
+            page.wait_for_timeout(120)
+            assert "afterthought" in page.inner_text("#bed-range-note").lower()
+            assert "AFTERTHOUGHT HEEL" in page.locator("#svg-stage svg").text_content()
+
+            page.select_option("#sock-bed", "single")
+            page.wait_for_timeout(100)
+            assert page.input_value("#sock-start-from") == "cuff", "Switching back to single bed should reset tube to cuff"
+            print(f"[PASS] Sock tab ({sock_summary!r}, {sock_rows} RC rows, single & double bed + tube afterthought heel)")
 
             # 6. EN / PL toggle & embedded mode (?embed=1) postMessage sync
             page.click("#lang-toggle-btn")

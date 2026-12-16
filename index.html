@@ -176,11 +176,28 @@
             </label>
           </section>
 
-          <!-- Panel D: Simple Flat Sock Inputs -->
+          <!-- Panel D: Sock Shaping Inputs -->
           <section class="sidebar-group mode-panel hidden" id="panel-sock">
             <div class="group-heading label-with-tip">
-              <span data-i18n="sockInputs">Simple Flat Sock (single bed)</span>
-              <span class="sl-tip" tabindex="0" data-tip-i18n="tipSock" data-tip="Single-bed flat sock: mock-rib hem cuff (T4) with start/end markers, short-row heel on one half and toe on the opposite half (so the toe graft sits under the foot), one side seam. Sock inputs are always in cm.">?</span>
+              <span data-i18n="sockInputs">Sock Shaping (KH-930 / KR-850)</span>
+              <span class="sl-tip" tabindex="0" data-tip-i18n="tipSock" data-tip="Choose Single bed (flat, one side seam) or Double bed (tubular KH-930 + KR-850, seamless), cuff-down, toe-up, or tube with afterthought heel. Sock inputs are always in cm.">?</span>
+            </div>
+            <div class="two-col-inputs">
+              <label class="num-field">
+                <span data-i18n="sockBed">Bed setup</span>
+                <select id="sock-bed">
+                  <option value="single" selected data-i18n="sockBedSingle">Single bed (flat)</option>
+                  <option value="double" data-i18n="sockBedDouble">Double bed (KH+KR)</option>
+                </select>
+              </label>
+              <label class="num-field">
+                <span data-i18n="sockStartFrom">Method</span>
+                <select id="sock-start-from">
+                  <option value="cuff" selected data-i18n="sockFromCuff">Cuff down</option>
+                  <option value="toe" data-i18n="sockFromToe">Toe up</option>
+                  <option value="tube" id="opt-sock-tube" hidden disabled data-i18n="sockFromTube">Tube + afterthought heel</option>
+                </select>
+              </label>
             </div>
             <div class="two-col-inputs">
               <label class="num-field">
@@ -195,7 +212,7 @@
                   <option value="custom" data-i18n="sockCustom">Custom</option>
                 </select>
               </label>
-              <label class="num-field">
+              <label class="num-field" id="sock-heel-side-wrap">
                 <span data-i18n="sockHeelSide">Heel on (toe opposite)</span>
                 <select id="sock-heel-side">
                   <option value="left" selected data-i18n="sockLeft">Left half (L)</option>
@@ -223,19 +240,10 @@
                 <input type="number" id="sock-cuff" value="3" min="1" max="10" step="0.5">
               </label>
             </div>
-            <div class="two-col-inputs">
-              <label class="num-field">
-                <span data-i18n="sockEase">Negative ease (%)</span>
-                <input type="number" id="sock-ease" value="13" min="0" max="25" step="1">
-              </label>
-              <label class="num-field">
-                <span data-i18n="sockStartFrom">Start from</span>
-                <select id="sock-start-from">
-                  <option value="cuff" selected data-i18n="sockFromCuff">Cuff (cuff-down)</option>
-                  <option value="toe" data-i18n="sockFromToe">Toe (toe-up)</option>
-                </select>
-              </label>
-            </div>
+            <label class="num-field">
+              <span data-i18n="sockEase">Negative ease (%)</span>
+              <input type="number" id="sock-ease" value="13" min="0" max="25" step="1">
+            </label>
           </section>
 
         </div>
@@ -416,7 +424,7 @@
     <span class="toast-message"></span>
   </div>
 
-  <script src="sock.js?v=3"></script>
-  <script src="app.js?v=7"></script>
+  <script src="sock.js?v=4"></script>
+  <script src="app.js?v=8"></script>
 </body>
 </html>

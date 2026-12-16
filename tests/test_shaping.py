@@ -161,8 +161,9 @@ def run_suite() -> int:
             page.wait_for_timeout(200)
             assert page.is_visible("#glossary-panel"), "Clicking glossary trigger should open panel"
             assert page.locator("#glossary-body svg").is_visible(), "Carriage diagrams SVG should render in glossary"
-            assert "PART L" in page.locator("#glossary-body svg").text_content()
-            assert "PR L" in page.locator("#glossary-body svg").text_content()
+            assert "PART" in page.locator("#glossary-body svg").text_content()
+            assert "N / P.R." in page.locator("#glossary-body svg").text_content()
+            assert "lili" in page.locator("#glossary-body svg").text_content()
             assert "H — Hold Cam" in page.inner_text("#glossary-body")
             assert "PR — Ribber Part" in page.inner_text("#glossary-body")
             assert page.locator("#glossary-body .glossary-link").count() >= 10, "Expected helpful tutorial links in glossary"

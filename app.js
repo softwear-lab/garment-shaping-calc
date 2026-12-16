@@ -1316,69 +1316,88 @@
     const isPl = currentLang === 'pl';
     const khTitle = isPl ? 'Sanki KH-930 (łoże główne)' : 'KH-930 Main Carriage';
     const krTitle = isPl ? 'Sanki KR-850 (ściągacz) + łoże' : 'KR-850 Ribber Carriage + Bed';
-    const dialLbl = isPl ? 'Gęstość T4/T6' : 'Tension T4/T6';
     const holdLbl = isPl ? 'Hold N/H' : 'Hold N/H';
-    const changeLbl = isPl ? 'Pokrętło NL/KC' : 'Knob NL/KC';
-    const plainLbl = isPl ? 'PLAIN (reset → N)' : 'PLAIN (reset → N)';
-    const prLbl = isPl ? 'Dźwignia PR / N' : 'PR / N Lever';
-    const pitchLbl = isPl ? 'Podział P / H' : 'Pitch P / H';
-    const rackLbl = isPl ? 'Przesuw (5 = środek)' : 'Racking (5 = center)';
+    const relLbl = isPl ? 'Reset (N)' : 'Release';
+    const knobLbl = isPl ? 'NL / KCI / KCII' : 'NL / KCI / KCII';
+    const camLbl = isPl ? 'Przyciski (PART / TUCK / MC)' : 'Cam Buttons (PART / TUCK / MC)';
+    const krHoldLbl = isPl ? 'Hold L / R' : 'Hold L / R';
+    const prLbl = isPl ? 'N / P.R.' : 'N / P.R.';
+    const tuckLbl = isPl ? 'Tuck' : 'Tuck';
+    const liliLbl = isPl ? 'KR Pokrętło' : 'KR Knob';
+    const slideLbl = isPl ? 'Suwak (Slide)' : 'Slide Lever';
+    const pitchLbl = isPl ? 'Podział (Pitch)' : 'Half Pitch Lever';
+    const rackLbl = isPl ? 'Przesuw (Racking)' : 'Racking Indicator';
 
-    return `<svg viewBox="0 0 330 278" width="330" height="278" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Brother KH-930 and KR-850 carriage control diagrams">
-      <!-- KH-930 Main Carriage -->
+    return `<svg viewBox="0 0 330 318" width="330" height="318" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Brother KH-930 and KR-850 carriage control diagrams">
+      <!-- KH-930 Main Carriage (per User Guide p.2 & KR-850 manual p.5) -->
       <text x="165" y="13" fill="var(--sl-text-dim)" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" text-anchor="middle">${khTitle}</text>
-      <rect x="18" y="20" width="294" height="104" rx="8" fill="var(--sl-surface)" stroke="var(--sl-border)" stroke-width="1.4"/>
-      <!-- Tension Dial -->
-      <circle cx="165" cy="46" r="18" fill="var(--sl-bg-inset)" stroke="var(--sl-accent)" stroke-width="1.6"/>
-      <text x="165" y="49" fill="var(--sl-accent)" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" text-anchor="middle">T4–10</text>
-      <text x="165" y="72" fill="var(--sl-text-muted)" font-family="JetBrains Mono, monospace" font-size="7.5" text-anchor="middle">${dialLbl}</text>
-      <!-- Holding Cam Lever (Left) -->
-      <rect x="30" y="34" width="48" height="24" rx="4" fill="var(--sl-accent-soft)" stroke="var(--sl-accent)" stroke-width="1.2"/>
-      <text x="54" y="49" fill="var(--sl-accent)" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" text-anchor="middle">N / H</text>
-      <text x="54" y="68" fill="var(--sl-text-muted)" font-family="JetBrains Mono, monospace" font-size="7.5" text-anchor="middle">${holdLbl}</text>
-      <!-- Change Knob (Right) -->
-      <rect x="242" y="34" width="58" height="24" rx="4" fill="var(--sl-bg-inset)" stroke="var(--sl-border)" stroke-width="1.2"/>
-      <text x="271" y="49" fill="var(--sl-text)" font-family="JetBrains Mono, monospace" font-size="8" font-weight="600" text-anchor="middle">NL / KC</text>
-      <text x="271" y="68" fill="var(--sl-text-muted)" font-family="JetBrains Mono, monospace" font-size="7.5" text-anchor="middle">${changeLbl}</text>
-      <!-- Cam Buttons Row -->
-      <rect x="52" y="80" width="42" height="18" rx="3" fill="var(--sl-accent-soft)" stroke="var(--sl-accent)" stroke-width="1.1"/>
-      <text x="73" y="92" fill="var(--sl-accent)" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="700" text-anchor="middle">PART L</text>
-      <rect x="98" y="80" width="38" height="18" rx="3" fill="var(--sl-bg-inset)" stroke="var(--sl-border)" stroke-width="1"/>
-      <text x="117" y="92" fill="var(--sl-text-muted)" font-family="JetBrains Mono, monospace" font-size="7.5" text-anchor="middle">TUCK</text>
-      <rect x="140" y="80" width="50" height="18" rx="3" fill="var(--sl-bg-inset)" stroke="var(--sl-border)" stroke-width="1"/>
-      <text x="165" y="92" fill="var(--sl-text)" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="600" text-anchor="middle">MC</text>
-      <rect x="194" y="80" width="38" height="18" rx="3" fill="var(--sl-bg-inset)" stroke="var(--sl-border)" stroke-width="1"/>
-      <text x="213" y="92" fill="var(--sl-text-muted)" font-family="JetBrains Mono, monospace" font-size="7.5" text-anchor="middle">TUCK</text>
-      <rect x="236" y="80" width="42" height="18" rx="3" fill="var(--sl-accent-soft)" stroke="var(--sl-accent)" stroke-width="1.1"/>
-      <text x="257" y="92" fill="var(--sl-accent)" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="700" text-anchor="middle">PART R</text>
-      <!-- Plain Release Bar -->
-      <rect x="108" y="103" width="114" height="14" rx="3" fill="var(--sl-bg-inset)" stroke="var(--sl-border)" stroke-width="1"/>
-      <text x="165" y="113" fill="var(--sl-text-muted)" font-family="JetBrains Mono, monospace" font-size="7.5" text-anchor="middle">${plainLbl}</text>
+      <rect x="18" y="20" width="294" height="96" rx="8" fill="var(--sl-surface)" stroke="var(--sl-border)" stroke-width="1.4"/>
+      <!-- Tension Dial (top center) -->
+      <circle cx="165" cy="46" r="17" fill="var(--sl-bg-inset)" stroke="var(--sl-accent)" stroke-width="1.6"/>
+      <text x="165" y="49" fill="var(--sl-accent)" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700" text-anchor="middle">T4–10</text>
+      <!-- Change Knob (top right) -->
+      <circle cx="276" cy="42" r="13" fill="var(--sl-bg-inset)" stroke="var(--sl-border)" stroke-width="1.2"/>
+      <line x1="276" y1="31" x2="276" y2="53" stroke="var(--sl-text-muted)" stroke-width="1.3"/>
+      <text x="276" y="65" fill="var(--sl-text-muted)" font-family="JetBrains Mono, monospace" font-size="7" text-anchor="middle">${knobLbl}</text>
+      <!-- Holding Cam Lever (middle-left) & Cam Button Release Lever (to its right) -->
+      <rect x="28" y="54" width="52" height="16" rx="4" fill="var(--sl-accent-soft)" stroke="var(--sl-accent)" stroke-width="1.2"/>
+      <text x="54" y="65" fill="var(--sl-accent)" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="700" text-anchor="middle">${holdLbl}</text>
+      <rect x="86" y="54" width="44" height="16" rx="4" fill="var(--sl-bg-inset)" stroke="var(--sl-border)" stroke-width="1.1"/>
+      <text x="108" y="65" fill="var(--sl-text)" font-family="JetBrains Mono, monospace" font-size="7" text-anchor="middle">${relLbl}</text>
+      <!-- Cam Buttons (bottom center row) -->
+      <rect x="84" y="81" width="36" height="15" rx="2.5" fill="var(--sl-accent-soft)" stroke="var(--sl-accent)" stroke-width="1.1"/>
+      <text x="102" y="91" fill="var(--sl-accent)" font-family="JetBrains Mono, monospace" font-size="7" font-weight="700" text-anchor="middle">PART</text>
+      <rect x="124" y="81" width="36" height="15" rx="2.5" fill="var(--sl-bg-inset)" stroke="var(--sl-border)" stroke-width="1"/>
+      <text x="142" y="91" fill="var(--sl-text-muted)" font-family="JetBrains Mono, monospace" font-size="7" text-anchor="middle">TUCK</text>
+      <rect x="164" y="81" width="42" height="15" rx="2.5" fill="var(--sl-bg-inset)" stroke="var(--sl-border)" stroke-width="1"/>
+      <text x="185" y="91" fill="var(--sl-text)" font-family="JetBrains Mono, monospace" font-size="7" font-weight="600" text-anchor="middle">MC</text>
+      <rect x="210" y="81" width="36" height="15" rx="2.5" fill="var(--sl-accent-soft)" stroke="var(--sl-accent)" stroke-width="1.1"/>
+      <text x="228" y="91" fill="var(--sl-accent)" font-family="JetBrains Mono, monospace" font-size="7" font-weight="700" text-anchor="middle">PART</text>
+      <text x="165" y="109" fill="var(--sl-text-muted)" font-family="JetBrains Mono, monospace" font-size="7" text-anchor="middle">${camLbl}</text>
 
-      <!-- KR-850 Ribber Carriage -->
-      <text x="165" y="146" fill="var(--sl-text-dim)" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" text-anchor="middle">${krTitle}</text>
-      <rect x="18" y="153" width="294" height="82" rx="8" fill="var(--sl-surface)" stroke="var(--sl-border)" stroke-width="1.4"/>
-      <!-- KR Tension Dial -->
-      <circle cx="165" cy="178" r="16" fill="var(--sl-bg-inset)" stroke="var(--sl-accent)" stroke-width="1.5"/>
-      <text x="165" y="181" fill="var(--sl-accent)" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700" text-anchor="middle">KR T</text>
-      <!-- PR Levers (Left & Right) -->
-      <rect x="30" y="166" width="52" height="24" rx="4" fill="var(--sl-accent-soft)" stroke="var(--sl-accent)" stroke-width="1.2"/>
-      <text x="56" y="181" fill="var(--sl-accent)" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700" text-anchor="middle">PR L</text>
-      <text x="56" y="201" fill="var(--sl-text-muted)" font-family="JetBrains Mono, monospace" font-size="7.5" text-anchor="middle">${prLbl}</text>
-      <rect x="248" y="166" width="52" height="24" rx="4" fill="var(--sl-accent-soft)" stroke="var(--sl-accent)" stroke-width="1.2"/>
-      <text x="274" y="181" fill="var(--sl-accent)" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700" text-anchor="middle">PR R</text>
-      <text x="274" y="201" fill="var(--sl-text-muted)" font-family="JetBrains Mono, monospace" font-size="7.5" text-anchor="middle">${prLbl}</text>
-      <!-- LILI / Tuck Levers -->
-      <rect x="108" y="207" width="48" height="18" rx="3" fill="var(--sl-bg-inset)" stroke="var(--sl-border)" stroke-width="1"/>
-      <text x="132" y="219" fill="var(--sl-text-muted)" font-family="JetBrains Mono, monospace" font-size="7.5" text-anchor="middle">LILI L</text>
-      <rect x="174" y="207" width="48" height="18" rx="3" fill="var(--sl-bg-inset)" stroke="var(--sl-border)" stroke-width="1"/>
-      <text x="198" y="219" fill="var(--sl-text-muted)" font-family="JetBrains Mono, monospace" font-size="7.5" text-anchor="middle">LILI R</text>
+      <!-- KR-850 Ribber Carriage (per KR-850 manual p.5) -->
+      <text x="165" y="134" fill="var(--sl-text-dim)" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" text-anchor="middle">${krTitle}</text>
+      <rect x="18" y="141" width="294" height="108" rx="8" fill="var(--sl-surface)" stroke="var(--sl-border)" stroke-width="1.4"/>
+      <!-- Holding Cam Levers (top left & top right) -->
+      <rect x="28" y="149" width="60" height="14" rx="3" fill="var(--sl-bg-inset)" stroke="var(--sl-border)" stroke-width="1.1"/>
+      <text x="58" y="159" fill="var(--sl-text-muted)" font-family="JetBrains Mono, monospace" font-size="7" text-anchor="middle">${krHoldLbl}</text>
+      <rect x="242" y="149" width="60" height="14" rx="3" fill="var(--sl-bg-inset)" stroke="var(--sl-border)" stroke-width="1.1"/>
+      <text x="272" y="159" fill="var(--sl-text-muted)" font-family="JetBrains Mono, monospace" font-size="7" text-anchor="middle">${krHoldLbl}</text>
+      <!-- Cam Levers L & R (N / P.R.) -->
+      <rect x="44" y="168" width="44" height="18" rx="3" fill="var(--sl-accent-soft)" stroke="var(--sl-accent)" stroke-width="1.2"/>
+      <text x="66" y="180" fill="var(--sl-accent)" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="700" text-anchor="middle">${prLbl}</text>
+      <rect x="242" y="168" width="44" height="18" rx="3" fill="var(--sl-accent-soft)" stroke="var(--sl-accent)" stroke-width="1.2"/>
+      <text x="264" y="180" fill="var(--sl-accent)" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="700" text-anchor="middle">${prLbl}</text>
+      <!-- Tucking Levers (flanking center dial) -->
+      <rect x="102" y="166" width="32" height="15" rx="3" fill="var(--sl-bg-inset)" stroke="var(--sl-border)" stroke-width="1"/>
+      <text x="118" y="176" fill="var(--sl-text-muted)" font-family="JetBrains Mono, monospace" font-size="7" text-anchor="middle">${tuckLbl}</text>
+      <rect x="196" y="166" width="32" height="15" rx="3" fill="var(--sl-bg-inset)" stroke="var(--sl-border)" stroke-width="1"/>
+      <text x="212" y="176" fill="var(--sl-text-muted)" font-family="JetBrains Mono, monospace" font-size="7" text-anchor="middle">${tuckLbl}</text>
+      <!-- KR Tension Dial (center) -->
+      <circle cx="165" cy="186" r="17" fill="var(--sl-bg-inset)" stroke="var(--sl-accent)" stroke-width="1.5"/>
+      <text x="165" y="189" fill="var(--sl-accent)" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700" text-anchor="middle">KR T</text>
+      <!-- KR Change Knobs L & R (bottom corners, lili) -->
+      <circle cx="48" cy="212" r="11" fill="var(--sl-bg-inset)" stroke="var(--sl-border)" stroke-width="1.1"/>
+      <text x="48" y="215" fill="var(--sl-text)" font-family="JetBrains Mono, monospace" font-size="6.5" text-anchor="middle">lili</text>
+      <text x="48" y="232" fill="var(--sl-text-muted)" font-family="JetBrains Mono, monospace" font-size="6.5" text-anchor="middle">${liliLbl} L</text>
+      <circle cx="282" cy="212" r="11" fill="var(--sl-bg-inset)" stroke="var(--sl-border)" stroke-width="1.1"/>
+      <text x="282" y="215" fill="var(--sl-text)" font-family="JetBrains Mono, monospace" font-size="6.5" text-anchor="middle">lili</text>
+      <text x="282" y="232" fill="var(--sl-text-muted)" font-family="JetBrains Mono, monospace" font-size="6.5" text-anchor="middle">${liliLbl} R</text>
+      <!-- Slide Lever (bottom center) -->
+      <rect x="120" y="223" width="90" height="16" rx="3" fill="var(--sl-bg-inset)" stroke="var(--sl-border)" stroke-width="1"/>
+      <text x="165" y="234" fill="var(--sl-text-muted)" font-family="JetBrains Mono, monospace" font-size="7" text-anchor="middle">${slideLbl}</text>
 
-      <!-- Ribber Bed Controls (Bottom) -->
-      <rect x="18" y="242" width="136" height="26" rx="4" fill="var(--sl-accent-soft)" stroke="var(--sl-accent)" stroke-width="1.1"/>
-      <text x="86" y="259" fill="var(--sl-accent)" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700" text-anchor="middle">${pitchLbl}</text>
-      <rect x="164" y="242" width="148" height="26" rx="4" fill="var(--sl-bg-inset)" stroke="var(--sl-border)" stroke-width="1.1"/>
-      <text x="238" y="259" fill="var(--sl-text)" font-family="JetBrains Mono, monospace" font-size="8" text-anchor="middle">${rackLbl}</text>
+      <!-- Ribber Bed Controls: Half Pitch Lever (left) & Racking Indicator (right) -->
+      <rect x="18" y="256" width="136" height="52" rx="5" fill="var(--sl-accent-soft)" stroke="var(--sl-accent)" stroke-width="1.1"/>
+      <text x="86" y="269" fill="var(--sl-accent)" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="700" text-anchor="middle">${pitchLbl}</text>
+      <text x="42" y="290" fill="var(--sl-text)" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" text-anchor="middle">P</text>
+      <path d="M 54 294 Q 86 302 118 294" fill="none" stroke="var(--sl-accent)" stroke-width="1.6"/>
+      <text x="130" y="290" fill="var(--sl-accent)" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" text-anchor="middle">H</text>
+
+      <rect x="164" y="256" width="148" height="52" rx="5" fill="var(--sl-bg-inset)" stroke="var(--sl-border)" stroke-width="1.1"/>
+      <text x="238" y="269" fill="var(--sl-text)" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="600" text-anchor="middle">${rackLbl}</text>
+      <text x="238" y="286" fill="var(--sl-text-muted)" font-family="JetBrains Mono, monospace" font-size="7.5" text-anchor="middle">0 1 2 3 4 [5] 6 7 8 9 10</text>
+      <text x="238" y="299" fill="var(--sl-text-dim)" font-family="JetBrains Mono, monospace" font-size="7.5" text-anchor="middle">L ◄ ► R</text>
     </svg>`;
   }
 

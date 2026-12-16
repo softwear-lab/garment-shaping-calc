@@ -154,6 +154,7 @@
       sReleaseHalfDb: 'Re-engage tubular knitting on KH+KR (cancel H, restore circular cams) → all {n} sts in work',
       sLifeline: 'Afterthought heel marker: set KR to slip, knit 2 passes on {needles} with contrasting waste yarn / ravel cord; resume main yarn',
       sWasteDb: 'Cancel H, knit {rows} circular passes waste yarn on KH+KR ({n} sts) & release',
+      sDecToeDb: 'Decrease 1 st at both edges of KH & KR (−4 sts → {needles}, outer needles to A); knit {rows} tubular passes (2 rounds)',
       sAfterthoughtHeel: 'Afterthought heel: pick up loops above & below waste-yarn lifeline on {needles}, remove lifeline, knit short-row heel cup (or decrease in round & graft)',
       glossaryLabel: 'Glossary',
       glossaryTitle: 'Glossary & Controls'
@@ -302,6 +303,7 @@
       sReleaseHalfDb: 'Przywróć dzianie okrągłe KH+KR (wyłącz H, ustaw krzywki okrągłe) → wszystkie {n} ocz. w pracy',
       sLifeline: 'Znacznik pięty afterthought: KR na omijanie, przerób 2 przejścia na {needles} kontrastową włóczką / nitką do prucia; wróć do włóczki głównej',
       sWasteDb: 'Wyłącz H, przerób {rows} przejść okrągłych włóczką pomocniczą na KH+KR ({n} ocz.) i zdejmij',
+      sDecToeDb: 'Odejmij po 1 oczku po obu stronach KH i KR (−4 ocz. → {needles}, puste igły do A); przerób {rows} przejścia okrągłe (2 okr.)',
       sAfterthoughtHeel: 'Pięta afterthought: nabierz oczka nad i pod kontrastową nitką na {needles}, wyprój nitkę i wydziergaj piętę rzędami skróconymi (lub zamknij na okrągło)',
       glossaryLabel: 'Słownik',
       glossaryTitle: 'Słownik i Przyciski'
@@ -595,7 +597,8 @@
     if (kind === 'holdhalf_db') return t('sHoldHalfDb', { bed: s.bed, otherBed: s.bed === 'KH' ? 'KR' : 'KH', needles: s.needles });
     if (kind === 'releasehalf_db') return t('sReleaseHalfDb', { n: plan.n });
     if (kind === 'lifeline') return t('sLifeline', { needles: s.needles });
-    if (kind === 'waste_db') return t('sWasteDb', { rows: s.rows, n: plan.n });
+    if (kind === 'waste_db') return t('sWasteDb', { rows: s.rows, n: s.working || plan.n });
+    if (kind === 'dec_toe_db') return t('sDecToeDb', { needles: s.needles, rows: s.rows });
     if (kind === 'afterthought_heel') return t('sAfterthoughtHeel', { needles: s.needles });
     return kind;
   }
@@ -808,10 +811,18 @@
           const yLife = (yHeel0 + yHeel1) / 2;
           parts.push(`<line x1="${xL.toFixed(1)}" y1="${yLife.toFixed(1)}" x2="${xR.toFixed(1)}" y2="${yLife.toFixed(1)}" stroke="${strokeAccent}" stroke-dasharray="5 3" stroke-width="2"/>`);
           parts.push(`<text x="${(xR + 8).toFixed(1)}" y="${(yLife + 3).toFixed(1)}" fill="${strokeAccent}" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600">← AFTERTHOUGHT HEEL (KH)</text>`);
+          const toePts = [
+            `${xL.toFixed(1)},${yToe0.toFixed(1)}`,
+            `${(cx - neckHalf).toFixed(1)},${yToe1.toFixed(1)}`,
+            `${(cx + neckHalf).toFixed(1)},${yToe1.toFixed(1)}`,
+            `${xR.toFixed(1)},${yToe0.toFixed(1)}`
+          ].join(' ');
+          parts.push(`<polygon points="${toePts}" fill="${strokeAccent}" fill-opacity="0.22" stroke="${strokeAccent}" stroke-width="1.4"/>`);
+          parts.push(`<text x="${cx}" y="${((yToe0 + yToe1) / 2 + 3).toFixed(1)}" fill="${textCol}" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" text-anchor="middle">TOE (DEC)</text>`);
         } else {
           drawDbCup(yHeel0, yHeel1, 'HEEL (KH)');
+          drawDbCup(yToe0, yToe1, 'TOE (KR)');
         }
-        drawDbCup(yToe0, yToe1, 'TOE (KR)');
 
         parts.push(`<text x="${cx}" y="${topY - 8}" fill="${textCol}" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" text-anchor="middle">KH+KR ${p.bed} (${p.n} sts tubular) · ${p.totalRows} RC passes</text>`);
       } else {

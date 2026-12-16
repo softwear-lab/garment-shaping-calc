@@ -141,11 +141,17 @@
         rc += 2;
         steps.push({ section: 'foot', rc, kind: 'knit_db', rows: footRows, tension: 'T6', dir: 'RL', working: n });
         rc += footRows;
-        steps.push({ section: 'toe', rc, kind: 'holdhalf_db', needles: khRange, bed: 'KR', working: half });
-        steps.push(...shortRowSteps('toe', rc, 'left', half, k).map(s => Object.assign({}, s, { bed: 'KR' })));
-        rc += shortRows;
-        steps.push({ section: 'finish', rc, kind: 'waste_db', rows: WASTE_ROWS, dir: 'RL', working: n });
-        steps.push({ section: 'finish', rc, kind: 'graft', needles: `${khRange} ↔ ${krRange}`, working: half });
+        for (let i = 0; i < k; i++) {
+          const curQ = q - (i + 1);
+          const remW = n - 4 * (i + 1);
+          steps.push({ section: 'toe', rc, kind: 'dec_toe_db', needles: `L${curQ}–R${curQ}`, rows: 4, dir: 'RL', working: remW });
+          rc += 4;
+        }
+        const tipQ = q - k;
+        const tipRange = `L${tipQ}–R${tipQ}`;
+        const tipWorking = n - 4 * k;
+        steps.push({ section: 'finish', rc, kind: 'waste_db', rows: WASTE_ROWS, dir: 'RL', working: tipWorking });
+        steps.push({ section: 'finish', rc, kind: 'graft', needles: `KH ${tipRange} ↔ KR ${tipRange}`, working: tipWorking / 2 });
         steps.push({ section: 'finish', rc, kind: 'afterthought_heel', needles: khRange, working: half });
       } else {
         steps.push({ section: 'cast-on', rc, kind: 'caston_db', needles: dbBed, dir: 'R', working: n });

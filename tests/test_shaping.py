@@ -149,6 +149,8 @@ def run_suite() -> int:
             page.wait_for_timeout(120)
             assert "afterthought" in page.inner_text("#bed-range-note").lower()
             assert "AFTERTHOUGHT HEEL" in page.locator("#svg-stage svg").text_content()
+            assert "TOE (DEC)" in page.locator("#svg-stage svg").text_content()
+            assert "Decrease 1 st" in page.locator("#rc-tbody tr", has_text="TOE").first.inner_text()
 
             page.select_option("#sock-bed", "single")
             page.wait_for_timeout(100)

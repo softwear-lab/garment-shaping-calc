@@ -164,6 +164,9 @@ def run_suite() -> int:
             assert "PART" in page.locator("#glossary-body svg").text_content()
             assert "N / P.R." in page.locator("#glossary-body svg").text_content()
             assert "lili" in page.locator("#glossary-body svg").text_content()
+            page.locator(".ctrl-hotspot[data-ctrl='kh-hold']").hover()
+            page.wait_for_timeout(80)
+            assert "Holding Cam Lever" in page.inner_text("#glossary-ctrl-tip"), "Hovering control should show explanation"
             assert "H — Hold Cam" in page.inner_text("#glossary-body")
             assert "PR — Ribber Part" in page.inner_text("#glossary-body")
             assert page.locator("#glossary-body .glossary-link").count() >= 10, "Expected helpful tutorial links in glossary"

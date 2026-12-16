@@ -1312,8 +1312,49 @@
     ]
   };
 
+  const CTRL_TIPS = {
+    en: {
+      prompt: 'Hover or tap any knob, lever, or button above to see what it does.',
+      'kh-dial': ['KH-930 Tension Dial (0–10)', 'Sets stitch size. Use T4 for firm cuff/rib, T6 for main sock/garment stockinette, and T10 for loose bind-off rows.'],
+      'kh-knob': ['KH-930 Change Knob (NL / KCI / KCII)', 'NL = normal plain knitting. KCI / KCII = electronic needle selection for Stitch World / custom patterns (KCII skips end-needle selection).'],
+      'kh-hold': ['KH-930 Holding Cam Lever (N / H)', 'N = normal (knits all B & D needles). H = Hold (skips needles in E so you can shape short-row heels, toes, and shoulders).'],
+      'kh-release': ['Cam Button Release Lever', 'Resets all depressed cam buttons (PART, TUCK, MC) back to normal plain knitting (N).'],
+      'kh-part': ['PART (Slip) Buttons (L / R)', 'Skips knitting in the pressed direction. Press one PART button (opposite KR P.R.) for seamless tubular/circular knitting.'],
+      'kh-tuck': ['TUCK Buttons (L / R)', 'Engages tuck-stitch cams in the left or right direction for needles selected to D.'],
+      'kh-mc': ['MC Button (Fair Isle / Motif)', 'Engages 2-color Fair Isle knitting: selected needles knit Feeder B, non-selected knit Feeder A.'],
+      'kr-hold': ['KR-850 Holding Cam Levers (L / R)', 'Ribber hold levers (I / II) for partial knitting on the ribber bed; holds E-position ribber needles.'],
+      'kr-pr': ['KR-850 Cam Levers (N / P.R.)', 'N = normal ribber knit. P.R. = Part/Slip (ribber needles slip). Pair one P.R. with opposite KH PART for circular knitting, or set both P.R. to hold all KR stitches.'],
+      'kr-tuck': ['KR-850 Tucking Levers (L / R)', 'Sets ribber needles to tuck in the left or right direction (fisherman’s / English rib and racked tuck).'],
+      'kr-dial': ['KR-850 Tension Dial', 'Controls ribber stitch size (0–10). Set to match or 0.5–1 step tighter than KH for 1×1 rib (T4).'],
+      'kr-lili': ['KR Change Knobs (○ / lili)', 'Switches between normal (○) and every-other-needle birdseye backing (lili) for Double-Bed Jacquard.'],
+      'kr-slide': ['KR Slide Lever (○ / I / II)', 'Fine-tunes ribber stitch density and cam action between ○, I, and II.'],
+      'kr-pitch': ['Half Pitch Lever (P / H)', 'H (Half-pitch) staggers KR needles midway between KH needles for 1×1 rib & tubular knitting. P (Full-pitch) aligns them directly opposite.'],
+      'kr-rack': ['Racking Indicator (0–10, 5 = center)', 'Shows horizontal ribber bed shift. Turn the racking handle left/right (L ◄ ► R) for racked patterns or 2×2 rib transitions.']
+    },
+    pl: {
+      prompt: 'Najedź lub kliknij dowolne pokrętło, dźwignię lub przycisk powyżej, aby zobaczyć jego funkcję.',
+      'kh-dial': ['Pokrętło Gęstości KH-930 (0–10)', 'Ustawia wielkość oczek: T4 ścisły mankiet/ściągacz, T6 główny ścieg skarpety/ubrania, T10 luźny rząd do zamykania.'],
+      'kh-knob': ['Pokrętło Zmiany KH-930 (NL / KCI / KCII)', 'NL = zwykłe dzianie. KCI / KCII = elektroniczny wybór igieł do wzorów (KCII pomija skrajne igły).'],
+      'kh-hold': ['Dźwignia Wstrzymania KH-930 (N / H)', 'N = zwykłe dzianie (igły B i D). H = Hold (omija igły w E przy rzędach skróconych pięty, palców i ramion).'],
+      'kh-release': ['Dźwignia Resetu Przycisków', 'Cofa wszystkie wciśnięte przyciski krzywek (PART, TUCK, MC) z powrotem do zwykłego dziania (N).'],
+      'kh-part': ['Przyciski PART / Omijanie (L / P)', 'Omija dzianie w wybranym kierunku. Wciśnij jeden PART (przeciwnie do KR P.R.) do dziania okrągłego (tuby).'],
+      'kh-tuck': ['Przyciski TUCK / Narzut (L / P)', 'Włącza krzywki ściegu narzutowego w lewo lub w prawo dla igieł wysuniętych do D.'],
+      'kh-mc': ['Przycisk MC (Żakard / Fair Isle)', 'Włącza dzianie 2-kolorowe: wybrane igły dziergają nitką B, pozostałe nitką A.'],
+      'kr-hold': ['Dźwignie Hold KR-850 (L / P)', 'Dźwignie wstrzymania (I / II) na ściągaczu do dziania częściowego na igłach KR w pozycji E.'],
+      'kr-pr': ['Dźwignie Krzywek KR-850 (N / P.R.)', 'N = zwykłe dzianie KR. P.R. = omijanie (igły KR nie dziergają). Jedna P.R. + przeciwny PART KH daje dzianie okrągłe; obie P.R. wstrzymują całe łoże KR.'],
+      'kr-tuck': ['Dźwignie Narzutu KR-850 (L / P)', 'Ustawia igły ściągacza na narzut w lewo lub w prawo (ścieg angielski / patentowy).'],
+      'kr-dial': ['Pokrętło Gęstości KR-850', 'Reguluje wielkość oczek na ściągaczu (0–10); zwykle ustawione tak samo lub o 0.5–1 ciaśniej niż KH przy mankiecie T4.'],
+      'kr-lili': ['Pokrętła KR (○ / lili)', 'Przełącza między normalnym trybem (○) a co drugą igłą (lili) do żakardu dwupłytowego (DBJ).'],
+      'kr-slide': ['Suwak KR (Slide ○ / I / II)', 'Precyzyjnie reguluje gęstość i pracę krzywek ściągacza (○, I, II).'],
+      'kr-pitch': ['Dźwignia Podziału (P / H)', 'H (połowa podziału) ustawia igły KR pomiędzy igłami KH do ściągacza 1×1 i tuby. P (pełny podział) ustawia je naprzeciw.'],
+      'kr-rack': ['Wskaźnik Przesuwu (0–10, 5 = środek)', 'Pokazuje przesunięcie łoża ściągacza w lewo/prawo (L ◄ ► R) przy wzorach przesuwanych i ściągaczu 2×2.']
+    }
+  };
+
   function buildGlossaryCarriagesSvg() {
     const isPl = currentLang === 'pl';
+    const tips = CTRL_TIPS[currentLang] || CTRL_TIPS.en;
+    const tipTitle = (id) => (tips[id] ? `${tips[id][0]} — ${tips[id][1]}` : '');
     const khTitle = isPl ? 'Sanki KH-930 (łoże główne)' : 'KH-930 Main Carriage';
     const krTitle = isPl ? 'Sanki KR-850 (ściągacz) + łoże' : 'KR-850 Ribber Carriage + Bed';
     const holdLbl = isPl ? 'Hold N/H' : 'Hold N/H';
@@ -1332,72 +1373,102 @@
       <!-- KH-930 Main Carriage (per User Guide p.2 & KR-850 manual p.5) -->
       <text x="165" y="13" fill="var(--sl-text-dim)" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" text-anchor="middle">${khTitle}</text>
       <rect x="18" y="20" width="294" height="96" rx="8" fill="var(--sl-surface)" stroke="var(--sl-border)" stroke-width="1.4"/>
-      <!-- Tension Dial (top center) -->
-      <circle cx="165" cy="46" r="17" fill="var(--sl-bg-inset)" stroke="var(--sl-accent)" stroke-width="1.6"/>
-      <text x="165" y="49" fill="var(--sl-accent)" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700" text-anchor="middle">T4–10</text>
-      <!-- Change Knob (top right) -->
-      <circle cx="276" cy="42" r="13" fill="var(--sl-bg-inset)" stroke="var(--sl-border)" stroke-width="1.2"/>
-      <line x1="276" y1="31" x2="276" y2="53" stroke="var(--sl-text-muted)" stroke-width="1.3"/>
-      <text x="276" y="65" fill="var(--sl-text-muted)" font-family="JetBrains Mono, monospace" font-size="7" text-anchor="middle">${knobLbl}</text>
-      <!-- Holding Cam Lever (middle-left) & Cam Button Release Lever (to its right) -->
-      <rect x="28" y="54" width="52" height="16" rx="4" fill="var(--sl-accent-soft)" stroke="var(--sl-accent)" stroke-width="1.2"/>
-      <text x="54" y="65" fill="var(--sl-accent)" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="700" text-anchor="middle">${holdLbl}</text>
-      <rect x="86" y="54" width="44" height="16" rx="4" fill="var(--sl-bg-inset)" stroke="var(--sl-border)" stroke-width="1.1"/>
-      <text x="108" y="65" fill="var(--sl-text)" font-family="JetBrains Mono, monospace" font-size="7" text-anchor="middle">${relLbl}</text>
-      <!-- Cam Buttons (bottom center row) -->
-      <rect x="84" y="81" width="36" height="15" rx="2.5" fill="var(--sl-accent-soft)" stroke="var(--sl-accent)" stroke-width="1.1"/>
-      <text x="102" y="91" fill="var(--sl-accent)" font-family="JetBrains Mono, monospace" font-size="7" font-weight="700" text-anchor="middle">PART</text>
-      <rect x="124" y="81" width="36" height="15" rx="2.5" fill="var(--sl-bg-inset)" stroke="var(--sl-border)" stroke-width="1"/>
-      <text x="142" y="91" fill="var(--sl-text-muted)" font-family="JetBrains Mono, monospace" font-size="7" text-anchor="middle">TUCK</text>
-      <rect x="164" y="81" width="42" height="15" rx="2.5" fill="var(--sl-bg-inset)" stroke="var(--sl-border)" stroke-width="1"/>
-      <text x="185" y="91" fill="var(--sl-text)" font-family="JetBrains Mono, monospace" font-size="7" font-weight="600" text-anchor="middle">MC</text>
-      <rect x="210" y="81" width="36" height="15" rx="2.5" fill="var(--sl-accent-soft)" stroke="var(--sl-accent)" stroke-width="1.1"/>
-      <text x="228" y="91" fill="var(--sl-accent)" font-family="JetBrains Mono, monospace" font-size="7" font-weight="700" text-anchor="middle">PART</text>
+      <g class="ctrl-hotspot" tabindex="0" data-ctrl="kh-dial"><title>${tipTitle('kh-dial')}</title>
+        <circle cx="165" cy="46" r="17" fill="var(--sl-bg-inset)" stroke="var(--sl-accent)" stroke-width="1.6"/>
+        <text x="165" y="49" fill="var(--sl-accent)" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700" text-anchor="middle">T4–10</text>
+      </g>
+      <g class="ctrl-hotspot" tabindex="0" data-ctrl="kh-knob"><title>${tipTitle('kh-knob')}</title>
+        <circle cx="276" cy="42" r="13" fill="var(--sl-bg-inset)" stroke="var(--sl-border)" stroke-width="1.2"/>
+        <line x1="276" y1="31" x2="276" y2="53" stroke="var(--sl-text-muted)" stroke-width="1.3"/>
+        <text x="276" y="65" fill="var(--sl-text-muted)" font-family="JetBrains Mono, monospace" font-size="7" text-anchor="middle">${knobLbl}</text>
+      </g>
+      <g class="ctrl-hotspot" tabindex="0" data-ctrl="kh-hold"><title>${tipTitle('kh-hold')}</title>
+        <rect x="28" y="54" width="52" height="16" rx="4" fill="var(--sl-accent-soft)" stroke="var(--sl-accent)" stroke-width="1.2"/>
+        <text x="54" y="65" fill="var(--sl-accent)" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="700" text-anchor="middle">${holdLbl}</text>
+      </g>
+      <g class="ctrl-hotspot" tabindex="0" data-ctrl="kh-release"><title>${tipTitle('kh-release')}</title>
+        <rect x="86" y="54" width="44" height="16" rx="4" fill="var(--sl-bg-inset)" stroke="var(--sl-border)" stroke-width="1.1"/>
+        <text x="108" y="65" fill="var(--sl-text)" font-family="JetBrains Mono, monospace" font-size="7" text-anchor="middle">${relLbl}</text>
+      </g>
+      <g class="ctrl-hotspot" tabindex="0" data-ctrl="kh-part"><title>${tipTitle('kh-part')}</title>
+        <rect x="84" y="81" width="36" height="15" rx="2.5" fill="var(--sl-accent-soft)" stroke="var(--sl-accent)" stroke-width="1.1"/>
+        <text x="102" y="91" fill="var(--sl-accent)" font-family="JetBrains Mono, monospace" font-size="7" font-weight="700" text-anchor="middle">PART</text>
+      </g>
+      <g class="ctrl-hotspot" tabindex="0" data-ctrl="kh-tuck"><title>${tipTitle('kh-tuck')}</title>
+        <rect x="124" y="81" width="36" height="15" rx="2.5" fill="var(--sl-bg-inset)" stroke="var(--sl-border)" stroke-width="1"/>
+        <text x="142" y="91" fill="var(--sl-text-muted)" font-family="JetBrains Mono, monospace" font-size="7" text-anchor="middle">TUCK</text>
+      </g>
+      <g class="ctrl-hotspot" tabindex="0" data-ctrl="kh-mc"><title>${tipTitle('kh-mc')}</title>
+        <rect x="164" y="81" width="42" height="15" rx="2.5" fill="var(--sl-bg-inset)" stroke="var(--sl-border)" stroke-width="1"/>
+        <text x="185" y="91" fill="var(--sl-text)" font-family="JetBrains Mono, monospace" font-size="7" font-weight="600" text-anchor="middle">MC</text>
+      </g>
+      <g class="ctrl-hotspot" tabindex="0" data-ctrl="kh-part"><title>${tipTitle('kh-part')}</title>
+        <rect x="210" y="81" width="36" height="15" rx="2.5" fill="var(--sl-accent-soft)" stroke="var(--sl-accent)" stroke-width="1.1"/>
+        <text x="228" y="91" fill="var(--sl-accent)" font-family="JetBrains Mono, monospace" font-size="7" font-weight="700" text-anchor="middle">PART</text>
+      </g>
       <text x="165" y="109" fill="var(--sl-text-muted)" font-family="JetBrains Mono, monospace" font-size="7" text-anchor="middle">${camLbl}</text>
 
       <!-- KR-850 Ribber Carriage (per KR-850 manual p.5) -->
       <text x="165" y="134" fill="var(--sl-text-dim)" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" text-anchor="middle">${krTitle}</text>
       <rect x="18" y="141" width="294" height="108" rx="8" fill="var(--sl-surface)" stroke="var(--sl-border)" stroke-width="1.4"/>
-      <!-- Holding Cam Levers (top left & top right) -->
-      <rect x="28" y="149" width="60" height="14" rx="3" fill="var(--sl-bg-inset)" stroke="var(--sl-border)" stroke-width="1.1"/>
-      <text x="58" y="159" fill="var(--sl-text-muted)" font-family="JetBrains Mono, monospace" font-size="7" text-anchor="middle">${krHoldLbl}</text>
-      <rect x="242" y="149" width="60" height="14" rx="3" fill="var(--sl-bg-inset)" stroke="var(--sl-border)" stroke-width="1.1"/>
-      <text x="272" y="159" fill="var(--sl-text-muted)" font-family="JetBrains Mono, monospace" font-size="7" text-anchor="middle">${krHoldLbl}</text>
-      <!-- Cam Levers L & R (N / P.R.) -->
-      <rect x="44" y="168" width="44" height="18" rx="3" fill="var(--sl-accent-soft)" stroke="var(--sl-accent)" stroke-width="1.2"/>
-      <text x="66" y="180" fill="var(--sl-accent)" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="700" text-anchor="middle">${prLbl}</text>
-      <rect x="242" y="168" width="44" height="18" rx="3" fill="var(--sl-accent-soft)" stroke="var(--sl-accent)" stroke-width="1.2"/>
-      <text x="264" y="180" fill="var(--sl-accent)" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="700" text-anchor="middle">${prLbl}</text>
-      <!-- Tucking Levers (flanking center dial) -->
-      <rect x="102" y="166" width="32" height="15" rx="3" fill="var(--sl-bg-inset)" stroke="var(--sl-border)" stroke-width="1"/>
-      <text x="118" y="176" fill="var(--sl-text-muted)" font-family="JetBrains Mono, monospace" font-size="7" text-anchor="middle">${tuckLbl}</text>
-      <rect x="196" y="166" width="32" height="15" rx="3" fill="var(--sl-bg-inset)" stroke="var(--sl-border)" stroke-width="1"/>
-      <text x="212" y="176" fill="var(--sl-text-muted)" font-family="JetBrains Mono, monospace" font-size="7" text-anchor="middle">${tuckLbl}</text>
-      <!-- KR Tension Dial (center) -->
-      <circle cx="165" cy="186" r="17" fill="var(--sl-bg-inset)" stroke="var(--sl-accent)" stroke-width="1.5"/>
-      <text x="165" y="189" fill="var(--sl-accent)" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700" text-anchor="middle">KR T</text>
-      <!-- KR Change Knobs L & R (bottom corners, lili) -->
-      <circle cx="48" cy="212" r="11" fill="var(--sl-bg-inset)" stroke="var(--sl-border)" stroke-width="1.1"/>
-      <text x="48" y="215" fill="var(--sl-text)" font-family="JetBrains Mono, monospace" font-size="6.5" text-anchor="middle">lili</text>
-      <text x="48" y="232" fill="var(--sl-text-muted)" font-family="JetBrains Mono, monospace" font-size="6.5" text-anchor="middle">${liliLbl} L</text>
-      <circle cx="282" cy="212" r="11" fill="var(--sl-bg-inset)" stroke="var(--sl-border)" stroke-width="1.1"/>
-      <text x="282" y="215" fill="var(--sl-text)" font-family="JetBrains Mono, monospace" font-size="6.5" text-anchor="middle">lili</text>
-      <text x="282" y="232" fill="var(--sl-text-muted)" font-family="JetBrains Mono, monospace" font-size="6.5" text-anchor="middle">${liliLbl} R</text>
-      <!-- Slide Lever (bottom center) -->
-      <rect x="120" y="223" width="90" height="16" rx="3" fill="var(--sl-bg-inset)" stroke="var(--sl-border)" stroke-width="1"/>
-      <text x="165" y="234" fill="var(--sl-text-muted)" font-family="JetBrains Mono, monospace" font-size="7" text-anchor="middle">${slideLbl}</text>
+      <g class="ctrl-hotspot" tabindex="0" data-ctrl="kr-hold"><title>${tipTitle('kr-hold')}</title>
+        <rect x="28" y="149" width="60" height="14" rx="3" fill="var(--sl-bg-inset)" stroke="var(--sl-border)" stroke-width="1.1"/>
+        <text x="58" y="159" fill="var(--sl-text-muted)" font-family="JetBrains Mono, monospace" font-size="7" text-anchor="middle">${krHoldLbl}</text>
+      </g>
+      <g class="ctrl-hotspot" tabindex="0" data-ctrl="kr-hold"><title>${tipTitle('kr-hold')}</title>
+        <rect x="242" y="149" width="60" height="14" rx="3" fill="var(--sl-bg-inset)" stroke="var(--sl-border)" stroke-width="1.1"/>
+        <text x="272" y="159" fill="var(--sl-text-muted)" font-family="JetBrains Mono, monospace" font-size="7" text-anchor="middle">${krHoldLbl}</text>
+      </g>
+      <g class="ctrl-hotspot" tabindex="0" data-ctrl="kr-pr"><title>${tipTitle('kr-pr')}</title>
+        <rect x="44" y="168" width="44" height="18" rx="3" fill="var(--sl-accent-soft)" stroke="var(--sl-accent)" stroke-width="1.2"/>
+        <text x="66" y="180" fill="var(--sl-accent)" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="700" text-anchor="middle">${prLbl}</text>
+      </g>
+      <g class="ctrl-hotspot" tabindex="0" data-ctrl="kr-pr"><title>${tipTitle('kr-pr')}</title>
+        <rect x="242" y="168" width="44" height="18" rx="3" fill="var(--sl-accent-soft)" stroke="var(--sl-accent)" stroke-width="1.2"/>
+        <text x="264" y="180" fill="var(--sl-accent)" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="700" text-anchor="middle">${prLbl}</text>
+      </g>
+      <g class="ctrl-hotspot" tabindex="0" data-ctrl="kr-tuck"><title>${tipTitle('kr-tuck')}</title>
+        <rect x="102" y="166" width="32" height="15" rx="3" fill="var(--sl-bg-inset)" stroke="var(--sl-border)" stroke-width="1"/>
+        <text x="118" y="176" fill="var(--sl-text-muted)" font-family="JetBrains Mono, monospace" font-size="7" text-anchor="middle">${tuckLbl}</text>
+      </g>
+      <g class="ctrl-hotspot" tabindex="0" data-ctrl="kr-tuck"><title>${tipTitle('kr-tuck')}</title>
+        <rect x="196" y="166" width="32" height="15" rx="3" fill="var(--sl-bg-inset)" stroke="var(--sl-border)" stroke-width="1"/>
+        <text x="212" y="176" fill="var(--sl-text-muted)" font-family="JetBrains Mono, monospace" font-size="7" text-anchor="middle">${tuckLbl}</text>
+      </g>
+      <g class="ctrl-hotspot" tabindex="0" data-ctrl="kr-dial"><title>${tipTitle('kr-dial')}</title>
+        <circle cx="165" cy="186" r="17" fill="var(--sl-bg-inset)" stroke="var(--sl-accent)" stroke-width="1.5"/>
+        <text x="165" y="189" fill="var(--sl-accent)" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700" text-anchor="middle">KR T</text>
+      </g>
+      <g class="ctrl-hotspot" tabindex="0" data-ctrl="kr-lili"><title>${tipTitle('kr-lili')}</title>
+        <circle cx="48" cy="212" r="11" fill="var(--sl-bg-inset)" stroke="var(--sl-border)" stroke-width="1.1"/>
+        <text x="48" y="215" fill="var(--sl-text)" font-family="JetBrains Mono, monospace" font-size="6.5" text-anchor="middle">lili</text>
+        <text x="48" y="232" fill="var(--sl-text-muted)" font-family="JetBrains Mono, monospace" font-size="6.5" text-anchor="middle">${liliLbl} L</text>
+      </g>
+      <g class="ctrl-hotspot" tabindex="0" data-ctrl="kr-lili"><title>${tipTitle('kr-lili')}</title>
+        <circle cx="282" cy="212" r="11" fill="var(--sl-bg-inset)" stroke="var(--sl-border)" stroke-width="1.1"/>
+        <text x="282" y="215" fill="var(--sl-text)" font-family="JetBrains Mono, monospace" font-size="6.5" text-anchor="middle">lili</text>
+        <text x="282" y="232" fill="var(--sl-text-muted)" font-family="JetBrains Mono, monospace" font-size="6.5" text-anchor="middle">${liliLbl} R</text>
+      </g>
+      <g class="ctrl-hotspot" tabindex="0" data-ctrl="kr-slide"><title>${tipTitle('kr-slide')}</title>
+        <rect x="120" y="223" width="90" height="16" rx="3" fill="var(--sl-bg-inset)" stroke="var(--sl-border)" stroke-width="1"/>
+        <text x="165" y="234" fill="var(--sl-text-muted)" font-family="JetBrains Mono, monospace" font-size="7" text-anchor="middle">${slideLbl}</text>
+      </g>
 
       <!-- Ribber Bed Controls: Half Pitch Lever (left) & Racking Indicator (right) -->
-      <rect x="18" y="256" width="136" height="52" rx="5" fill="var(--sl-accent-soft)" stroke="var(--sl-accent)" stroke-width="1.1"/>
-      <text x="86" y="269" fill="var(--sl-accent)" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="700" text-anchor="middle">${pitchLbl}</text>
-      <text x="42" y="290" fill="var(--sl-text)" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" text-anchor="middle">P</text>
-      <path d="M 54 294 Q 86 302 118 294" fill="none" stroke="var(--sl-accent)" stroke-width="1.6"/>
-      <text x="130" y="290" fill="var(--sl-accent)" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" text-anchor="middle">H</text>
+      <g class="ctrl-hotspot" tabindex="0" data-ctrl="kr-pitch"><title>${tipTitle('kr-pitch')}</title>
+        <rect x="18" y="256" width="136" height="52" rx="5" fill="var(--sl-accent-soft)" stroke="var(--sl-accent)" stroke-width="1.1"/>
+        <text x="86" y="269" fill="var(--sl-accent)" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="700" text-anchor="middle">${pitchLbl}</text>
+        <text x="42" y="290" fill="var(--sl-text)" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" text-anchor="middle">P</text>
+        <path d="M 54 294 Q 86 302 118 294" fill="none" stroke="var(--sl-accent)" stroke-width="1.6"/>
+        <text x="130" y="290" fill="var(--sl-accent)" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" text-anchor="middle">H</text>
+      </g>
 
-      <rect x="164" y="256" width="148" height="52" rx="5" fill="var(--sl-bg-inset)" stroke="var(--sl-border)" stroke-width="1.1"/>
-      <text x="238" y="269" fill="var(--sl-text)" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="600" text-anchor="middle">${rackLbl}</text>
-      <text x="238" y="286" fill="var(--sl-text-muted)" font-family="JetBrains Mono, monospace" font-size="7.5" text-anchor="middle">0 1 2 3 4 [5] 6 7 8 9 10</text>
-      <text x="238" y="299" fill="var(--sl-text-dim)" font-family="JetBrains Mono, monospace" font-size="7.5" text-anchor="middle">L ◄ ► R</text>
+      <g class="ctrl-hotspot" tabindex="0" data-ctrl="kr-rack"><title>${tipTitle('kr-rack')}</title>
+        <rect x="164" y="256" width="148" height="52" rx="5" fill="var(--sl-bg-inset)" stroke="var(--sl-border)" stroke-width="1.1"/>
+        <text x="238" y="269" fill="var(--sl-text)" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="600" text-anchor="middle">${rackLbl}</text>
+        <text x="238" y="286" fill="var(--sl-text-muted)" font-family="JetBrains Mono, monospace" font-size="7.5" text-anchor="middle">0 1 2 3 4 [5] 6 7 8 9 10</text>
+        <text x="238" y="299" fill="var(--sl-text-dim)" font-family="JetBrains Mono, monospace" font-size="7.5" text-anchor="middle">L ◄ ► R</text>
+      </g>
     </svg>`;
   }
 
@@ -1405,7 +1476,8 @@
     const body = document.getElementById('glossary-body');
     if (!body) return;
     const groups = GLOSSARY_DATA[currentLang] || GLOSSARY_DATA.en;
-    const diagramsHtml = `<div class="glossary-diagrams">${buildGlossaryCarriagesSvg()}</div>`;
+    const tips = CTRL_TIPS[currentLang] || CTRL_TIPS.en;
+    const diagramsHtml = `<div class="glossary-diagrams">${buildGlossaryCarriagesSvg()}<div class="glossary-ctrl-tip" id="glossary-ctrl-tip">${tips.prompt}</div></div>`;
     const groupsHtml = groups.map(g => {
       const itemsHtml = g.items.map(([term, desc, links]) => {
         const linksHtml = Array.isArray(links) && links.length
@@ -1416,6 +1488,26 @@
       return `<section class="glossary-group"><div class="glossary-group-title">${g.group}</div><div class="glossary-list">${itemsHtml}</div></section>`;
     }).join('');
     body.innerHTML = diagramsHtml + groupsHtml;
+
+    const tipBox = document.getElementById('glossary-ctrl-tip');
+    if (tipBox) {
+      const showCtrlTip = (el) => {
+        const id = el.getAttribute('data-ctrl');
+        const entry = tips[id];
+        if (!entry) return;
+        body.querySelectorAll('.ctrl-hotspot.active').forEach(n => n.classList.remove('active'));
+        el.classList.add('active');
+        tipBox.innerHTML = `<strong>${entry[0]}</strong>${entry[1]}`;
+      };
+      body.querySelectorAll('.ctrl-hotspot').forEach(el => {
+        el.addEventListener('mouseenter', () => showCtrlTip(el));
+        el.addEventListener('focus', () => showCtrlTip(el));
+        el.addEventListener('click', (e) => {
+          e.stopPropagation();
+          showCtrlTip(el);
+        });
+      });
+    }
   }
 
   function setupGlossaryDock() {

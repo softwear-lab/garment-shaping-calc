@@ -1007,6 +1007,44 @@ html[data-theme="light"] .kh930-pill.warn {
   display: block;
 }
 
+.ctrl-hotspot {
+  cursor: help;
+  outline: none;
+}
+
+.ctrl-hotspot rect,
+.ctrl-hotspot circle {
+  transition: stroke-width 0.12s ease, filter 0.12s ease;
+}
+
+.ctrl-hotspot:hover rect,
+.ctrl-hotspot:hover circle,
+.ctrl-hotspot:focus rect,
+.ctrl-hotspot:focus circle,
+.ctrl-hotspot.active rect,
+.ctrl-hotspot.active circle {
+  stroke: var(--sl-accent);
+  stroke-width: 2.2;
+}
+
+.glossary-ctrl-tip {
+  margin-top: 0.42rem;
+  padding: 0.42rem 0.52rem;
+  border-radius: var(--sl-radius-sm);
+  background: var(--sl-surface);
+  border: 1px solid var(--sl-border);
+  font-size: 0.7rem;
+  line-height: 1.4;
+  color: var(--sl-text-muted);
+  min-height: 3.1em;
+}
+
+.glossary-ctrl-tip strong {
+  color: var(--sl-accent);
+  display: block;
+  margin-bottom: 0.1rem;
+}
+
 .glossary-dock:hover .glossary-panel,
 .glossary-dock.open .glossary-panel {
   opacity: 1;

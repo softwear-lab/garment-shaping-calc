@@ -979,7 +979,7 @@ html[data-theme="light"] .kh930-pill.warn {
   top: 0;
   right: 42px;
   bottom: 0;
-  width: 340px;
+  width: 370px;
   max-width: calc(100vw - 56px);
   background: var(--sl-surface);
   border-left: 1px solid var(--sl-border);
@@ -992,6 +992,19 @@ html[data-theme="light"] .kh930-pill.warn {
   transform: translateX(8px);
   transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s ease;
   z-index: 220;
+}
+
+.glossary-diagrams {
+  background: var(--sl-bg-inset);
+  border: 1px solid var(--sl-border-subtle);
+  border-radius: var(--sl-radius-sm);
+  padding: 0.45rem;
+}
+
+.glossary-diagrams svg {
+  width: 100%;
+  height: auto;
+  display: block;
 }
 
 .glossary-dock:hover .glossary-panel,

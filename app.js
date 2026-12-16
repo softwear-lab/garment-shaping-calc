@@ -1270,16 +1270,88 @@
     ]
   };
 
+  function buildGlossaryCarriagesSvg() {
+    const isPl = currentLang === 'pl';
+    const khTitle = isPl ? 'Sanki KH-930 (łoże główne)' : 'KH-930 Main Carriage';
+    const krTitle = isPl ? 'Sanki KR-850 (ściągacz) + łoże' : 'KR-850 Ribber Carriage + Bed';
+    const dialLbl = isPl ? 'Gęstość T4/T6' : 'Tension T4/T6';
+    const holdLbl = isPl ? 'Hold N/H' : 'Hold N/H';
+    const changeLbl = isPl ? 'Pokrętło NL/KC' : 'Knob NL/KC';
+    const plainLbl = isPl ? 'PLAIN (reset → N)' : 'PLAIN (reset → N)';
+    const prLbl = isPl ? 'Dźwignia PR / N' : 'PR / N Lever';
+    const pitchLbl = isPl ? 'Podział P / H' : 'Pitch P / H';
+    const rackLbl = isPl ? 'Przesuw (5 = środek)' : 'Racking (5 = center)';
+
+    return `<svg viewBox="0 0 330 278" width="330" height="278" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Brother KH-930 and KR-850 carriage control diagrams">
+      <!-- KH-930 Main Carriage -->
+      <text x="165" y="13" fill="var(--sl-text-dim)" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" text-anchor="middle">${khTitle}</text>
+      <rect x="18" y="20" width="294" height="104" rx="8" fill="var(--sl-surface)" stroke="var(--sl-border)" stroke-width="1.4"/>
+      <!-- Tension Dial -->
+      <circle cx="165" cy="46" r="18" fill="var(--sl-bg-inset)" stroke="var(--sl-accent)" stroke-width="1.6"/>
+      <text x="165" y="49" fill="var(--sl-accent)" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" text-anchor="middle">T4–10</text>
+      <text x="165" y="72" fill="var(--sl-text-muted)" font-family="JetBrains Mono, monospace" font-size="7.5" text-anchor="middle">${dialLbl}</text>
+      <!-- Holding Cam Lever (Left) -->
+      <rect x="30" y="34" width="48" height="24" rx="4" fill="var(--sl-accent-soft)" stroke="var(--sl-accent)" stroke-width="1.2"/>
+      <text x="54" y="49" fill="var(--sl-accent)" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" text-anchor="middle">N / H</text>
+      <text x="54" y="68" fill="var(--sl-text-muted)" font-family="JetBrains Mono, monospace" font-size="7.5" text-anchor="middle">${holdLbl}</text>
+      <!-- Change Knob (Right) -->
+      <rect x="242" y="34" width="58" height="24" rx="4" fill="var(--sl-bg-inset)" stroke="var(--sl-border)" stroke-width="1.2"/>
+      <text x="271" y="49" fill="var(--sl-text)" font-family="JetBrains Mono, monospace" font-size="8" font-weight="600" text-anchor="middle">NL / KC</text>
+      <text x="271" y="68" fill="var(--sl-text-muted)" font-family="JetBrains Mono, monospace" font-size="7.5" text-anchor="middle">${changeLbl}</text>
+      <!-- Cam Buttons Row -->
+      <rect x="52" y="80" width="42" height="18" rx="3" fill="var(--sl-accent-soft)" stroke="var(--sl-accent)" stroke-width="1.1"/>
+      <text x="73" y="92" fill="var(--sl-accent)" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="700" text-anchor="middle">PART L</text>
+      <rect x="98" y="80" width="38" height="18" rx="3" fill="var(--sl-bg-inset)" stroke="var(--sl-border)" stroke-width="1"/>
+      <text x="117" y="92" fill="var(--sl-text-muted)" font-family="JetBrains Mono, monospace" font-size="7.5" text-anchor="middle">TUCK</text>
+      <rect x="140" y="80" width="50" height="18" rx="3" fill="var(--sl-bg-inset)" stroke="var(--sl-border)" stroke-width="1"/>
+      <text x="165" y="92" fill="var(--sl-text)" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="600" text-anchor="middle">MC</text>
+      <rect x="194" y="80" width="38" height="18" rx="3" fill="var(--sl-bg-inset)" stroke="var(--sl-border)" stroke-width="1"/>
+      <text x="213" y="92" fill="var(--sl-text-muted)" font-family="JetBrains Mono, monospace" font-size="7.5" text-anchor="middle">TUCK</text>
+      <rect x="236" y="80" width="42" height="18" rx="3" fill="var(--sl-accent-soft)" stroke="var(--sl-accent)" stroke-width="1.1"/>
+      <text x="257" y="92" fill="var(--sl-accent)" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="700" text-anchor="middle">PART R</text>
+      <!-- Plain Release Bar -->
+      <rect x="108" y="103" width="114" height="14" rx="3" fill="var(--sl-bg-inset)" stroke="var(--sl-border)" stroke-width="1"/>
+      <text x="165" y="113" fill="var(--sl-text-muted)" font-family="JetBrains Mono, monospace" font-size="7.5" text-anchor="middle">${plainLbl}</text>
+
+      <!-- KR-850 Ribber Carriage -->
+      <text x="165" y="146" fill="var(--sl-text-dim)" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" text-anchor="middle">${krTitle}</text>
+      <rect x="18" y="153" width="294" height="82" rx="8" fill="var(--sl-surface)" stroke="var(--sl-border)" stroke-width="1.4"/>
+      <!-- KR Tension Dial -->
+      <circle cx="165" cy="178" r="16" fill="var(--sl-bg-inset)" stroke="var(--sl-accent)" stroke-width="1.5"/>
+      <text x="165" y="181" fill="var(--sl-accent)" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700" text-anchor="middle">KR T</text>
+      <!-- PR Levers (Left & Right) -->
+      <rect x="30" y="166" width="52" height="24" rx="4" fill="var(--sl-accent-soft)" stroke="var(--sl-accent)" stroke-width="1.2"/>
+      <text x="56" y="181" fill="var(--sl-accent)" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700" text-anchor="middle">PR L</text>
+      <text x="56" y="201" fill="var(--sl-text-muted)" font-family="JetBrains Mono, monospace" font-size="7.5" text-anchor="middle">${prLbl}</text>
+      <rect x="248" y="166" width="52" height="24" rx="4" fill="var(--sl-accent-soft)" stroke="var(--sl-accent)" stroke-width="1.2"/>
+      <text x="274" y="181" fill="var(--sl-accent)" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700" text-anchor="middle">PR R</text>
+      <text x="274" y="201" fill="var(--sl-text-muted)" font-family="JetBrains Mono, monospace" font-size="7.5" text-anchor="middle">${prLbl}</text>
+      <!-- LILI / Tuck Levers -->
+      <rect x="108" y="207" width="48" height="18" rx="3" fill="var(--sl-bg-inset)" stroke="var(--sl-border)" stroke-width="1"/>
+      <text x="132" y="219" fill="var(--sl-text-muted)" font-family="JetBrains Mono, monospace" font-size="7.5" text-anchor="middle">LILI L</text>
+      <rect x="174" y="207" width="48" height="18" rx="3" fill="var(--sl-bg-inset)" stroke="var(--sl-border)" stroke-width="1"/>
+      <text x="198" y="219" fill="var(--sl-text-muted)" font-family="JetBrains Mono, monospace" font-size="7.5" text-anchor="middle">LILI R</text>
+
+      <!-- Ribber Bed Controls (Bottom) -->
+      <rect x="18" y="242" width="136" height="26" rx="4" fill="var(--sl-accent-soft)" stroke="var(--sl-accent)" stroke-width="1.1"/>
+      <text x="86" y="259" fill="var(--sl-accent)" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700" text-anchor="middle">${pitchLbl}</text>
+      <rect x="164" y="242" width="148" height="26" rx="4" fill="var(--sl-bg-inset)" stroke="var(--sl-border)" stroke-width="1.1"/>
+      <text x="238" y="259" fill="var(--sl-text)" font-family="JetBrains Mono, monospace" font-size="8" text-anchor="middle">${rackLbl}</text>
+    </svg>`;
+  }
+
   function renderGlossary() {
     const body = document.getElementById('glossary-body');
     if (!body) return;
     const groups = GLOSSARY_DATA[currentLang] || GLOSSARY_DATA.en;
-    body.innerHTML = groups.map(g => {
+    const diagramsHtml = `<div class="glossary-diagrams">${buildGlossaryCarriagesSvg()}</div>`;
+    const groupsHtml = groups.map(g => {
       const itemsHtml = g.items.map(([term, desc]) =>
         `<div class="glossary-item"><div class="glossary-term">${term}</div><div class="glossary-desc">${desc}</div></div>`
       ).join('');
       return `<section class="glossary-group"><div class="glossary-group-title">${g.group}</div><div class="glossary-list">${itemsHtml}</div></section>`;
     }).join('');
+    body.innerHTML = diagramsHtml + groupsHtml;
   }
 
   function setupGlossaryDock() {

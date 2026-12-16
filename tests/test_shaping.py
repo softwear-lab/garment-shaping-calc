@@ -120,16 +120,21 @@ def run_suite() -> int:
                 page.click("#btn-export-md")
             sock_md = Path(dl_sock_md.value.path()).read_text(encoding="utf-8")
             assert dl_sock_md.value.suggested_filename == "shaping_sock_schedule.md" and "[Heel]" in sock_md
+            assert "T4:" in sock_md and "MARKER" in sock_md, "Expected T4 cuff tension and cuff marker note in sock MD"
+            assert "←" in sock_md and "→" in sock_md, "Expected carriage direction arrows in sock MD"
+            assert "L32–L1 heel / R1–R32 toe" in page.inner_text("#bed-range-note"), "Expected heel & toe on opposite halves"
+            assert page.locator("#rc-tbody .dir-pill").count() >= 40, "Expected carriage direction pills in RC table"
 
             page.select_option("#sock-start-from", "toe")
             page.wait_for_timeout(150)
             first_toe_rc = page.locator("#rc-tbody tr", has_text="TOE").first.inner_text()
             assert "RC 000" in first_toe_rc, f"Expected toe to start at RC 000, got {first_toe_rc!r}"
+            assert "L32–L1" in first_toe_rc, f"Expected toe holdhalf to hold sole L32–L1 when heel is left, got {first_toe_rc!r}"
             first_heel_rc = page.locator("#rc-tbody tr", has_text="HEEL").first.inner_text()
             assert "RC 116" in first_heel_rc, f"Expected heel at RC 116 (after 44 toe + 72 foot), got {first_heel_rc!r}"
             page.select_option("#sock-start-from", "cuff")
             page.wait_for_timeout(100)
-            print(f"[PASS] Sock tab ({sock_summary!r}, {sock_rows} RC rows, cuff-down/toe-up, MD export)")
+            print(f"[PASS] Sock tab ({sock_summary!r}, {sock_rows} RC rows, T4 cuff, markers, arrows, opposite toe, MD export)")
 
             # 6. EN / PL toggle & embedded mode (?embed=1) postMessage sync
             page.click("#lang-toggle-btn")

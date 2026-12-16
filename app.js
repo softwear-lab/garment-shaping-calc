@@ -99,7 +99,7 @@
       faq2: '<strong>Over 200 needles warning:</strong> Your piece exceeds the KH-930 bed width — knit in two panels or use a slightly finer tension dial.',
       tabSock: 'Sock',
       sockInputs: 'Simple Flat Sock (single bed)',
-      tipSock: 'Single-bed flat sock: mock-rib hem cuff, short-row heel & toe on half the needles (the instep waits in E), one side seam, grafted toe. Sock inputs are always in cm.',
+      tipSock: 'Single-bed flat sock: mock-rib hem cuff (T4) with start/end markers, short-row heel on one half and toe on the opposite half (so the toe graft sits under the foot), one side seam. Sock inputs are always in cm.',
       sockSize: 'EU shoe size',
       sockCustom: 'Custom',
       sockFootLen: 'Foot length (cm)',
@@ -107,7 +107,7 @@
       sockEase: 'Negative ease (%)',
       sockLeg: 'Leg incl. cuff (cm)',
       sockCuff: 'Cuff height (cm)',
-      sockHeelSide: 'Heel & toe on',
+      sockHeelSide: 'Heel on (toe opposite)',
       sockLeft: 'Left half (L)',
       sockRight: 'Right half (R)',
       sockSummary: '{n} sts · hold {k}/side → {c} centre · RC {total}',
@@ -123,22 +123,23 @@
       edgeRight: 'right',
       sCaston: 'Waste-yarn cast-on on every other needle (1×1) across {bed} ({half} needles in B), ~8 rows waste yarn + ravel cord; carriage on the right',
       sKnit: 'Main yarn, {t}: knit {rows} rows',
-      sHem: 'Mock-rib hem: bring empty needles to B, hang the bars of the 1st main-yarn row on them; set T6',
-      sHoldHalf: 'Holding cam lever H; push instep needles {needles} to E',
-      sReleaseHalf: 'Push instep needles {needles} from E back to B',
+      sKnitCuff: 'Main yarn, {t}: knit {rows} rows — MARKER: mark 1st cuff row (cuff start) to hang hem later',
+      sHem: 'Mock-rib hem (cuff end): bring empty needles to B, hang bars of marked 1st cuff row on them; mark side edge for seam alignment; set T6',
+      sHoldHalf: 'Holding cam lever H; push opposite half {needles} to E',
+      sReleaseHalf: 'Push held half {needles} from E back to B',
       sHold: 'Bring {needle} ({edge} edge) to E, knit 1 row',
       sReturn2: 'Push {needle} + {partner} to D, knit 1 row, put {partner} back to E',
       sReturn1: 'Push {needle} to D, knit 1 row',
-      sWaste: 'Instep needles to D, cam lever N; knit {rows} rows waste yarn on all {n} needles, release',
-      sGraft: 'Kitchener-graft the toe: {needles}',
-      sSeam: 'Mattress-stitch the side seam toe → cuff; unpick cuff waste yarn',
+      sWaste: 'Held needles to D, cam lever N; knit {rows} rows waste yarn on all {n} needles, release',
+      sGraft: 'Kitchener-graft the toe under the foot: {needles}',
+      sSeam: 'Mattress-stitch the side seam toe → cuff (align cuff marker); unpick cuff waste yarn',
       sockStartFrom: 'Start from',
       sockFromCuff: 'Cuff (cuff-down)',
       sockFromToe: 'Toe (toe-up)',
       sCastonAll: 'Waste-yarn cast-on across all {n} needles ({bed}), ~8 rows waste yarn + ravel cord; carriage on the right',
-      sTopHem: 'Folded cuff hem: hang loops of the 1st T3 row onto the needles, knit 1 loose row (T10) & latch bind-off',
-      sGraftStart: 'Remove starting ravel cord/waste yarn & Kitchener-graft the toe: {needles}',
-      sSeamSimple: 'Mattress-stitch the side seam toe → cuff; weave in ends'
+      sTopHem: 'Folded cuff hem (cuff end): hang loops of marked 1st T4 row onto the needles, knit 1 loose row (T10) & latch bind-off',
+      sGraftStart: 'Remove starting ravel cord/waste yarn & Kitchener-graft the toe under the foot: {needles}',
+      sSeamSimple: 'Mattress-stitch the side seam toe → cuff (align cuff marker); weave in ends'
     },
     pl: {
       gaugeHeading: 'Próbka Ściegu (10×10 cm)',
@@ -229,7 +230,7 @@
       faq2: '<strong>Ponad 200 igieł:</strong> Szerokość przekracza łoże KH-930 — podziel element na dwie części lub użyj ciaśniejszej gęstości.',
       tabSock: 'Skarpeta',
       sockInputs: 'Prosta Skarpeta (jedno łoże)',
-      tipSock: 'Skarpeta dziana płasko na jednym łożu: mankiet z imitacji ściągacza, pięta i palce rzędami skróconymi na połowie igieł (podbicie czeka w E), jeden szew boczny, palce zszyte ściegiem Kitchener. Wymiary skarpety zawsze w cm.',
+      tipSock: 'Skarpeta dziana płasko na jednym łożu: mankiet z imitacji ściągacza (T4) ze znacznikami początku/końca, pięta na jednej połowie i palce na drugiej (szew palców wypada pod stopą), jeden szew boczny. Wymiary skarpety zawsze w cm.',
       sockSize: 'Rozmiar buta EU',
       sockCustom: 'Własny',
       sockFootLen: 'Długość stopy (cm)',
@@ -237,7 +238,7 @@
       sockEase: 'Luz ujemny (%)',
       sockLeg: 'Cholewka z mankietem (cm)',
       sockCuff: 'Wysokość mankietu (cm)',
-      sockHeelSide: 'Pięta i palce na',
+      sockHeelSide: 'Pięta na (palce po drugiej str.)',
       sockLeft: 'Lewej połowie (L)',
       sockRight: 'Prawej połowie (R)',
       sockSummary: '{n} ocz. · {k}/str. w E → {c} w środku · RC {total}',
@@ -253,22 +254,23 @@
       edgeRight: 'prawa',
       sCaston: 'Nabierz włóczką pomocniczą co drugą igłę (1×1) na {bed} ({half} igieł w B), ~8 rz. pomocniczą + nitka do prucia; sanki po prawej',
       sKnit: 'Włóczka główna, {t}: przerób {rows} rz.',
-      sHem: 'Lamówka (imitacja ściągacza): puste igły do B, zawieś na nich poprzeczki 1. rzędu włóczki głównej; ustaw T6',
-      sHoldHalf: 'Dźwignia H; igły podbicia {needles} wysuń do E',
-      sReleaseHalf: 'Igły podbicia {needles} przesuń z E z powrotem do B',
+      sKnitCuff: 'Włóczka główna, {t}: przerób {rows} rz. — ZNACZNIK: zaznacz 1. rząd mankietu (początek), by później zawiesić lamówkę',
+      sHem: 'Lamówka (koniec mankietu): puste igły do B, zawieś poprzeczki zaznaczonego 1. rzędu; zaznacz brzeg do zszywania; ustaw T6',
+      sHoldHalf: 'Dźwignia H; drugą połowę {needles} wysuń do E',
+      sReleaseHalf: 'Wstrzymane igły {needles} przesuń z E z powrotem do B',
       sHold: 'Wysuń {needle} (krawędź {edge}) do E, przerób 1 rz.',
       sReturn2: 'Przesuń {needle} + {partner} do D, przerób 1 rz., wysuń {partner} z powrotem do E',
       sReturn1: 'Przesuń {needle} do D, przerób 1 rz.',
-      sWaste: 'Podbicie do D, dźwignia N; przerób {rows} rz. włóczką pomocniczą na wszystkich {n} igłach i zdejmij',
-      sGraft: 'Zszyj palce ściegiem Kitchener: {needles}',
-      sSeam: 'Zszyj szew boczny ściegiem materacowym od palców do mankietu; wypruj włóczkę pomocniczą',
+      sWaste: 'Wstrzymane igły do D, dźwignia N; przerób {rows} rz. włóczką pomocniczą na wszystkich {n} igłach i zdejmij',
+      sGraft: 'Zszyj palce ściegiem Kitchener pod stopą: {needles}',
+      sSeam: 'Zszyj szew boczny ściegiem materacowym od palców do mankietu (wyrównaj znacznik mankietu); wypruj włóczkę pomocniczą',
       sockStartFrom: 'Zacznij od',
       sockFromCuff: 'Mankietu (od góry)',
       sockFromToe: 'Palców (od palców do mankietu)',
       sCastonAll: 'Nabierz włóczką pomocniczą wszystkie {n} igły ({bed}), ~8 rz. pomocniczą + nitka do prucia; sanki po prawej',
-      sTopHem: 'Podwinięty mankiet: zawieś oczka 1. rzędu T3 na igły, przerób 1 luźny rząd (T10) i zamknij szydełkiem dziewiarskim',
-      sGraftStart: 'Wyciągnij nitkę początkową / włóczkę pomocniczą i zszyj palce ściegiem Kitchener: {needles}',
-      sSeamSimple: 'Zszyj szew boczny ściegiem materacowym od palców do mankietu; schowaj nitki'
+      sTopHem: 'Podwinięty mankiet (koniec mankietu): zawieś oczka zaznaczonego 1. rzędu T4 na igły, przerób 1 luźny rząd (T10) i zamknij szydełkiem',
+      sGraftStart: 'Wyciągnij nitkę początkową / włóczkę pomocniczą i zszyj palce ściegiem Kitchener pod stopą: {needles}',
+      sSeamSimple: 'Zszyj szew boczny ściegiem materacowym od palców do mankietu (wyrównaj znacznik mankietu); schowaj nitki'
     }
   };
 
@@ -529,7 +531,10 @@
     const kind = s.kind;
     if (kind === 'caston') return t('sCaston', { bed: s.needles, half: plan.half });
     if (kind === 'caston_all') return t('sCastonAll', { bed: s.needles, n: plan.n });
-    if (kind === 'knit') return t('sKnit', { t: s.tension, rows: s.rows });
+    if (kind === 'knit') {
+      if (s.section === 'cuff') return t('sKnitCuff', { t: s.tension, rows: s.rows });
+      return t('sKnit', { t: s.tension, rows: s.rows });
+    }
     if (kind === 'hem') return t('sHem');
     if (kind === 'tophem') return t('sTopHem');
     if (kind === 'holdhalf') return t('sHoldHalf', { needles: s.needles });
@@ -575,6 +580,7 @@
     const rows = plan.steps.map((s, idx) => ({
       key: `sock-${idx}-${s.section}-${s.rc}-${s.kind}`,
       rc: s.rc,
+      dir: s.dir || null,
       sectionLabel: sockSectionLabel(s.section),
       action: formatSockStep(s, plan),
       needles: s.needles || s.needle || plan.bed,
@@ -585,7 +591,7 @@
       mode: 'sock',
       plan,
       maxSts: plan.n,
-      bedRange: `${plan.bed} (${plan.n} sts · ${plan.soleRange} heel/toe)`,
+      bedRange: `${plan.bed} (${plan.n} sts · ${plan.soleRange} heel / ${plan.instepRange} toe)`,
       summary: t('sockSummary', { n: plan.n, k: plan.k, c: plan.centre, total: plan.totalRows }),
       subtitle: t('sockSubtitle', {
         cuff: plan.cuffRows,
@@ -669,14 +675,21 @@
       const halfW = Math.min(bedHalfW, p.half * scale);
       const xL = cx - halfW;
       const xR = cx + halfW;
-      const soleX0 = p.heelSide === 'left' ? xL : cx;
-      const soleX1 = p.heelSide === 'left' ? cx : xR;
-      const soleMid = (soleX0 + soleX1) / 2;
+      const heelX0 = p.heelSide === 'left' ? xL : cx;
+      const heelX1 = p.heelSide === 'left' ? cx : xR;
+      const toeX0 = p.heelSide === 'left' ? cx : xL;
+      const toeX1 = p.heelSide === 'left' ? xR : cx;
+      const heelMid = (heelX0 + heelX1) / 2;
+      const toeMid = (toeX0 + toeX1) / 2;
       const cFrac = p.centre / p.half;
       const neckHalf = (halfW * cFrac) / 2;
 
       // Highlight active needles on the bed ruler
       parts.push(`<rect x="${xL.toFixed(1)}" y="${bedY + 2}" width="${(halfW * 2).toFixed(1)}" height="8" rx="2" fill="${strokeAccent}" opacity="0.45"/>`);
+
+      // Carriage start & direction indicator on the right of the bed
+      const carX = Math.min(W - 88, xR + 14);
+      parts.push(`<text x="${carX.toFixed(1)}" y="${bedY - 4}" fill="${strokeAccent}" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">← CARRIAGE</text>`);
 
       // Full flat sock body (cuff + leg + foot)
       parts.push(`<rect x="${xL.toFixed(1)}" y="${topY}" width="${(halfW * 2).toFixed(1)}" height="${botY - topY}" fill="${fillSoft}" stroke="${strokeAccent}" stroke-width="2"/>`);
@@ -684,42 +697,52 @@
       // Horizontal bands (bottom -> top)
       const tot = Math.max(1, p.totalRows);
       const scaleY = (rows) => (rows / tot) * (botY - topY);
-      let yHeel0, yHeel1, yToe0, yToe1, yCuff;
+      let yHeel0, yHeel1, yToe0, yToe1, yCuff, yCuffStart, yLegMid;
       if (p.startFrom === 'toe') {
         yToe0 = botY;
         yToe1 = yToe0 - scaleY(p.toeRows);
         yHeel0 = yToe1 - scaleY(p.footRows);
         yHeel1 = yHeel0 - scaleY(p.heelRows);
         yCuff = topY + scaleY(p.cuffRows);
-        parts.push(`<line x1="${xL.toFixed(1)}" y1="${yCuff.toFixed(1)}" x2="${xR.toFixed(1)}" y2="${yCuff.toFixed(1)}" stroke="${strokeAccent}" stroke-dasharray="4 2" stroke-width="1.2"/>`);
+        yCuffStart = yCuff;
+        yLegMid = (yHeel1 + yCuff) / 2;
       } else {
         yCuff = botY - scaleY(p.cuffRows);
+        yCuffStart = botY;
         yHeel0 = yCuff - scaleY(p.legRows);
         yHeel1 = yHeel0 - scaleY(p.heelRows);
         yToe0 = yHeel1 - scaleY(p.footRows);
         yToe1 = topY;
-        parts.push(`<line x1="${xL.toFixed(1)}" y1="${yCuff.toFixed(1)}" x2="${xR.toFixed(1)}" y2="${yCuff.toFixed(1)}" stroke="${strokeAccent}" stroke-dasharray="4 2" stroke-width="1.2"/>`);
+        yLegMid = (yCuff + yHeel0) / 2;
       }
+      parts.push(`<line x1="${xL.toFixed(1)}" y1="${yCuff.toFixed(1)}" x2="${xR.toFixed(1)}" y2="${yCuff.toFixed(1)}" stroke="${strokeAccent}" stroke-dasharray="4 2" stroke-width="1.2"/>`);
 
-      // Heel & Toe short-row hourglass wedges on sole half
-      const drawCup = (y0, y1, label) => {
+      // Cuff start/end marker callout
+      parts.push(`<circle cx="${xR.toFixed(1)}" cy="${yCuffStart.toFixed(1)}" r="3.2" fill="${strokeAccent}"/>`);
+      parts.push(`<circle cx="${xR.toFixed(1)}" cy="${yCuff.toFixed(1)}" r="3.2" fill="${strokeAccent}"/>`);
+      parts.push(`<text x="${(xR + 8).toFixed(1)}" y="${((yCuffStart + yCuff) / 2 + 3).toFixed(1)}" fill="${textCol}" font-family="JetBrains Mono, monospace" font-size="9">◆ CUFF (T4) MARKERS</text>`);
+
+      // Heel (on heelSide) & Toe (on opposite half, so toe graft is under foot)
+      const drawCup = (x0, x1, y0, y1, label) => {
+        const mid = (x0 + x1) / 2;
         const ym = (y0 + y1) / 2;
         const pts = [
-          `${soleX0.toFixed(1)},${y0.toFixed(1)}`,
-          `${(soleMid - neckHalf).toFixed(1)},${ym.toFixed(1)}`,
-          `${soleX0.toFixed(1)},${y1.toFixed(1)}`,
-          `${soleX1.toFixed(1)},${y1.toFixed(1)}`,
-          `${(soleMid + neckHalf).toFixed(1)},${ym.toFixed(1)}`,
-          `${soleX1.toFixed(1)},${y0.toFixed(1)}`
+          `${x0.toFixed(1)},${y0.toFixed(1)}`,
+          `${(mid - neckHalf).toFixed(1)},${ym.toFixed(1)}`,
+          `${x0.toFixed(1)},${y1.toFixed(1)}`,
+          `${x1.toFixed(1)},${y1.toFixed(1)}`,
+          `${(mid + neckHalf).toFixed(1)},${ym.toFixed(1)}`,
+          `${x1.toFixed(1)},${y0.toFixed(1)}`
         ].join(' ');
         parts.push(`<polygon points="${pts}" fill="${strokeAccent}" fill-opacity="0.22" stroke="${strokeAccent}" stroke-width="1.4"/>`);
-        parts.push(`<text x="${soleMid.toFixed(1)}" y="${(ym + 3).toFixed(1)}" fill="${textCol}" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" text-anchor="middle">${label}</text>`);
+        parts.push(`<text x="${mid.toFixed(1)}" y="${(ym + 3).toFixed(1)}" fill="${textCol}" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" text-anchor="middle">${label}</text>`);
       };
-      drawCup(yHeel0, yHeel1, 'HEEL');
-      drawCup(yToe0, yToe1, 'TOE');
+      drawCup(heelX0, heelX1, yHeel0, yHeel1, 'HEEL');
+      drawCup(toeX0, toeX1, yToe0, yToe1, 'TOE');
 
       parts.push(`<text x="${cx}" y="${topY - 8}" fill="${textCol}" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" text-anchor="middle">${p.n} sts (${p.bed}) · ${p.totalRows} rows total</text>`);
-      parts.push(`<text x="${(p.heelSide === 'left' ? cx + halfW / 2 : cx - halfW / 2).toFixed(1)}" y="${((topY + botY) / 2).toFixed(1)}" fill="${dimCol}" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle">INSTEP</text>`);
+      parts.push(`<text x="${heelMid.toFixed(1)}" y="${(yLegMid + 3).toFixed(1)}" fill="${dimCol}" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">SOLE</text>`);
+      parts.push(`<text x="${toeMid.toFixed(1)}" y="${(yLegMid + 3).toFixed(1)}" fill="${dimCol}" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">INSTEP</text>`);
     } else {
       const boxW = 240;
       const x0 = cx - boxW / 2;
@@ -746,6 +769,13 @@
   function renderDiagramSvg(res) {
     const stage = document.getElementById('svg-stage');
     if (stage) stage.innerHTML = buildDiagramSvgString(res, false);
+  }
+
+  function formatDirArrow(dir) {
+    if (dir === 'L') return '←';
+    if (dir === 'R') return '→';
+    if (dir === 'RL') return '←→';
+    return '';
   }
 
   function renderScheduleTable(res) {
@@ -775,6 +805,13 @@
         pill.className = 'section-pill';
         pill.textContent = row.sectionLabel;
         tdAct.appendChild(pill);
+      }
+      if (row.dir) {
+        const dirPill = document.createElement('span');
+        dirPill.className = 'dir-pill';
+        dirPill.textContent = formatDirArrow(row.dir);
+        dirPill.title = row.dir === 'L' ? 'Carriage: Right → Left' : (row.dir === 'R' ? 'Carriage: Left → Right' : 'Carriage: back & forth (ends Right)');
+        tdAct.appendChild(dirPill);
       }
       tdAct.appendChild(document.createTextNode(row.action));
 
@@ -938,7 +975,8 @@
     for (const r of lastResult.rows) {
       const mark = checkedMap[r.key] ? 'x' : ' ';
       const sec = r.sectionLabel ? `[${r.sectionLabel}] ` : '';
-      lines.push(`- [${mark}] **RC ${String(r.rc).padStart(3, '0')}** — ${sec}${r.action} · \`${r.needles}\` (${r.totalSts} sts)`);
+      const dir = r.dir ? `${formatDirArrow(r.dir)} ` : '';
+      lines.push(`- [${mark}] **RC ${String(r.rc).padStart(3, '0')}** — ${sec}${dir}${r.action} · \`${r.needles}\` (${r.totalSts} sts)`);
     }
     return lines.join('\n') + '\n';
   }

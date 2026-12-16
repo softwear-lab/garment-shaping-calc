@@ -550,6 +550,19 @@ html[data-theme="light"] .kh930-pill.warn {
   letter-spacing: 0.03em;
 }
 
+.dir-pill {
+  display: inline-block;
+  margin-right: 0.45rem;
+  padding: 0.04rem 0.34rem;
+  border-radius: var(--sl-radius-sm);
+  background: var(--sl-accent-soft);
+  border: 1px solid var(--sl-accent-border);
+  color: var(--sl-accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
 /* Toast */
 .sl-toast {
   position: fixed;

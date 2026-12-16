@@ -18,8 +18,11 @@ CASES = [
     dict(sts10=32, rows10=44, euSize="39-40", heelSide="left"),
     dict(sts10=32, rows10=44, euSize="39-40", heelSide="left", startFrom="toe"),
     dict(sts10=32, rows10=44, euSize="39-40", bedMode="double", startFrom="cuff"),
+    dict(sts10=32, rows10=44, euSize="39-40", bedMode="double", startFrom="cuff", cuffStyle="tubular"),
     dict(sts10=32, rows10=44, euSize="39-40", bedMode="double", startFrom="toe"),
+    dict(sts10=32, rows10=44, euSize="39-40", bedMode="double", startFrom="toe", cuffStyle="tubular"),
     dict(sts10=32, rows10=44, euSize="39-40", bedMode="double", startFrom="tube"),
+    dict(sts10=32, rows10=44, euSize="39-40", bedMode="double", startFrom="tube", cuffStyle="tubular"),
     dict(sts10=28, rows10=40, euSize="37-38", heelSide="left"),
     dict(sts10=36, rows10=50, euSize="41-42", heelSide="right", startFrom="toe"),
     dict(sts10=30, rows10=42, euSize="45-46", heelSide="right", easePct=10, legCm=20, cuffCm=4),
@@ -51,7 +54,8 @@ def main() -> int:
                                    case.get("footLengthCm"), case.get("footCircCm"),
                                    case.get("easePct", 13.0), case.get("legCm", 15.0),
                                    case.get("cuffCm", 3.0), case.get("heelSide", "left"),
-                                   case.get("startFrom", "cuff"), case.get("bedMode", "single"))
+                                   case.get("startFrom", "cuff"), case.get("bedMode", "single"),
+                                   case.get("cuffStyle", "fnr"))
         # Normalise numbers (Python floats vs JS ints) through JSON round-trip with float coercion.
         norm = lambda d: json.loads(json.dumps(d), parse_int=float)
         if norm(pp) != norm(jp):

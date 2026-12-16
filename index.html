@@ -240,10 +240,19 @@
                 <input type="number" id="sock-cuff" value="3" min="1" max="10" step="0.5">
               </label>
             </div>
-            <label class="num-field">
-              <span data-i18n="sockEase">Negative ease (%)</span>
-              <input type="number" id="sock-ease" value="13" min="0" max="25" step="1">
-            </label>
+            <div class="two-col-inputs">
+              <label class="num-field">
+                <span data-i18n="sockEase">Negative ease (%)</span>
+                <input type="number" id="sock-ease" value="13" min="0" max="25" step="1">
+              </label>
+              <label class="num-field hidden" id="sock-cuff-style-wrap">
+                <span data-i18n="sockCuffStyle">Double-bed cuff</span>
+                <select id="sock-cuff-style">
+                  <option value="fnr" selected data-i18n="sockCuffFnr">FNR rib (sew cuff)</option>
+                  <option value="tubular" data-i18n="sockCuffTubular">Tubular folded (seamless)</option>
+                </select>
+              </label>
+            </div>
           </section>
 
         </div>
@@ -441,7 +450,7 @@
     <span class="toast-message"></span>
   </div>
 
-  <script src="sock.js?v=6"></script>
-  <script src="app.js?v=14"></script>
+  <script src="sock.js?v=7"></script>
+  <script src="app.js?v=15"></script>
 </body>
 </html>

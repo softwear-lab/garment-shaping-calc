@@ -151,6 +151,15 @@ def run_suite() -> int:
             assert "AFTERTHOUGHT HEEL" in page.locator("#svg-stage svg").text_content()
             assert "TOE (DEC)" in page.locator("#svg-stage svg").text_content()
             assert "Decrease 1 st" in page.locator("#rc-tbody tr", has_text="TOE").first.inner_text()
+            assert page.is_visible("#sock-cuff-style"), "Double-bed cuff style selector should be visible"
+            assert "Mattress-stitch the short FNR cuff side seam" in page.locator("#rc-tbody").inner_text()
+
+            page.select_option("#sock-cuff-style", "tubular")
+            page.wait_for_timeout(120)
+            assert "Folded tubular hem" in page.locator("#rc-tbody").inner_text()
+            assert "TUBULAR CUFF" in page.locator("#svg-stage svg").text_content()
+            page.select_option("#sock-cuff-style", "fnr")
+            page.wait_for_timeout(80)
 
             page.select_option("#sock-bed", "single")
             page.wait_for_timeout(100)

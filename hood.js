@@ -31,155 +31,6 @@
     return `L${h}–R${h}`;
   };
 
-  function computeBottomUp(o, headCirc, headHeight, neckCm, faceHeight, stsCm, rowsCm) {
-    const n = evenSts(headCirc * (1 - o.easePct / 100) * stsCm, 40);
-    const half = n / 2;
-    const bed = bedRange(n);
-
-    const ribCm = Math.min(3.5, Math.max(2.0, neckCm * 0.35));
-    const ribRows = evenRows(ribCm * rowsCm);
-    const neckPlainRows = evenRows(Math.max(2.0, neckCm - ribCm) * rowsCm);
-
-    const faceRows = Math.max(12, evenRows(faceHeight * rowsCm));
-    const faceBo = evenSts(n * 0.30, 12);
-    const faceHalfBo = faceBo / 2;
-    const sideSts = (n - faceBo) / 2;
-
-    const cheekDec = Math.max(2, Math.min(Math.floor(sideSts / 4), Math.floor(faceRows / 6)));
-    const decRows = cheekDec * 2;
-    const incRows = cheekDec * 2;
-    const midFaceRows = Math.max(2, faceRows - decRows - incRows);
-
-    const remHeadCm = Math.max(4.0, headHeight - faceHeight);
-    const upperRows = evenRows(remHeadCm * 0.55 * rowsCm);
-    const crownTargetRows = evenRows(remHeadCm * 0.45 * rowsCm);
-    const crownDec = Math.max(4, Math.min(Math.floor(n / 4), roundHalfUp(crownTargetRows / 2)));
-    const crownRows = crownDec * 2;
-    const crownTop = n - 2 * crownDec;
-
-    const leftSideRange = `L${half}–L${faceHalfBo + 1}`;
-    const rightSideRange = `R${faceHalfBo + 1}–R${half}`;
-    const boRange = `L${faceHalfBo}–R${faceHalfBo}`;
-
-    const steps = [];
-    let rc = 0;
-
-    steps.push({ section: 'cast-on', rc, kind: 'caston', needles: bed, dir: 'R', working: n });
-    steps.push({ section: 'neck-rib', rc, kind: 'rib_hem', rows: ribRows, needles: bed, dir: 'LR', working: n });
-    rc += ribRows;
-
-    steps.push({ section: 'neck', rc, kind: 'plain', rows: neckPlainRows, needles: bed, dir: 'LR', working: n });
-    rc += neckPlainRows;
-
-    steps.push({ section: 'face', rc, kind: 'face_bo', count: faceBo, needles: boRange, dir: 'L', working: n - faceBo });
-    steps.push({ section: 'face', rc, kind: 'hold_right', needles: rightSideRange, dir: 'L', working: sideSts });
-
-    // Left cheek shaping
-    for (let i = 1; i <= cheekDec; i++) {
-      steps.push({
-        section: 'face-left', rc, kind: 'cheek_dec', side: 'left', count: 1,
-        needles: `L${half}–L${faceHalfBo + 1 + i}`, dir: 'LR', working: sideSts - i
-      });
-      rc += 2;
-    }
-    steps.push({
-      section: 'face-left', rc, kind: 'plain', rows: midFaceRows,
-      needles: `L${half}–L${faceHalfBo + 1 + cheekDec}`, dir: 'LR', working: sideSts - cheekDec
-    });
-    rc += midFaceRows;
-    for (let i = cheekDec - 1; i >= 0; i--) {
-      steps.push({
-        section: 'face-left', rc, kind: 'cheek_inc', side: 'left', count: 1,
-        needles: `L${half}–L${faceHalfBo + 1 + i}`, dir: 'LR', working: sideSts - i
-      });
-      rc += 2;
-    }
-
-    // Right cheek shaping (reset RC to face split RC)
-    const faceSplitRc = rc - faceRows;
-    steps.push({
-      section: 'face-right', rc: faceSplitRc, kind: 'swap_hold',
-      releaseNeedles: rightSideRange, holdNeedles: leftSideRange, dir: 'R', working: sideSts
-    });
-    let rRc = faceSplitRc;
-    for (let i = 1; i <= cheekDec; i++) {
-      steps.push({
-        section: 'face-right', rc: rRc, kind: 'cheek_dec', side: 'right', count: 1,
-        needles: `R${faceHalfBo + 1 + i}–R${half}`, dir: 'LR', working: sideSts - i
-      });
-      rRc += 2;
-    }
-    steps.push({
-      section: 'face-right', rc: rRc, kind: 'plain', rows: midFaceRows,
-      needles: `R${faceHalfBo + 1 + cheekDec}–R${half}`, dir: 'LR', working: sideSts - cheekDec
-    });
-    rRc += midFaceRows;
-    for (let i = cheekDec - 1; i >= 0; i--) {
-      steps.push({
-        section: 'face-right', rc: rRc, kind: 'cheek_inc', side: 'right', count: 1,
-        needles: `R${faceHalfBo + 1 + i}–R${half}`, dir: 'LR', working: sideSts - i
-      });
-      rRc += 2;
-    }
-
-    // Rejoin forehead
-    steps.push({
-      section: 'forehead', rc, kind: 'rejoin_forehead',
-      count: faceBo, needles: boRange, releaseNeedles: leftSideRange, dir: 'R', working: n
-    });
-    steps.push({ section: 'upper', rc, kind: 'plain', rows: upperRows, needles: bed, dir: 'LR', working: n });
-    rc += upperRows;
-
-    // Crown decreases
-    for (let i = 1; i <= crownDec; i++) {
-      const rem = n - 2 * i;
-      const rh = rem / 2;
-      steps.push({
-        section: 'crown', rc, kind: 'crown_dec', count: 2,
-        needles: `L${rh}–R${rh}`, dir: 'LR', working: rem
-      });
-      rc += 2;
-    }
-
-    steps.push({
-      section: 'finish', rc, kind: 'waste_finish',
-      rows: WASTE_ROWS, needles: bedRange(crownTop), dir: 'LR', working: crownTop
-    });
-
-    const warnings = [];
-    if (n > KH930_MAX_NEEDLES) {
-      warnings.push(`Requires ${n} needles (exceeds KH-930 ${KH930_MAX_NEEDLES}-needle bed).`);
-    }
-
-    return {
-      method: 'bottom-up',
-      size: o.size,
-      headCircCm: headCirc,
-      headHeightCm: headHeight,
-      neckCm,
-      faceHeightCm: faceHeight,
-      easePct: o.easePct,
-      stsPer10cm: o.sts10,
-      rowsPer10cm: o.rows10,
-      n,
-      half,
-      bed,
-      faceBo,
-      cheekDec,
-      crownDec,
-      crownTop,
-      ribRows,
-      neckPlainRows,
-      faceRows,
-      upperRows,
-      crownRows,
-      totalRows: rc,
-      maxSts: n,
-      warnings,
-      steps
-    };
-  }
-
   function computeSideToSide(o, headCirc, headHeight, neckCm, faceHeight, stsCm, rowsCm) {
     const n = evenSts((neckCm + headHeight) * stsCm, 40);
     const half = n / 2;
@@ -281,7 +132,7 @@
       neckCm: null,
       faceHeightCm: null,
       easePct: 5,
-      method: 'bottom-up'
+      method: 'side-to-side'
     }, opts || {});
 
     const preset = HEAD_SIZES[o.size] || HEAD_SIZES.M;
@@ -291,12 +142,8 @@
     const faceHeight = o.faceHeightCm ? o.faceHeightCm : preset[3];
     const stsCm = o.sts10 / 10;
     const rowsCm = o.rows10 / 10;
-    const method = o.method === 'side-to-side' ? 'side-to-side' : 'bottom-up';
 
-    if (method === 'side-to-side') {
-      return computeSideToSide(o, headCirc, headHeight, neckCm, faceHeight, stsCm, rowsCm);
-    }
-    return computeBottomUp(o, headCirc, headHeight, neckCm, faceHeight, stsCm, rowsCm);
+    return computeSideToSide(o, headCirc, headHeight, neckCm, faceHeight, stsCm, rowsCm);
   }
 
   return { HEAD_SIZES, KH930_MAX_NEEDLES, compute };

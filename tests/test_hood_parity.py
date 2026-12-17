@@ -16,15 +16,10 @@ sys.path.insert(0, str(PY_TOOL_DIR))
 from garment_shaping import compute_hood_plan  # noqa: E402
 
 CASES = [
-    (28, 38, "S", "bottom-up", 5),
-    (28, 38, "M", "bottom-up", 5),
-    (28, 38, "L", "bottom-up", 5),
     (28, 38, "S", "side-to-side", 5),
     (28, 38, "M", "side-to-side", 5),
     (28, 38, "L", "side-to-side", 5),
-    (32, 44, "M", "bottom-up", 8),
     (32, 44, "M", "side-to-side", 8),
-    (24, 32, "L", "bottom-up", 3),
     (24, 32, "L", "side-to-side", 3),
 ]
 

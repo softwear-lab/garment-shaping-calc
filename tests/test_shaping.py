@@ -186,23 +186,19 @@ def run_suite() -> int:
             page.click("#glossary-close")
             page.wait_for_timeout(200)
 
-            # 6b. Hood (Balaclava) tab: bottom-up & side-to-side + size presets
+            # 6b. Hood (Balaclava) tab: side-to-side + size presets
             page.click(".mode-tab[data-mode='hood']")
             page.wait_for_timeout(120)
             assert page.is_visible("#panel-hood"), "Hood panel should be visible"
-            assert "bottom-up" in page.inner_text("#bed-range-note")
-            bu_rows = page.locator("#rc-tbody tr").count()
-            assert bu_rows >= 30, f"Expected >= 30 rows for bottom-up hood, got {bu_rows}"
+            assert "side-to-side" in page.inner_text("#bed-range-note")
+            hood_rows = page.locator("#rc-tbody tr").count()
+            assert hood_rows >= 30, f"Expected >= 30 rows for side-to-side hood, got {hood_rows}"
             assert "undefined" not in page.inner_text("#rc-tbody"), "Hood action text should not be undefined"
-            assert "FACE" in page.locator("#svg-stage svg").text_content()
+            assert "FACE EDGE" in page.locator("#svg-stage svg").text_content()
             page.select_option("#hood-size", "L")
             page.wait_for_timeout(100)
             assert page.input_value("#hood-head-circ") == "60"
-            page.select_option("#hood-method", "side-to-side")
-            page.wait_for_timeout(120)
-            assert "side-to-side" in page.inner_text("#bed-range-note")
-            assert "FACE EDGE" in page.locator("#svg-stage svg").text_content()
-            print(f"[PASS] Hood tab ({page.inner_text('#summary-chip')!r}, bottom-up {bu_rows} rows & side-to-side)")
+            print(f"[PASS] Hood tab ({page.inner_text('#summary-chip')!r}, side-to-side {hood_rows} rows)")
 
             # 7. EN / PL toggle & embedded mode (?embed=1) postMessage sync
             page.click("#lang-toggle-btn")

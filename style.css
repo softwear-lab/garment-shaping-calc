@@ -115,7 +115,7 @@ html[data-embed="true"] .app-header {
 }
 
 .sidebar-panel {
-  width: 336px;
+  width: 356px;
   flex-shrink: 0;
   background: var(--sl-surface);
   border-right: 1px solid var(--sl-border);
@@ -128,6 +128,7 @@ html[data-embed="true"] .app-header {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
+  overflow-x: hidden;
   padding: 0.9rem;
   display: flex;
   flex-direction: column;
@@ -199,10 +200,16 @@ html[data-embed="true"] .app-header {
   gap: 0.5rem;
 }
 
+.two-col-inputs:has(> .num-field.hidden) > .num-field:not(.hidden) {
+  grid-column: 1 / -1;
+}
+
 .num-field {
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
   gap: 0.25rem;
+  min-width: 0;
   font-size: 0.7rem;
   color: var(--sl-text-muted);
 }
@@ -210,13 +217,15 @@ html[data-embed="true"] .app-header {
 .num-field input[type="number"],
 .num-field select {
   width: 100%;
-  padding: 0.38rem 0.5rem;
+  height: 32px;
+  padding: 0 0.5rem;
   background: var(--sl-bg-inset);
   border: 1px solid var(--sl-border);
   border-radius: var(--sl-radius-sm);
   color: var(--sl-text);
   font-family: var(--sl-font-ui);
   font-size: 0.8rem;
+  line-height: 1.25;
   outline: none;
 }
 

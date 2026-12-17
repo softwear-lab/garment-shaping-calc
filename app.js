@@ -89,7 +89,7 @@
       helpShortcutsHeading: 'Keyboard Shortcuts',
       scHelp: 'Open or close this Help modal',
       scEsc: 'Close Help modal',
-      scModes: 'Switch between Sock, Taper, Shoulder & Curve tabs',
+      scModes: 'Switch between Sock, Hood, Taper, Shoulder & Curve tabs',
       helpMachineHeading: 'Brother KH-930 / KR-850 Tips',
       tipMachine1: '<strong>Centered Needle Bed:</strong> Needles are listed symmetrically around <code>0</code> (e.g. <code>L31–0–R31</code>) so piece tension stays balanced across the KH-930 200-needle bed.',
       tipMachine2: '<strong>Short-Row Wrapping:</strong> On Holding (<code>H</code>) cam turns, always bring needles to <code>E</code> on the side <em>opposite</em> the carriage and wrap the yarn under the first held needle to avoid holes.',
@@ -164,7 +164,54 @@
       sDecToeDb: 'Decrease 1 st at both edges of KH & KR (−4 sts → {needles}, outer needles to A); knit {rows} tubular passes (2 rounds)',
       sAfterthoughtHeel: 'Afterthought heel: pick up loops above & below waste-yarn lifeline on {needles}, remove lifeline, knit short-row heel cup (or decrease in round & graft)',
       glossaryLabel: 'Glossary',
-      glossaryTitle: 'Glossary & Controls'
+      glossaryTitle: 'Glossary & Controls',
+      tabHood: 'Hood',
+      hoodInputs: 'Hood / Balaclava (KH-930)',
+      tipHood: 'Single-bed Brother KH-930 balaclava: Bottom-up (1-piece with face opening & crown decreases) or Side-to-side (H cam short-row crown, single back seam). Hood inputs are always in cm.',
+      hoodMethod: 'Method',
+      hoodBottomUp: 'Bottom-up (1-piece)',
+      hoodSideToSide: 'Side-to-side (H cam)',
+      hoodSize: 'Head size',
+      hoodCustom: 'Custom',
+      hoodEase: 'Negative ease (%)',
+      hoodHeadCirc: 'Head circ. (cm)',
+      hoodHeadHeight: 'Head height (cm)',
+      hoodNeck: 'Neck / collar (cm)',
+      hoodFace: 'Face opening (cm)',
+      hoodSummary: '{n} sts · {bed} · RC {total}',
+      hoodSubtitleBottomUp: 'Rib {rib} · neck {neck} · face {face} · upper {upper} · crown {crown} rows',
+      hoodSubtitleSideToSide: 'Cheek {side} · crown wedge {wedge} ×2 · front {front} rows',
+      hSecCaston: 'Cast-on',
+      hSecNeckRib: 'Neck rib',
+      hSecNeck: 'Neck',
+      hSecFace: 'Face split',
+      hSecFaceLeft: 'Face L',
+      hSecFaceRight: 'Face R',
+      hSecForehead: 'Forehead',
+      hSecUpper: 'Upper head',
+      hSecCrown: 'Crown',
+      hSecFinish: 'Finish',
+      hSecSide1: 'Cheek L',
+      hSecCrown1: 'Crown L',
+      hSecFaceEdge: 'Face edge',
+      hSecCrown2: 'Crown R',
+      hSecSide2: 'Cheek R',
+      hCaston: 'Cast on {n} sts ({needles}) with waste yarn + ravel cord, then main yarn',
+      hCastonSide: 'Cast on {n} sts ({needles}, L=neck / R=crown) with waste yarn + ravel cord',
+      hRibHem: 'Neck mock-rib / folded hem (T4): knit {rows} passes — MARKER: mark start & end',
+      hPlain: 'Knit {rows} passes plain stockinette ({needles})',
+      hFaceBo: 'Bind off centre {count} sts ({needles}) for chin',
+      hHoldRight: 'Set carriage to H cam; push {needles} to E (hold right side)',
+      hCheekDec: 'Decrease 1 st at face edge ({side}), knit 2 passes ({needles})',
+      hCheekInc: 'Increase 1 st at face edge ({side}), knit 2 passes ({needles})',
+      hSwapHold: 'Reset RC to {rc}; push {release} to D (work), hold {hold} in E',
+      hRejoinForehead: 'E-wrap cast on {count} sts ({needles}) for forehead; return {release} to D',
+      hCrownDec: 'Decrease 1 st each side (2 sts total), knit 2 passes ({needles})',
+      hWasteFinish: 'Knit {rows} rows waste yarn ({needles}), remove; Kitchener/3-needle top + back seam',
+      hHoldCrown: 'H cam: push {needle} (crown edge) to E, knit 2 passes & wrap',
+      hReturnCrown: 'H cam: return {needle} to D (crown edge), knit 2 passes',
+      hFaceFront: 'Knit {rows} passes across front face opening ({needles})',
+      hWasteSeam: 'Knit {rows} rows waste yarn ({needles}), remove; mattress-stitch center-back seam'
     },
     pl: {
       gaugeHeading: 'Próbka Ściegu (10×10 cm)',
@@ -245,7 +292,7 @@
       helpShortcutsHeading: 'Skróty Klawiszowe',
       scHelp: 'Otwórz lub zamknij okno Pomocy',
       scEsc: 'Zamknij okno Pomocy',
-      scModes: 'Przełączaj zakładki Skarpeta / Skos / Ramię / Pacha',
+      scModes: 'Przełączaj zakładki Skarpeta / Kaptur / Skos / Ramię / Pacha',
       helpMachineHeading: 'Wskazówki Brother KH-930 / KR-850',
       tipMachine1: '<strong>Wyśrodkowanie na łożu:</strong> Igły są liczone symetrycznie wokół <code>0</code> (np. <code>L31–0–R31</code>), co zapewnia równe obciążenie łoża KH-930.',
       tipMachine2: '<strong>Owijanie w rzędach skróconych:</strong> Na pozycji <code>H</code> zawsze wysuwaj igły do <code>E</code> po stronie przeciwnej do sanek i owijaj pierwszą igłę, aby uniknąć dziurek.',
@@ -320,7 +367,54 @@
       sDecToeDb: 'Odejmij po 1 oczku po obu stronach KH i KR (−4 ocz. → {needles}, puste igły do A); przerób {rows} przejścia okrągłe (2 okr.)',
       sAfterthoughtHeel: 'Pięta afterthought: nabierz oczka nad i pod kontrastową nitką na {needles}, wyprój nitkę i wydziergaj piętę rzędami skróconymi (lub zamknij na okrągło)',
       glossaryLabel: 'Słownik',
-      glossaryTitle: 'Słownik i Przyciski'
+      glossaryTitle: 'Słownik i Przyciski',
+      tabHood: 'Kaptur',
+      hoodInputs: 'Kaptur / Kominiarka (KH-930)',
+      tipHood: 'Kominiarka jednołożowa Brother KH-930: Od dołu (1 część z otworem na twarz i kształtowaniem czubka) lub Bok-do-boku (rzędy skrócone H na czubku, 1 szew z tyłu). Wymiary w cm.',
+      hoodMethod: 'Metoda',
+      hoodBottomUp: 'Od dołu (1 część)',
+      hoodSideToSide: 'Bok-do-boku (krzywka H)',
+      hoodSize: 'Rozmiar głowy',
+      hoodCustom: 'Własny',
+      hoodEase: 'Luz ujemny (%)',
+      hoodHeadCirc: 'Obwód głowy (cm)',
+      hoodHeadHeight: 'Wysokość głowy (cm)',
+      hoodNeck: 'Szyja / kołnierz (cm)',
+      hoodFace: 'Otwór twarzy (cm)',
+      hoodSummary: '{n} ocz. · {bed} · RC {total}',
+      hoodSubtitleBottomUp: 'Ściągacz {rib} · szyja {neck} · twarz {face} · góra {upper} · czubek {crown} rz.',
+      hoodSubtitleSideToSide: 'Policzek {side} · klin czubka {wedge} ×2 · przód {front} rz.',
+      hSecCaston: 'Nabieranie',
+      hSecNeckRib: 'Ściągacz',
+      hSecNeck: 'Szyja',
+      hSecFace: 'Podział',
+      hSecFaceLeft: 'Twarz L',
+      hSecFaceRight: 'Twarz P',
+      hSecForehead: 'Czoło',
+      hSecUpper: 'Góra głowy',
+      hSecCrown: 'Czubek',
+      hSecFinish: 'Wykończenie',
+      hSecSide1: 'Policzek L',
+      hSecCrown1: 'Czubek L',
+      hSecFaceEdge: 'Krawędź tw.',
+      hSecCrown2: 'Czubek P',
+      hSecSide2: 'Policzek P',
+      hCaston: 'Nabierz {n} ocz. ({needles}) włóczką pomocniczą + nitką do prucia, potem główną',
+      hCastonSide: 'Nabierz {n} ocz. ({needles}, L=szyja / R=czubek) włóczką pomocniczą + nitką do prucia',
+      hRibHem: 'Fałszywy ściągacz / podwinięcie (T4): przerób {rows} przejść — ZNACZNIK: początek i koniec',
+      hPlain: 'Przerób {rows} przejść ściegiem gładkim ({needles})',
+      hFaceBo: 'Zamknij środkowe {count} ocz. ({needles}) na brodę',
+      hHoldRight: 'Ustaw sanki na krzywkę H; wysuń {needles} do E (trzymaj prawą stronę)',
+      hCheekDec: 'Odejmij 1 ocz. przy krawędzi twarzy ({side}), przerób 2 przejścia ({needles})',
+      hCheekInc: 'Dodaj 1 ocz. przy krawędzi twarzy ({side}), przerób 2 przejścia ({needles})',
+      hSwapHold: 'Wyzeruj RC na {rc}; wsuń {release} do D (praca), wysuń {hold} do E',
+      hRejoinForehead: 'Nabierz {count} ocz. ({needles}) na czoło (owijanie); przywróć {release} do D',
+      hCrownDec: 'Odejmij po 1 ocz. z obu stron (2 ocz.), przerób 2 przejścia ({needles})',
+      hWasteFinish: 'Przerób {rows} rz. włóczką pomocniczą ({needles}), zdejmij; zszyj górę i tył',
+      hHoldCrown: 'Krzywka H: wysuń {needle} (czubek) do E, przerób 2 przejścia i owiń',
+      hReturnCrown: 'Krzywka H: przywróć {needle} do D (czubek), przerób 2 przejścia',
+      hFaceFront: 'Przerób {rows} przejść wzdłuż przedniego otworu twarzy ({needles})',
+      hWasteSeam: 'Przerób {rows} rz. włóczką pomocniczą ({needles}), zdejmij; zszyj szew z tyłu'
     }
   };
 
@@ -712,6 +806,92 @@
     };
   }
 
+  function hoodStepLabel(s, plan) {
+    const dirArrow = s.dir === 'R' ? '→' : (s.dir === 'L' ? '←' : '←→');
+    const secMap = {
+      'cast-on': 'hSecCaston',
+      'neck-rib': 'hSecNeckRib',
+      neck: 'hSecNeck',
+      face: 'hSecFace',
+      'face-left': 'hSecFaceLeft',
+      'face-right': 'hSecFaceRight',
+      forehead: 'hSecForehead',
+      upper: 'hSecUpper',
+      crown: 'hSecCrown',
+      finish: 'hSecFinish',
+      'side-1': 'hSecSide1',
+      'crown-1': 'hSecCrown1',
+      'face-edge': 'hSecFaceEdge',
+      'crown-2': 'hSecCrown2',
+      'side-2': 'hSecSide2'
+    };
+    const sec = t(secMap[s.section] || 'hSecNeck');
+    let text = '';
+    if (s.kind === 'caston') text = t('hCaston', { n: plan.n, needles: s.needles });
+    else if (s.kind === 'caston_side') text = t('hCastonSide', { n: plan.n, needles: s.needles });
+    else if (s.kind === 'rib_hem') text = t('hRibHem', { rows: s.rows });
+    else if (s.kind === 'plain') text = t('hPlain', { rows: s.rows, needles: s.needles });
+    else if (s.kind === 'face_bo') text = t('hFaceBo', { count: s.count, needles: s.needles });
+    else if (s.kind === 'hold_right') text = t('hHoldRight', { needles: s.needles });
+    else if (s.kind === 'cheek_dec') text = t('hCheekDec', { side: t(s.side === 'right' ? 'edgeRight' : 'edgeLeft'), needles: s.needles });
+    else if (s.kind === 'cheek_inc') text = t('hCheekInc', { side: t(s.side === 'right' ? 'edgeRight' : 'edgeLeft'), needles: s.needles });
+    else if (s.kind === 'swap_hold') text = t('hSwapHold', { rc: String(s.rc).padStart(3, '0'), release: s.releaseNeedles, hold: s.holdNeedles });
+    else if (s.kind === 'rejoin_forehead') text = t('hRejoinForehead', { count: s.count, needles: s.needles, release: s.releaseNeedles });
+    else if (s.kind === 'crown_dec') text = t('hCrownDec', { needles: s.needles });
+    else if (s.kind === 'waste_finish') text = t('hWasteFinish', { rows: s.rows, needles: s.needles });
+    else if (s.kind === 'hold_crown') text = t('hHoldCrown', { needle: s.needle });
+    else if (s.kind === 'return_crown') text = t('hReturnCrown', { needle: s.needle });
+    else if (s.kind === 'face_front') text = t('hFaceFront', { rows: s.rows, needles: s.needles });
+    else if (s.kind === 'waste_seam') text = t('hWasteSeam', { rows: s.rows, needles: s.needles });
+    return `<span class="sock-sec">${sec}</span><span class="dir-arrow" aria-hidden="true">${dirArrow}</span>${text}`;
+  }
+
+  function computeHood(g) {
+    const methodEl = document.getElementById('hood-method');
+    const method = (methodEl && methodEl.value === 'side-to-side') ? 'side-to-side' : 'bottom-up';
+    const sizeEl = document.getElementById('hood-size');
+    const size = sizeEl ? sizeEl.value : 'M';
+    const headCirc = parseFloat(document.getElementById('hood-head-circ').value) || 57;
+    const headHeight = parseFloat(document.getElementById('hood-head-height').value) || 25;
+    const neckCm = parseFloat(document.getElementById('hood-neck').value) || 10;
+    const faceCm = parseFloat(document.getElementById('hood-face').value) || 12.5;
+    const easePct = Math.max(0, parseFloat(document.getElementById('hood-ease').value) || 5);
+
+    const plan = window.HoodPlan.compute({
+      sts10: g.sts10,
+      rows10: g.rows10,
+      size,
+      headCircCm: headCirc,
+      headHeightCm: headHeight,
+      neckCm,
+      faceHeightCm: faceCm,
+      easePct,
+      method
+    });
+
+    const rows = plan.steps.map((s, idx) => ({
+      key: `hood-${method}-${idx}-${s.rc}`,
+      rc: s.rc,
+      actionHtml: hoodStepLabel(s, plan),
+      needles: s.needles || s.needle || plan.bed,
+      totalSts: s.working
+    }));
+
+    const subtitle = method === 'side-to-side'
+      ? t('hoodSubtitleSideToSide', { side: plan.sideRows, wedge: plan.crownWedgeRows, front: plan.frontRows })
+      : t('hoodSubtitleBottomUp', { rib: plan.ribRows, neck: plan.neckPlainRows, face: plan.faceRows, upper: plan.upperRows, crown: plan.crownRows });
+
+    return {
+      mode: 'hood',
+      plan,
+      maxSts: plan.n,
+      bedRange: `KH ${plan.bed} (${plan.n} sts · ${method})`,
+      summary: t('hoodSummary', { n: plan.n, bed: plan.bed, total: plan.totalRows }),
+      subtitle,
+      rows
+    };
+  }
+
   function buildDiagramSvgString(res, forceLight = false) {
     const isLight = forceLight ? true : (currentTheme === 'light');
     const strokeAccent = isLight ? '#d9487b' : '#f472b6';
@@ -927,6 +1107,51 @@
         parts.push(`<text x="${heelMid.toFixed(1)}" y="${(yLegMid + 3).toFixed(1)}" fill="${dimCol}" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">SOLE</text>`);
         parts.push(`<text x="${toeMid.toFixed(1)}" y="${(yLegMid + 3).toFixed(1)}" fill="${dimCol}" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">INSTEP</text>`);
       }
+    } else if (res.mode === 'hood') {
+      const p = res.plan;
+      const totH = botY - topY;
+      if (p.method === 'side-to-side') {
+        const w = 230;
+        const xL = cx - w / 2;
+        const xR = cx + w / 2;
+        const yNeck = botY - totH * 0.30;
+        const yCrown = topY + 12;
+        const poly = `${xL},${botY} ${xL},${yNeck.toFixed(1)} ${(cx - w * 0.25).toFixed(1)},${yCrown} ${(cx + w * 0.25).toFixed(1)},${yCrown} ${xR},${yNeck.toFixed(1)} ${xR},${botY}`;
+        parts.push(`<polygon points="${poly}" fill="${fillSoft}" stroke="${strokeAccent}" stroke-width="2"/>`);
+        parts.push(`<line x1="${cx}" y1="${yCrown}" x2="${cx}" y2="${botY}" stroke="${strokeAccent}" stroke-width="1" stroke-dasharray="4 3"/>`);
+        parts.push(`<line x1="${(cx - w * 0.25).toFixed(1)}" y1="${yCrown}" x2="${cx}" y2="${(yNeck - 16).toFixed(1)}" stroke="${strokeAccent}" stroke-width="1" stroke-dasharray="2 2"/>`);
+        parts.push(`<line x1="${(cx + w * 0.25).toFixed(1)}" y1="${yCrown}" x2="${cx}" y2="${(yNeck - 16).toFixed(1)}" stroke="${strokeAccent}" stroke-width="1" stroke-dasharray="2 2"/>`);
+        parts.push(`<text x="${cx}" y="${topY - 6}" fill="${textCol}" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" text-anchor="middle">${p.n} sts (${p.bed}) · H-cam crown (${p.kCrown} turns ×2)</text>`);
+        parts.push(`<text x="${cx}" y="${(yNeck + 18).toFixed(1)}" fill="${dimCol}" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">FACE EDGE (${p.frontRows} r) · BACK SEAM</text>`);
+      } else {
+        const fullW = 230;
+        const xL = cx - fullW / 2;
+        const xR = cx + fullW / 2;
+        const topW = fullW * (p.crownTop / Math.max(1, p.n));
+        const xTL = cx - topW / 2;
+        const xTR = cx + topW / 2;
+        const ribH = (p.ribRows / Math.max(1, p.totalRows)) * totH;
+        const neckH = (p.neckPlainRows / Math.max(1, p.totalRows)) * totH;
+        const faceH = (p.faceRows / Math.max(1, p.totalRows)) * totH;
+        const upperH = (p.upperRows / Math.max(1, p.totalRows)) * totH;
+        const yRibTop = botY - ribH;
+        const yFaceBot = yRibTop - neckH;
+        const yFaceTop = yFaceBot - faceH;
+        const yCrownBot = yFaceTop - upperH;
+        const outerPoly = `${xL},${botY} ${xL},${yCrownBot.toFixed(1)} ${xTL.toFixed(1)},${topY} ${xTR.toFixed(1)},${topY} ${xR},${yCrownBot.toFixed(1)} ${xR},${botY}`;
+        parts.push(`<polygon points="${outerPoly}" fill="${fillSoft}" stroke="${strokeAccent}" stroke-width="2"/>`);
+        parts.push(`<line x1="${xL}" y1="${yRibTop.toFixed(1)}" x2="${xR}" y2="${yRibTop.toFixed(1)}" stroke="${strokeAccent}" stroke-width="1" stroke-dasharray="3 2"/>`);
+        const faceW = fullW * (p.faceBo / Math.max(1, p.n));
+        const fL = cx - faceW / 2;
+        const fR = cx + faceW / 2;
+        const fMidY = (yFaceBot + yFaceTop) / 2;
+        const fExtra = fullW * 0.05;
+        const facePoly = `${fL.toFixed(1)},${yFaceBot.toFixed(1)} ${(fL - fExtra).toFixed(1)},${fMidY.toFixed(1)} ${fL.toFixed(1)},${yFaceTop.toFixed(1)} ${fR.toFixed(1)},${yFaceTop.toFixed(1)} ${(fR + fExtra).toFixed(1)},${fMidY.toFixed(1)} ${fR.toFixed(1)},${yFaceBot.toFixed(1)}`;
+        parts.push(`<polygon points="${facePoly}" fill="${isLight ? '#fff8fb' : '#161115'}" stroke="${strokeAccent}" stroke-width="1.5" stroke-dasharray="3 2"/>`);
+        parts.push(`<text x="${cx}" y="${(fMidY + 3).toFixed(1)}" fill="${dimCol}" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">FACE (${p.faceBo} sts)</text>`);
+        parts.push(`<text x="${cx}" y="${topY - 6}" fill="${textCol}" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" text-anchor="middle">${p.n} sts (${p.bed}) → ${p.crownTop} top · ${p.totalRows} rows</text>`);
+        parts.push(`<text x="${cx}" y="${(botY - ribH / 2 + 3).toFixed(1)}" fill="${dimCol}" font-family="JetBrains Mono, monospace" font-size="8.5" text-anchor="middle">NECK RIB (T4 · ${p.ribRows} r)</text>`);
+      }
     } else {
       const boxW = 240;
       const x0 = cx - boxW / 2;
@@ -1061,6 +1286,7 @@
     if (activeMode === 'shoulder') res = computeShoulder(g);
     else if (activeMode === 'curve') res = computeCurve(g);
     else if (activeMode === 'sock') res = computeSock(g);
+    else if (activeMode === 'hood') res = computeHood(g);
     else res = computeTaper(g);
 
     lastResult = res;
@@ -1651,13 +1877,18 @@
       'taper-start', 'taper-end', 'taper-length', 'taper-start-rc',
       'shoulder-width', 'shoulder-drop', 'shoulder-start-rc',
       'curve-width', 'curve-height', 'curve-start-rc',
-      'sock-foot-len', 'sock-foot-circ', 'sock-leg', 'sock-cuff', 'sock-ease'
+      'sock-foot-len', 'sock-foot-circ', 'sock-leg', 'sock-cuff', 'sock-ease',
+      'hood-head-circ', 'hood-head-height', 'hood-neck', 'hood-face', 'hood-ease'
     ].forEach(id => {
       const el = document.getElementById(id);
       if (el) el.addEventListener('input', () => {
         if (id === 'sock-foot-len' || id === 'sock-foot-circ') {
           const sz = document.getElementById('sock-size');
           if (sz) sz.value = 'custom';
+        }
+        if (id === 'hood-head-circ' || id === 'hood-head-height' || id === 'hood-neck' || id === 'hood-face') {
+          const hz = document.getElementById('hood-size');
+          if (hz) hz.value = 'custom';
         }
         recalculate();
       });
@@ -1683,6 +1914,22 @@
     const sockStartEl = document.getElementById('sock-start-from');
     if (sockStartEl) sockStartEl.addEventListener('change', recalculate);
 
+    const hoodSizeEl = document.getElementById('hood-size');
+    if (hoodSizeEl) {
+      hoodSizeEl.addEventListener('change', () => {
+        const preset = window.HoodPlan && window.HoodPlan.HEAD_SIZES[hoodSizeEl.value];
+        if (preset) {
+          document.getElementById('hood-head-circ').value = String(preset[0]);
+          document.getElementById('hood-head-height').value = String(preset[1]);
+          document.getElementById('hood-neck').value = String(preset[2]);
+          document.getElementById('hood-face').value = String(preset[3]);
+        }
+        recalculate();
+      });
+    }
+    const hoodMethodEl = document.getElementById('hood-method');
+    if (hoodMethodEl) hoodMethodEl.addEventListener('change', recalculate);
+
     document.getElementById('btn-reset-progress').addEventListener('click', () => {
       if (!lastResult) return;
       for (const r of lastResult.rows) delete checkedMap[r.key];
@@ -1690,7 +1937,7 @@
       renderScheduleTable(lastResult);
     });
 
-    // Global keyboard shortcuts (?, Esc, 1/2/3/4)
+    // Global keyboard shortcuts (?, Esc, 1/2/3/4/5)
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && helpCtrl && helpCtrl.isOpen()) {
         helpCtrl.closeModal();
@@ -1704,10 +1951,12 @@
       } else if (e.key === '1') {
         selectMode('sock');
       } else if (e.key === '2') {
-        selectMode('taper');
+        selectMode('hood');
       } else if (e.key === '3') {
-        selectMode('shoulder');
+        selectMode('taper');
       } else if (e.key === '4') {
+        selectMode('shoulder');
+      } else if (e.key === '5') {
         selectMode('curve');
       }
     });
@@ -1743,7 +1992,7 @@
     let initialMode = null;
     try {
       const m = (new URLSearchParams(window.location.search).get('mode') || '').toLowerCase();
-      if (['taper', 'shoulder', 'curve', 'sock'].includes(m)) initialMode = m;
+      if (['sock', 'hood', 'taper', 'shoulder', 'curve'].includes(m)) initialMode = m;
     } catch (e) {}
 
     applyLanguage(savedLang, false);

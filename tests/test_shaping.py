@@ -186,6 +186,23 @@ def run_suite() -> int:
             page.click("#glossary-close")
             page.wait_for_timeout(200)
 
+            # 6b. Hood (Balaclava) tab: bottom-up & side-to-side + size presets
+            page.click(".mode-tab[data-mode='hood']")
+            page.wait_for_timeout(120)
+            assert page.is_visible("#panel-hood"), "Hood panel should be visible"
+            assert "bottom-up" in page.inner_text("#bed-range-note")
+            bu_rows = page.locator("#rc-tbody tr").count()
+            assert bu_rows >= 30, f"Expected >= 30 rows for bottom-up hood, got {bu_rows}"
+            assert "FACE" in page.locator("#svg-stage svg").text_content()
+            page.select_option("#hood-size", "L")
+            page.wait_for_timeout(100)
+            assert page.input_value("#hood-head-circ") == "60"
+            page.select_option("#hood-method", "side-to-side")
+            page.wait_for_timeout(120)
+            assert "side-to-side" in page.inner_text("#bed-range-note")
+            assert "FACE EDGE" in page.locator("#svg-stage svg").text_content()
+            print(f"[PASS] Hood tab ({page.inner_text('#summary-chip')!r}, bottom-up {bu_rows} rows & side-to-side)")
+
             # 7. EN / PL toggle & embedded mode (?embed=1) postMessage sync
             page.click("#lang-toggle-btn")
             page.wait_for_timeout(100)
@@ -195,15 +212,15 @@ def run_suite() -> int:
             page.wait_for_timeout(100)
             assert "Copy" in page.inner_text("#btn-copy-schedule")
 
-            page.goto(f"http://127.0.0.1:{port}/index.html?mode=sock&embed=1", wait_until="networkidle")
+            page.goto(f"http://127.0.0.1:{port}/index.html?mode=hood&embed=1", wait_until="networkidle")
             assert page.evaluate("() => document.documentElement.getAttribute('data-embed') === 'true'")
-            assert page.locator(".mode-tab[data-mode='sock']").evaluate("el => el.classList.contains('active')"), "?mode=sock should activate Sock tab on load"
-            assert page.is_visible("#panel-sock"), "?mode=sock should show Sock panel on load"
+            assert page.locator(".mode-tab[data-mode='hood']").evaluate("el => el.classList.contains('active')"), "?mode=hood should activate Hood tab on load"
+            assert page.is_visible("#panel-hood"), "?mode=hood should show Hood panel on load"
             assert page.is_visible("#btn-help"), "Footer Help button should stay visible in embed mode"
             page.evaluate("() => window.postMessage({ type: 'lang-change', lang: 'pl' }, '*')")
             page.wait_for_timeout(100)
             assert "Kopiuj" in page.inner_text("#btn-copy-schedule")
-            print("[PASS] EN / PL bilingual, ?mode=sock deep link, footer Help & embedded hub postMessage sync")
+            print("[PASS] EN / PL bilingual, ?mode=hood deep link, footer Help & embedded hub postMessage sync")
 
             if page_errors:
                 failures.append(f"Page errors: {page_errors}")

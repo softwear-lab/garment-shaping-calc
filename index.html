@@ -31,7 +31,7 @@
   </script>
 
   <link rel="stylesheet" href="tokens.css?v=1">
-  <link rel="stylesheet" href="style.css?v=9">
+  <link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
   <div class="app-container">
@@ -94,6 +94,7 @@
             <div class="group-heading" data-i18n="modeHeading">Shaping Mode</div>
             <div class="mode-tabs" role="tablist" aria-label="Shaping mode">
               <button type="button" class="mode-tab active" data-mode="sock" role="tab" aria-selected="true" data-i18n="tabSock">Sock</button>
+              <button type="button" class="mode-tab" data-mode="hood" role="tab" aria-selected="false" data-i18n="tabHood">Hood</button>
               <button type="button" class="mode-tab" data-mode="taper" role="tab" aria-selected="false" data-i18n="tabTaper">Taper</button>
               <button type="button" class="mode-tab" data-mode="shoulder" role="tab" aria-selected="false" data-i18n="tabShoulder">Shoulder</button>
               <button type="button" class="mode-tab" data-mode="curve" role="tab" aria-selected="false" data-i18n="tabCurve">Curve</button>
@@ -249,6 +250,56 @@
               <span data-i18n="sockEase">Negative ease (%)</span>
               <input type="number" id="sock-ease" value="13" min="0" max="25" step="1">
             </label>
+          </section>
+
+          <!-- Panel E: Hood / Balaclava Shaping Inputs -->
+          <section class="sidebar-group mode-panel hidden" id="panel-hood">
+            <div class="group-heading label-with-tip">
+              <span data-i18n="hoodInputs">Hood / Balaclava (KH-930)</span>
+              <span class="sl-tip" tabindex="0" data-tip-i18n="tipHood" data-tip="Single-bed Brother KH-930 balaclava: Bottom-up (1-piece with face opening & crown decreases) or Side-to-side (H cam short-row crown, single back seam). Hood inputs are always in cm.">?</span>
+            </div>
+            <label class="num-field">
+              <span data-i18n="hoodMethod">Method</span>
+              <select id="hood-method">
+                <option value="bottom-up" selected data-i18n="hoodBottomUp">Bottom-up (1-piece)</option>
+                <option value="side-to-side" data-i18n="hoodSideToSide">Side-to-side (H cam)</option>
+              </select>
+            </label>
+            <div class="two-col-inputs">
+              <label class="num-field">
+                <span data-i18n="hoodSize">Head size</span>
+                <select id="hood-size">
+                  <option value="S">S (54 cm)</option>
+                  <option value="M" selected>M (57 cm)</option>
+                  <option value="L">L (60 cm)</option>
+                  <option value="custom" data-i18n="hoodCustom">Custom</option>
+                </select>
+              </label>
+              <label class="num-field">
+                <span data-i18n="hoodEase">Negative ease (%)</span>
+                <input type="number" id="hood-ease" value="5" min="0" max="20" step="1">
+              </label>
+            </div>
+            <div class="two-col-inputs">
+              <label class="num-field">
+                <span data-i18n="hoodHeadCirc">Head circ. (cm)</span>
+                <input type="number" id="hood-head-circ" value="57" min="44" max="66" step="0.5">
+              </label>
+              <label class="num-field">
+                <span data-i18n="hoodHeadHeight">Head height (cm)</span>
+                <input type="number" id="hood-head-height" value="25" min="18" max="34" step="0.5">
+              </label>
+            </div>
+            <div class="two-col-inputs">
+              <label class="num-field">
+                <span data-i18n="hoodNeck">Neck / collar (cm)</span>
+                <input type="number" id="hood-neck" value="10" min="4" max="20" step="0.5">
+              </label>
+              <label class="num-field">
+                <span data-i18n="hoodFace">Face opening (cm)</span>
+                <input type="number" id="hood-face" value="12.5" min="8" max="18" step="0.5">
+              </label>
+            </div>
           </section>
 
         </div>
@@ -416,7 +467,7 @@
             <tbody>
               <tr><td><kbd>?</kbd></td><td data-i18n="scHelp">Open or close this Help modal</td></tr>
               <tr><td><kbd>Esc</kbd></td><td data-i18n="scEsc">Close Help modal</td></tr>
-              <tr><td><kbd>1</kbd> / <kbd>2</kbd> / <kbd>3</kbd> / <kbd>4</kbd></td><td data-i18n="scModes">Switch between Sock, Taper, Shoulder &amp; Curve tabs</td></tr>
+              <tr><td><kbd>1</kbd>–<kbd>5</kbd></td><td data-i18n="scModes">Switch between Sock, Hood, Taper, Shoulder &amp; Curve tabs</td></tr>
             </tbody>
           </table>
         </div>
@@ -447,6 +498,7 @@
   </div>
 
   <script src="sock.js?v=8"></script>
-  <script src="app.js?v=19"></script>
+  <script src="hood.js?v=1"></script>
+  <script src="app.js?v=20"></script>
 </body>
 </html>

@@ -219,9 +219,9 @@
       stsPer10: 'Oczka / 10cm',
       rowsPer10: 'Rzędy / 10cm',
       modeHeading: 'Tryb Modelowania',
-      tabTaper: 'Skos / Rękaw',
+      tabTaper: 'Skos',
       tabShoulder: 'Ramię',
-      tabCurve: 'Pacha / Dekolt',
+      tabCurve: 'Pacha',
       taperInputs: 'Rękaw / Talia / Reglan',
       startWidthCm: 'Szer. początkowa (cm)',
       endWidthCm: 'Szer. końcowa (cm)',
@@ -806,8 +806,7 @@
     };
   }
 
-  function hoodStepLabel(s, plan) {
-    const dirArrow = s.dir === 'R' ? '→' : (s.dir === 'L' ? '←' : '←→');
+  function hoodSectionLabel(section) {
     const secMap = {
       'cast-on': 'hSecCaston',
       'neck-rib': 'hSecNeckRib',
@@ -825,25 +824,27 @@
       'crown-2': 'hSecCrown2',
       'side-2': 'hSecSide2'
     };
-    const sec = t(secMap[s.section] || 'hSecNeck');
-    let text = '';
-    if (s.kind === 'caston') text = t('hCaston', { n: plan.n, needles: s.needles });
-    else if (s.kind === 'caston_side') text = t('hCastonSide', { n: plan.n, needles: s.needles });
-    else if (s.kind === 'rib_hem') text = t('hRibHem', { rows: s.rows });
-    else if (s.kind === 'plain') text = t('hPlain', { rows: s.rows, needles: s.needles });
-    else if (s.kind === 'face_bo') text = t('hFaceBo', { count: s.count, needles: s.needles });
-    else if (s.kind === 'hold_right') text = t('hHoldRight', { needles: s.needles });
-    else if (s.kind === 'cheek_dec') text = t('hCheekDec', { side: t(s.side === 'right' ? 'edgeRight' : 'edgeLeft'), needles: s.needles });
-    else if (s.kind === 'cheek_inc') text = t('hCheekInc', { side: t(s.side === 'right' ? 'edgeRight' : 'edgeLeft'), needles: s.needles });
-    else if (s.kind === 'swap_hold') text = t('hSwapHold', { rc: String(s.rc).padStart(3, '0'), release: s.releaseNeedles, hold: s.holdNeedles });
-    else if (s.kind === 'rejoin_forehead') text = t('hRejoinForehead', { count: s.count, needles: s.needles, release: s.releaseNeedles });
-    else if (s.kind === 'crown_dec') text = t('hCrownDec', { needles: s.needles });
-    else if (s.kind === 'waste_finish') text = t('hWasteFinish', { rows: s.rows, needles: s.needles });
-    else if (s.kind === 'hold_crown') text = t('hHoldCrown', { needle: s.needle });
-    else if (s.kind === 'return_crown') text = t('hReturnCrown', { needle: s.needle });
-    else if (s.kind === 'face_front') text = t('hFaceFront', { rows: s.rows, needles: s.needles });
-    else if (s.kind === 'waste_seam') text = t('hWasteSeam', { rows: s.rows, needles: s.needles });
-    return `<span class="sock-sec">${sec}</span><span class="dir-arrow" aria-hidden="true">${dirArrow}</span>${text}`;
+    return t(secMap[section] || 'hSecNeck');
+  }
+
+  function hoodStepLabel(s, plan) {
+    if (s.kind === 'caston') return t('hCaston', { n: plan.n, needles: s.needles });
+    if (s.kind === 'caston_side') return t('hCastonSide', { n: plan.n, needles: s.needles });
+    if (s.kind === 'rib_hem') return t('hRibHem', { rows: s.rows });
+    if (s.kind === 'plain') return t('hPlain', { rows: s.rows, needles: s.needles });
+    if (s.kind === 'face_bo') return t('hFaceBo', { count: s.count, needles: s.needles });
+    if (s.kind === 'hold_right') return t('hHoldRight', { needles: s.needles });
+    if (s.kind === 'cheek_dec') return t('hCheekDec', { side: t(s.side === 'right' ? 'edgeRight' : 'edgeLeft'), needles: s.needles });
+    if (s.kind === 'cheek_inc') return t('hCheekInc', { side: t(s.side === 'right' ? 'edgeRight' : 'edgeLeft'), needles: s.needles });
+    if (s.kind === 'swap_hold') return t('hSwapHold', { rc: String(s.rc).padStart(3, '0'), release: s.releaseNeedles, hold: s.holdNeedles });
+    if (s.kind === 'rejoin_forehead') return t('hRejoinForehead', { count: s.count, needles: s.needles, release: s.releaseNeedles });
+    if (s.kind === 'crown_dec') return t('hCrownDec', { needles: s.needles });
+    if (s.kind === 'waste_finish') return t('hWasteFinish', { rows: s.rows, needles: s.needles });
+    if (s.kind === 'hold_crown') return t('hHoldCrown', { needle: s.needle });
+    if (s.kind === 'return_crown') return t('hReturnCrown', { needle: s.needle });
+    if (s.kind === 'face_front') return t('hFaceFront', { rows: s.rows, needles: s.needles });
+    if (s.kind === 'waste_seam') return t('hWasteSeam', { rows: s.rows, needles: s.needles });
+    return s.kind || '';
   }
 
   function computeHood(g) {
@@ -872,7 +873,9 @@
     const rows = plan.steps.map((s, idx) => ({
       key: `hood-${method}-${idx}-${s.rc}`,
       rc: s.rc,
-      actionHtml: hoodStepLabel(s, plan),
+      sectionLabel: hoodSectionLabel(s.section),
+      dir: s.dir,
+      action: hoodStepLabel(s, plan),
       needles: s.needles || s.needle || plan.bed,
       totalSts: s.working
     }));

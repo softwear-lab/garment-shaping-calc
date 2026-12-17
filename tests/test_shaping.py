@@ -193,6 +193,7 @@ def run_suite() -> int:
             assert "bottom-up" in page.inner_text("#bed-range-note")
             bu_rows = page.locator("#rc-tbody tr").count()
             assert bu_rows >= 30, f"Expected >= 30 rows for bottom-up hood, got {bu_rows}"
+            assert "undefined" not in page.inner_text("#rc-tbody"), "Hood action text should not be undefined"
             assert "FACE" in page.locator("#svg-stage svg").text_content()
             page.select_option("#hood-size", "L")
             page.wait_for_timeout(100)

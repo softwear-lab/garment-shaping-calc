@@ -167,10 +167,12 @@
       glossaryTitle: 'Glossary & Controls',
       tabHood: 'Hood',
       hoodInputs: 'Hood / Balaclava (KH-930)',
-      tipHood: 'Single-bed Brother KH-930 balaclava: Bottom-up (1-piece with face opening & crown decreases) or Side-to-side (H cam short-row crown, single back seam). Hood inputs are always in cm.',
+      tipHood: 'Single-bed Brother KH-930 balaclava: Side-to-side (H cam), Face-to-back (heel-turn crown), 2-piece hinged (gaiter + hood), or 3-panel bonnet. Hood inputs are always in cm.',
       hoodMethod: 'Method',
-      hoodBottomUp: 'Bottom-up (1-piece)',
       hoodSideToSide: 'Side-to-side (H cam)',
+      hoodFaceToBack: 'Face-to-back (heel-turn crown)',
+      hoodHinged: '2-piece hinged (gaiter + hood)',
+      hoodThreePanel: '3-panel bonnet (center strip)',
       hoodSize: 'Head size',
       hoodCustom: 'Custom',
       hoodEase: 'Negative ease (%)',
@@ -179,39 +181,45 @@
       hoodNeck: 'Neck / collar (cm)',
       hoodFace: 'Face opening (cm)',
       hoodSummary: '{n} sts · {bed} · RC {total}',
-      hoodSubtitleBottomUp: 'Rib {rib} · neck {neck} · face {face} · upper {upper} · crown {crown} rows',
       hoodSubtitleSideToSide: 'Cheek {side} · crown wedge {wedge} ×2 · front {front} rows',
+      hoodSubtitleFaceToBack: 'Face hem {hem} · back {back} · crown turn {crown} · neck {neck} rows',
+      hoodSubtitleHinged: 'Gaiter {gaiter} ({gBed}) + hood {hood} ({bed}) rows',
+      hoodSubtitleThreePanel: 'Center strip {strip} ({stripBed}) + 2× cheek {cheek} ({sideBed})',
       hSecCaston: 'Cast-on',
-      hSecNeckRib: 'Neck rib',
+      hSecFaceHem: 'Face hem',
+      hSecHoodBack: 'Hood back',
+      hSecCrownTurn: 'Crown turn',
       hSecNeck: 'Neck',
-      hSecFace: 'Face split',
-      hSecFaceLeft: 'Face L',
-      hSecFaceRight: 'Face R',
-      hSecForehead: 'Forehead',
-      hSecUpper: 'Upper head',
-      hSecCrown: 'Crown',
+      hSecGaiter: 'Gaiter',
+      hSecHoodCap: 'Hood cap',
+      hSecCenterStrip: 'Center strip',
+      hSecSidePanels: 'Cheeks ×2',
       hSecFinish: 'Finish',
       hSecSide1: 'Cheek L',
       hSecCrown1: 'Crown L',
       hSecFaceEdge: 'Face edge',
       hSecCrown2: 'Crown R',
       hSecSide2: 'Cheek R',
-      hCaston: 'Cast on {n} sts ({needles}) with waste yarn + ravel cord, then main yarn',
       hCastonSide: 'Cast on {n} sts ({needles}, L=neck / R=crown) with waste yarn + ravel cord',
-      hRibHem: 'Neck mock-rib / folded hem (T4): knit {rows} passes — MARKER: mark start & end',
+      hCastonFace: 'Cast on {n} sts ({needles}) with waste yarn + ravel cord for face opening',
+      hFaceHem: 'Folded mock-rib hem (T4): knit {rows} passes — MARKER: mark 1st row',
+      hHangHem: 'Fold hem, hang marked 1st-row loops onto {needles}; set main tension',
       hPlain: 'Knit {rows} passes plain stockinette ({needles})',
-      hFaceBo: 'Bind off centre {count} sts ({needles}) for chin',
-      hHoldRight: 'Set carriage to H cam; push {needles} to E (hold right side)',
-      hCheekDec: 'Decrease 1 st at face edge ({side}), knit 2 passes ({needles})',
-      hCheekInc: 'Increase 1 st at face edge ({side}), knit 2 passes ({needles})',
-      hSwapHold: 'Reset RC to {rc}; push {release} to D (work), hold {hold} in E',
-      hRejoinForehead: 'E-wrap cast on {count} sts ({needles}) for forehead; return {release} to D',
-      hCrownDec: 'Decrease 1 st each side (2 sts total), knit 2 passes ({needles})',
-      hWasteFinish: 'Knit {rows} rows waste yarn ({needles}), remove; Kitchener/3-needle top + back seam',
       hHoldCrown: 'H cam: push {needle} (crown edge) to E, knit 2 passes & wrap',
       hReturnCrown: 'H cam: return {needle} to D (crown edge), knit 2 passes',
+      hHoldTurn: 'H cam: push {needle} ({edge}) to E, knit 1 pass & wrap',
+      hReturnTurn: 'H cam: return {needle} ({edge}) to D, knit 1 pass',
       hFaceFront: 'Knit {rows} passes across front face opening ({needles})',
-      hWasteSeam: 'Knit {rows} rows waste yarn ({needles}), remove; mattress-stitch center-back seam'
+      hWasteSeam: 'Knit {rows} rows waste yarn ({needles}), remove; mattress-stitch center-back seam',
+      hWasteNeck: 'Knit {rows} rows waste yarn ({needles}), remove; seam neck/chin edge',
+      hCastonGaiter: 'Piece 1 (Neck gaiter): cast on {n} sts ({needles}) with waste yarn + ravel cord',
+      hWasteGaiter: 'Knit {rows} rows waste yarn ({needles}), remove; mattress-stitch gaiter back seam',
+      hCastonHoodCap: 'Piece 2 (Hood cap, reset RC 000): cast on {n} sts ({needles})',
+      hWasteHinged: 'Knit {rows} rows waste yarn ({needles}), remove; seam back & attach to gaiter',
+      hCastonStrip: 'Panel 1 (Center strip): cast on {n} sts ({needles}) with waste yarn',
+      hWasteStrip: 'Knit {rows} rows waste yarn ({needles}), remove center strip',
+      hCastonCheek: 'Panels 2 & 3 (Cheeks ×2, reset RC 000): cast on {n} sts ({needles})',
+      hWasteCheek: 'Knit {rows} rows waste yarn ({needles}), remove; repeat 2nd cheek, seam to center strip'
     },
     pl: {
       gaugeHeading: 'Próbka Ściegu (10×10 cm)',
@@ -370,10 +378,12 @@
       glossaryTitle: 'Słownik i Przyciski',
       tabHood: 'Kaptur',
       hoodInputs: 'Kaptur / Kominiarka (KH-930)',
-      tipHood: 'Kominiarka jednołożowa Brother KH-930: Od dołu (1 część z otworem na twarz i kształtowaniem czubka) lub Bok-do-boku (rzędy skrócone H na czubku, 1 szew z tyłu). Wymiary w cm.',
+      tipHood: 'Kominiarka jednołożowa Brother KH-930: Bok-do-boku (krzywka H), Od twarzy do tyłu (pięta na czubku), 2-częściowa z kominem lub 3-panelowa. Wymiary w cm.',
       hoodMethod: 'Metoda',
-      hoodBottomUp: 'Od dołu (1 część)',
       hoodSideToSide: 'Bok-do-boku (krzywka H)',
+      hoodFaceToBack: 'Od twarzy do tyłu (czubek H)',
+      hoodHinged: '2-częściowa (komin + kaptur)',
+      hoodThreePanel: '3-panelowa (środkowy pas)',
       hoodSize: 'Rozmiar głowy',
       hoodCustom: 'Własny',
       hoodEase: 'Luz ujemny (%)',
@@ -382,39 +392,45 @@
       hoodNeck: 'Szyja / kołnierz (cm)',
       hoodFace: 'Otwór twarzy (cm)',
       hoodSummary: '{n} ocz. · {bed} · RC {total}',
-      hoodSubtitleBottomUp: 'Ściągacz {rib} · szyja {neck} · twarz {face} · góra {upper} · czubek {crown} rz.',
       hoodSubtitleSideToSide: 'Policzek {side} · klin czubka {wedge} ×2 · przód {front} rz.',
+      hoodSubtitleFaceToBack: 'Lamówka {hem} · tył {back} · czubek H {crown} · szyja {neck} rz.',
+      hoodSubtitleHinged: 'Komin {gaiter} ({gBed}) + kaptur {hood} ({bed}) rz.',
+      hoodSubtitleThreePanel: 'Środkowy pas {strip} ({stripBed}) + 2× policzek {cheek} ({sideBed})',
       hSecCaston: 'Nabieranie',
-      hSecNeckRib: 'Ściągacz',
+      hSecFaceHem: 'Lamówka',
+      hSecHoodBack: 'Tył kaptura',
+      hSecCrownTurn: 'Czubek H',
       hSecNeck: 'Szyja',
-      hSecFace: 'Podział',
-      hSecFaceLeft: 'Twarz L',
-      hSecFaceRight: 'Twarz P',
-      hSecForehead: 'Czoło',
-      hSecUpper: 'Góra głowy',
-      hSecCrown: 'Czubek',
+      hSecGaiter: 'Komin',
+      hSecHoodCap: 'Kaptur',
+      hSecCenterStrip: 'Pas środkowy',
+      hSecSidePanels: 'Policzki ×2',
       hSecFinish: 'Wykończenie',
       hSecSide1: 'Policzek L',
       hSecCrown1: 'Czubek L',
       hSecFaceEdge: 'Krawędź tw.',
       hSecCrown2: 'Czubek P',
       hSecSide2: 'Policzek P',
-      hCaston: 'Nabierz {n} ocz. ({needles}) włóczką pomocniczą + nitką do prucia, potem główną',
       hCastonSide: 'Nabierz {n} ocz. ({needles}, L=szyja / R=czubek) włóczką pomocniczą + nitką do prucia',
-      hRibHem: 'Fałszywy ściągacz / podwinięcie (T4): przerób {rows} przejść — ZNACZNIK: początek i koniec',
+      hCastonFace: 'Nabierz {n} ocz. ({needles}) włóczką pomocniczą + nitką do prucia na otwór twarzy',
+      hFaceHem: 'Podwinięty fałszywy ściągacz (T4): przerób {rows} przejść — ZNACZNIK: 1. rząd',
+      hHangHem: 'Złóż lamówkę, zawieś oczka 1. rzędu na {needles}; ustaw główne naprężenie',
       hPlain: 'Przerób {rows} przejść ściegiem gładkim ({needles})',
-      hFaceBo: 'Zamknij środkowe {count} ocz. ({needles}) na brodę',
-      hHoldRight: 'Ustaw sanki na krzywkę H; wysuń {needles} do E (trzymaj prawą stronę)',
-      hCheekDec: 'Odejmij 1 ocz. przy krawędzi twarzy ({side}), przerób 2 przejścia ({needles})',
-      hCheekInc: 'Dodaj 1 ocz. przy krawędzi twarzy ({side}), przerób 2 przejścia ({needles})',
-      hSwapHold: 'Wyzeruj RC na {rc}; wsuń {release} do D (praca), wysuń {hold} do E',
-      hRejoinForehead: 'Nabierz {count} ocz. ({needles}) na czoło (owijanie); przywróć {release} do D',
-      hCrownDec: 'Odejmij po 1 ocz. z obu stron (2 ocz.), przerób 2 przejścia ({needles})',
-      hWasteFinish: 'Przerób {rows} rz. włóczką pomocniczą ({needles}), zdejmij; zszyj górę i tył',
       hHoldCrown: 'Krzywka H: wysuń {needle} (czubek) do E, przerób 2 przejścia i owiń',
       hReturnCrown: 'Krzywka H: przywróć {needle} do D (czubek), przerób 2 przejścia',
+      hHoldTurn: 'Krzywka H: wysuń {needle} ({edge}) do E, przerób 1 przejście i owiń',
+      hReturnTurn: 'Krzywka H: przywróć {needle} ({edge}) do D, przerób 1 przejście',
       hFaceFront: 'Przerób {rows} przejść wzdłuż przedniego otworu twarzy ({needles})',
-      hWasteSeam: 'Przerób {rows} rz. włóczką pomocniczą ({needles}), zdejmij; zszyj szew z tyłu'
+      hWasteSeam: 'Przerób {rows} rz. włóczką pomocniczą ({needles}), zdejmij; zszyj szew z tyłu',
+      hWasteNeck: 'Przerób {rows} rz. włóczką pomocniczą ({needles}), zdejmij; zszyj brzeg szyi',
+      hCastonGaiter: 'Część 1 (Komin): nabierz {n} ocz. ({needles}) włóczką pomocniczą + nitką do prucia',
+      hWasteGaiter: 'Przerób {rows} rz. włóczką pomocniczą ({needles}), zdejmij; zszyj szew z tyłu komina',
+      hCastonHoodCap: 'Część 2 (Kaptur, wyzeruj RC 000): nabierz {n} ocz. ({needles})',
+      hWasteHinged: 'Przerób {rows} rz. włóczką pomocniczą ({needles}), zdejmij; zszyj tył i przyszyj do komina',
+      hCastonStrip: 'Panel 1 (Środkowy pas): nabierz {n} ocz. ({needles}) włóczką pomocniczą',
+      hWasteStrip: 'Przerób {rows} rz. włóczką pomocniczą ({needles}), zdejmij środkowy pas',
+      hCastonCheek: 'Panele 2 i 3 (Policzki ×2, wyzeruj RC 000): nabierz {n} ocz. ({needles})',
+      hWasteCheek: 'Przerób {rows} rz. włóczką pomocniczą ({needles}), zdejmij; powtórz 2. policzek, zszyj z pasem'
     }
   };
 
@@ -809,14 +825,14 @@
   function hoodSectionLabel(section) {
     const secMap = {
       'cast-on': 'hSecCaston',
-      'neck-rib': 'hSecNeckRib',
+      'face-hem': 'hSecFaceHem',
+      'hood-back': 'hSecHoodBack',
+      'crown-turn': 'hSecCrownTurn',
       neck: 'hSecNeck',
-      face: 'hSecFace',
-      'face-left': 'hSecFaceLeft',
-      'face-right': 'hSecFaceRight',
-      forehead: 'hSecForehead',
-      upper: 'hSecUpper',
-      crown: 'hSecCrown',
+      gaiter: 'hSecGaiter',
+      'hood-cap': 'hSecHoodCap',
+      'center-strip': 'hSecCenterStrip',
+      'side-panels': 'hSecSidePanels',
       finish: 'hSecFinish',
       'side-1': 'hSecSide1',
       'crown-1': 'hSecCrown1',
@@ -828,28 +844,33 @@
   }
 
   function hoodStepLabel(s, plan) {
-    if (s.kind === 'caston') return t('hCaston', { n: plan.n, needles: s.needles });
     if (s.kind === 'caston_side') return t('hCastonSide', { n: plan.n, needles: s.needles });
-    if (s.kind === 'rib_hem') return t('hRibHem', { rows: s.rows });
+    if (s.kind === 'caston_face') return t('hCastonFace', { n: s.working, needles: s.needles });
+    if (s.kind === 'face_hem') return t('hFaceHem', { rows: s.rows });
+    if (s.kind === 'hang_hem') return t('hHangHem', { needles: s.needles });
     if (s.kind === 'plain') return t('hPlain', { rows: s.rows, needles: s.needles });
-    if (s.kind === 'face_bo') return t('hFaceBo', { count: s.count, needles: s.needles });
-    if (s.kind === 'hold_right') return t('hHoldRight', { needles: s.needles });
-    if (s.kind === 'cheek_dec') return t('hCheekDec', { side: t(s.side === 'right' ? 'edgeRight' : 'edgeLeft'), needles: s.needles });
-    if (s.kind === 'cheek_inc') return t('hCheekInc', { side: t(s.side === 'right' ? 'edgeRight' : 'edgeLeft'), needles: s.needles });
-    if (s.kind === 'swap_hold') return t('hSwapHold', { rc: String(s.rc).padStart(3, '0'), release: s.releaseNeedles, hold: s.holdNeedles });
-    if (s.kind === 'rejoin_forehead') return t('hRejoinForehead', { count: s.count, needles: s.needles, release: s.releaseNeedles });
-    if (s.kind === 'crown_dec') return t('hCrownDec', { needles: s.needles });
-    if (s.kind === 'waste_finish') return t('hWasteFinish', { rows: s.rows, needles: s.needles });
     if (s.kind === 'hold_crown') return t('hHoldCrown', { needle: s.needle });
     if (s.kind === 'return_crown') return t('hReturnCrown', { needle: s.needle });
+    if (s.kind === 'hold_turn') return t('hHoldTurn', { needle: s.needle, edge: t(s.edge === 'right' ? 'edgeRight' : 'edgeLeft') });
+    if (s.kind === 'return_turn') return t('hReturnTurn', { needle: s.needle, edge: t(s.edge === 'right' ? 'edgeRight' : 'edgeLeft') });
     if (s.kind === 'face_front') return t('hFaceFront', { rows: s.rows, needles: s.needles });
     if (s.kind === 'waste_seam') return t('hWasteSeam', { rows: s.rows, needles: s.needles });
+    if (s.kind === 'waste_neck') return t('hWasteNeck', { rows: s.rows, needles: s.needles });
+    if (s.kind === 'caston_gaiter') return t('hCastonGaiter', { n: s.working, needles: s.needles });
+    if (s.kind === 'waste_gaiter') return t('hWasteGaiter', { rows: s.rows, needles: s.needles });
+    if (s.kind === 'caston_hood_cap') return t('hCastonHoodCap', { n: s.working, needles: s.needles });
+    if (s.kind === 'waste_hinged') return t('hWasteHinged', { rows: s.rows, needles: s.needles });
+    if (s.kind === 'caston_strip') return t('hCastonStrip', { n: s.working, needles: s.needles });
+    if (s.kind === 'waste_strip') return t('hWasteStrip', { rows: s.rows, needles: s.needles });
+    if (s.kind === 'caston_cheek') return t('hCastonCheek', { n: s.working, needles: s.needles });
+    if (s.kind === 'waste_cheek') return t('hWasteCheek', { rows: s.rows, needles: s.needles });
     return s.kind || '';
   }
 
   function computeHood(g) {
     const methodEl = document.getElementById('hood-method');
-    const method = (methodEl && methodEl.value === 'side-to-side') ? 'side-to-side' : 'bottom-up';
+    const rawMethod = methodEl ? methodEl.value : 'side-to-side';
+    const method = ['side-to-side', 'face-to-back', 'hinged', 'three-panel'].includes(rawMethod) ? rawMethod : 'side-to-side';
     const sizeEl = document.getElementById('hood-size');
     const size = sizeEl ? sizeEl.value : 'M';
     const headCirc = parseFloat(document.getElementById('hood-head-circ').value) || 57;
@@ -880,14 +901,21 @@
       totalSts: s.working
     }));
 
-    const subtitle = method === 'side-to-side'
-      ? t('hoodSubtitleSideToSide', { side: plan.sideRows, wedge: plan.crownWedgeRows, front: plan.frontRows })
-      : t('hoodSubtitleBottomUp', { rib: plan.ribRows, neck: plan.neckPlainRows, face: plan.faceRows, upper: plan.upperRows, crown: plan.crownRows });
+    let subtitle;
+    if (method === 'face-to-back') {
+      subtitle = t('hoodSubtitleFaceToBack', { hem: plan.hemRows, back: plan.backRows, crown: plan.crownRows, neck: plan.neckRows });
+    } else if (method === 'hinged') {
+      subtitle = t('hoodSubtitleHinged', { gaiter: plan.gaiterTotalRows, gBed: plan.gaiterBed, hood: plan.hoodTotalRows, bed: plan.bed });
+    } else if (method === 'three-panel') {
+      subtitle = t('hoodSubtitleThreePanel', { strip: plan.stripRows, stripBed: plan.stripBed, cheek: plan.faceHemRows + plan.sideRows, sideBed: plan.sideBed });
+    } else {
+      subtitle = t('hoodSubtitleSideToSide', { side: plan.sideRows, wedge: plan.crownWedgeRows, front: plan.frontRows });
+    }
 
     return {
       mode: 'hood',
       plan,
-      maxSts: plan.n,
+      maxSts: plan.maxSts,
       bedRange: `KH ${plan.bed} (${plan.n} sts · ${method})`,
       summary: t('hoodSummary', { n: plan.n, bed: plan.bed, total: plan.totalRows }),
       subtitle,
@@ -1113,7 +1141,53 @@
     } else if (res.mode === 'hood') {
       const p = res.plan;
       const totH = botY - topY;
-      if (p.method === 'side-to-side') {
+      if (p.method === 'face-to-back') {
+        const w = 230;
+        const xL = cx - w / 2;
+        const xR = cx + w / 2;
+        const hemH = totH * 0.14;
+        const backH = totH * 0.28;
+        const crownH = totH * 0.34;
+        const yHemTop = botY - hemH;
+        const yCrown0 = yHemTop - backH;
+        const yCrown1 = yCrown0 - crownH;
+        const neckHalf = (w * (p.centre / Math.max(1, p.n))) / 2;
+        parts.push(`<rect x="${xL}" y="${topY}" width="${w}" height="${totH}" fill="${fillSoft}" stroke="${strokeAccent}" stroke-width="2" rx="4"/>`);
+        parts.push(`<line x1="${xL}" y1="${yHemTop.toFixed(1)}" x2="${xR}" y2="${yHemTop.toFixed(1)}" stroke="${strokeAccent}" stroke-width="1" stroke-dasharray="3 2"/>`);
+        const cupPts = `${xL},${yCrown0.toFixed(1)} ${(cx - neckHalf).toFixed(1)},${((yCrown0 + yCrown1) / 2).toFixed(1)} ${xL},${yCrown1.toFixed(1)} ${xR},${yCrown1.toFixed(1)} ${(cx + neckHalf).toFixed(1)},${((yCrown0 + yCrown1) / 2).toFixed(1)} ${xR},${yCrown0.toFixed(1)}`;
+        parts.push(`<polygon points="${cupPts}" fill="${strokeAccent}" fill-opacity="0.22" stroke="${strokeAccent}" stroke-width="1.4"/>`);
+        parts.push(`<text x="${cx}" y="${((yCrown0 + yCrown1) / 2 + 3).toFixed(1)}" fill="${textCol}" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" text-anchor="middle">CROWN TURN (${p.kCrown}/side)</text>`);
+        parts.push(`<text x="${cx}" y="${(botY - hemH / 2 + 3).toFixed(1)}" fill="${dimCol}" font-family="JetBrains Mono, monospace" font-size="8.5" text-anchor="middle">FACE HEM (T4 · ${p.hemRows} r)</text>`);
+        parts.push(`<text x="${cx}" y="${topY - 6}" fill="${textCol}" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" text-anchor="middle">${p.n} sts (${p.bed}) · heel-turn crown · ${p.totalRows} rows</text>`);
+      } else if (p.method === 'hinged') {
+        const w = 130;
+        const gap = 28;
+        const x1L = cx - gap / 2 - w;
+        const x2L = cx + gap / 2;
+        const gH = totH * 0.48;
+        parts.push(`<rect x="${x1L}" y="${(botY - gH).toFixed(1)}" width="${w}" height="${gH.toFixed(1)}" fill="${fillSoft}" stroke="${strokeAccent}" stroke-width="2" rx="3"/>`);
+        parts.push(`<text x="${(x1L + w / 2).toFixed(1)}" y="${(botY - gH / 2 + 3).toFixed(1)}" fill="${textCol}" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600" text-anchor="middle">1. GAITER (${p.nGaiter} sts)</text>`);
+        const yCrown = topY + 10;
+        const yNeck = botY - totH * 0.25;
+        const capPoly = `${x2L},${botY} ${x2L},${yNeck.toFixed(1)} ${(x2L + w * 0.25).toFixed(1)},${yCrown} ${(x2L + w * 0.75).toFixed(1)},${yCrown} ${x2L + w},${yNeck.toFixed(1)} ${x2L + w},${botY}`;
+        parts.push(`<polygon points="${capPoly}" fill="${fillSoft}" stroke="${strokeAccent}" stroke-width="2"/>`);
+        parts.push(`<text x="${(x2L + w / 2).toFixed(1)}" y="${(botY - 12).toFixed(1)}" fill="${textCol}" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600" text-anchor="middle">2. HOOD (${p.n} sts)</text>`);
+        parts.push(`<text x="${cx}" y="${topY - 6}" fill="${textCol}" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" text-anchor="middle">Gaiter ${p.gaiterBed} + Hood ${p.bed} · ${p.totalRows} rows</text>`);
+      } else if (p.method === 'three-panel') {
+        const stripW = 72;
+        const sideW = 86;
+        const gap = 16;
+        const xSL = cx - stripW / 2 - gap - sideW;
+        const xMid = cx - stripW / 2;
+        const xSR = cx + stripW / 2 + gap;
+        parts.push(`<rect x="${xSL}" y="${(topY + 18).toFixed(1)}" width="${sideW}" height="${(totH - 18).toFixed(1)}" fill="${fillSoft}" stroke="${strokeAccent}" stroke-width="2" rx="3"/>`);
+        parts.push(`<rect x="${xMid}" y="${topY}" width="${stripW}" height="${totH}" fill="${fillSoft}" stroke="${strokeAccent}" stroke-width="2" rx="3"/>`);
+        parts.push(`<rect x="${xSR}" y="${(topY + 18).toFixed(1)}" width="${sideW}" height="${(totH - 18).toFixed(1)}" fill="${fillSoft}" stroke="${strokeAccent}" stroke-width="2" rx="3"/>`);
+        parts.push(`<text x="${(xSL + sideW / 2).toFixed(1)}" y="${((topY + botY) / 2 + 10).toFixed(1)}" fill="${textCol}" font-family="JetBrains Mono, monospace" font-size="8.5" text-anchor="middle">CHEEK L</text>`);
+        parts.push(`<text x="${cx}" y="${((topY + botY) / 2 + 3).toFixed(1)}" fill="${textCol}" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600" text-anchor="middle">STRIP (${p.stripW})</text>`);
+        parts.push(`<text x="${(xSR + sideW / 2).toFixed(1)}" y="${((topY + botY) / 2 + 10).toFixed(1)}" fill="${textCol}" font-family="JetBrains Mono, monospace" font-size="8.5" text-anchor="middle">CHEEK R</text>`);
+        parts.push(`<text x="${cx}" y="${topY - 6}" fill="${textCol}" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" text-anchor="middle">Strip ${p.stripBed} + 2× Cheek ${p.sideBed} · ${p.totalRows} rows</text>`);
+      } else {
         const w = 230;
         const xL = cx - w / 2;
         const xR = cx + w / 2;
@@ -1126,34 +1200,6 @@
         parts.push(`<line x1="${(cx + w * 0.25).toFixed(1)}" y1="${yCrown}" x2="${cx}" y2="${(yNeck - 16).toFixed(1)}" stroke="${strokeAccent}" stroke-width="1" stroke-dasharray="2 2"/>`);
         parts.push(`<text x="${cx}" y="${topY - 6}" fill="${textCol}" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" text-anchor="middle">${p.n} sts (${p.bed}) · H-cam crown (${p.kCrown} turns ×2)</text>`);
         parts.push(`<text x="${cx}" y="${(yNeck + 18).toFixed(1)}" fill="${dimCol}" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">FACE EDGE (${p.frontRows} r) · BACK SEAM</text>`);
-      } else {
-        const fullW = 230;
-        const xL = cx - fullW / 2;
-        const xR = cx + fullW / 2;
-        const topW = fullW * (p.crownTop / Math.max(1, p.n));
-        const xTL = cx - topW / 2;
-        const xTR = cx + topW / 2;
-        const ribH = (p.ribRows / Math.max(1, p.totalRows)) * totH;
-        const neckH = (p.neckPlainRows / Math.max(1, p.totalRows)) * totH;
-        const faceH = (p.faceRows / Math.max(1, p.totalRows)) * totH;
-        const upperH = (p.upperRows / Math.max(1, p.totalRows)) * totH;
-        const yRibTop = botY - ribH;
-        const yFaceBot = yRibTop - neckH;
-        const yFaceTop = yFaceBot - faceH;
-        const yCrownBot = yFaceTop - upperH;
-        const outerPoly = `${xL},${botY} ${xL},${yCrownBot.toFixed(1)} ${xTL.toFixed(1)},${topY} ${xTR.toFixed(1)},${topY} ${xR},${yCrownBot.toFixed(1)} ${xR},${botY}`;
-        parts.push(`<polygon points="${outerPoly}" fill="${fillSoft}" stroke="${strokeAccent}" stroke-width="2"/>`);
-        parts.push(`<line x1="${xL}" y1="${yRibTop.toFixed(1)}" x2="${xR}" y2="${yRibTop.toFixed(1)}" stroke="${strokeAccent}" stroke-width="1" stroke-dasharray="3 2"/>`);
-        const faceW = fullW * (p.faceBo / Math.max(1, p.n));
-        const fL = cx - faceW / 2;
-        const fR = cx + faceW / 2;
-        const fMidY = (yFaceBot + yFaceTop) / 2;
-        const fExtra = fullW * 0.05;
-        const facePoly = `${fL.toFixed(1)},${yFaceBot.toFixed(1)} ${(fL - fExtra).toFixed(1)},${fMidY.toFixed(1)} ${fL.toFixed(1)},${yFaceTop.toFixed(1)} ${fR.toFixed(1)},${yFaceTop.toFixed(1)} ${(fR + fExtra).toFixed(1)},${fMidY.toFixed(1)} ${fR.toFixed(1)},${yFaceBot.toFixed(1)}`;
-        parts.push(`<polygon points="${facePoly}" fill="${isLight ? '#fff8fb' : '#161115'}" stroke="${strokeAccent}" stroke-width="1.5" stroke-dasharray="3 2"/>`);
-        parts.push(`<text x="${cx}" y="${(fMidY + 3).toFixed(1)}" fill="${dimCol}" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">FACE (${p.faceBo} sts)</text>`);
-        parts.push(`<text x="${cx}" y="${topY - 6}" fill="${textCol}" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" text-anchor="middle">${p.n} sts (${p.bed}) → ${p.crownTop} top · ${p.totalRows} rows</text>`);
-        parts.push(`<text x="${cx}" y="${(botY - ribH / 2 + 3).toFixed(1)}" fill="${dimCol}" font-family="JetBrains Mono, monospace" font-size="8.5" text-anchor="middle">NECK RIB (T4 · ${p.ribRows} r)</text>`);
       }
     } else {
       const boxW = 240;

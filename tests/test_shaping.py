@@ -186,7 +186,7 @@ def run_suite() -> int:
             page.click("#glossary-close")
             page.wait_for_timeout(200)
 
-            # 6b. Hood (Balaclava) tab: side-to-side + size presets
+            # 6b. Hood (Balaclava) tab: all 4 methods + size presets
             page.click(".mode-tab[data-mode='hood']")
             page.wait_for_timeout(120)
             assert page.is_visible("#panel-hood"), "Hood panel should be visible"
@@ -198,7 +198,13 @@ def run_suite() -> int:
             page.select_option("#hood-size", "L")
             page.wait_for_timeout(100)
             assert page.input_value("#hood-head-circ") == "60"
-            print(f"[PASS] Hood tab ({page.inner_text('#summary-chip')!r}, side-to-side {hood_rows} rows)")
+            for m, svg_tok in [("face-to-back", "CROWN TURN"), ("hinged", "GAITER"), ("three-panel", "CHEEK L")]:
+                page.select_option("#hood-method", m)
+                page.wait_for_timeout(100)
+                assert m in page.inner_text("#bed-range-note")
+                assert "undefined" not in page.inner_text("#rc-tbody")
+                assert svg_tok in page.locator("#svg-stage svg").text_content()
+            print(f"[PASS] Hood tab (all 4 methods verified, side-to-side {hood_rows} rows)")
 
             # 7. EN / PL toggle & embedded mode (?embed=1) postMessage sync
             page.click("#lang-toggle-btn")

@@ -19,8 +19,12 @@ CASES = [
     (28, 38, "S", "side-to-side", 5),
     (28, 38, "M", "side-to-side", 5),
     (28, 38, "L", "side-to-side", 5),
-    (32, 44, "M", "side-to-side", 8),
-    (24, 32, "L", "side-to-side", 3),
+    (28, 38, "M", "face-to-back", 5),
+    (32, 44, "L", "face-to-back", 8),
+    (28, 38, "M", "hinged", 5),
+    (24, 32, "S", "hinged", 3),
+    (28, 38, "M", "three-panel", 5),
+    (32, 44, "L", "three-panel", 5),
 ]
 
 

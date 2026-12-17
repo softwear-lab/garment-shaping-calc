@@ -35,11 +35,12 @@ def run_suite() -> int:
 
             page.goto(f"http://127.0.0.1:{port}/index.html", wait_until="networkidle")
 
-            # 1. Default Taper tab renders SVG silhouette + RC table
+            # 1. Default Sock tab renders SVG silhouette + RC table
+            assert page.is_visible("#panel-sock"), "Sock panel should be visible by default"
             assert page.locator("#svg-stage svg").is_visible(), "SVG diagram should render"
             row_count = page.locator("#rc-tbody tr").count()
-            assert row_count >= 10, f"Expected >= 10 shaping rows for default sleeve taper, got {row_count}"
-            print(f"[PASS] Default Taper schedule rendered ({row_count} RC rows, {page.inner_text('#summary-chip')!r})")
+            assert row_count >= 10, f"Expected >= 10 shaping rows for default sock, got {row_count}"
+            print(f"[PASS] Default Sock schedule rendered ({row_count} RC rows, {page.inner_text('#summary-chip')!r})")
 
             # 2. Check row progress & verify persistence across reload
             page.locator("#rc-tbody tr").first.click()

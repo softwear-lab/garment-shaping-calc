@@ -327,7 +327,7 @@
   let currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
   let currentLang = 'en';
   let activeUnit = 'cm';
-  let activeMode = 'taper';
+  let activeMode = 'sock';
   let checkedMap = {};
   let lastResult = null;
 

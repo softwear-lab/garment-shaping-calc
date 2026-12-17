@@ -89,7 +89,7 @@
       helpShortcutsHeading: 'Keyboard Shortcuts',
       scHelp: 'Open or close this Help modal',
       scEsc: 'Close Help modal',
-      scModes: 'Switch between Taper, Shoulder, Curve & Sock tabs',
+      scModes: 'Switch between Sock, Taper, Shoulder & Curve tabs',
       helpMachineHeading: 'Brother KH-930 / KR-850 Tips',
       tipMachine1: '<strong>Centered Needle Bed:</strong> Needles are listed symmetrically around <code>0</code> (e.g. <code>L31–0–R31</code>) so piece tension stays balanced across the KH-930 200-needle bed.',
       tipMachine2: '<strong>Short-Row Wrapping:</strong> On Holding (<code>H</code>) cam turns, always bring needles to <code>E</code> on the side <em>opposite</em> the carriage and wrap the yarn under the first held needle to avoid holes.',
@@ -245,7 +245,7 @@
       helpShortcutsHeading: 'Skróty Klawiszowe',
       scHelp: 'Otwórz lub zamknij okno Pomocy',
       scEsc: 'Zamknij okno Pomocy',
-      scModes: 'Przełączaj zakładki Skos / Ramię / Pacha / Skarpeta',
+      scModes: 'Przełączaj zakładki Skarpeta / Skos / Ramię / Pacha',
       helpMachineHeading: 'Wskazówki Brother KH-930 / KR-850',
       tipMachine1: '<strong>Wyśrodkowanie na łożu:</strong> Igły są liczone symetrycznie wokół <code>0</code> (np. <code>L31–0–R31</code>), co zapewnia równe obciążenie łoża KH-930.',
       tipMachine2: '<strong>Owijanie w rzędach skróconych:</strong> Na pozycji <code>H</code> zawsze wysuwaj igły do <code>E</code> po stronie przeciwnej do sanek i owijaj pierwszą igłę, aby uniknąć dziurek.',
@@ -1702,13 +1702,13 @@
         e.preventDefault();
         if (helpCtrl) helpCtrl.toggleModal();
       } else if (e.key === '1') {
-        selectMode('taper');
-      } else if (e.key === '2') {
-        selectMode('shoulder');
-      } else if (e.key === '3') {
-        selectMode('curve');
-      } else if (e.key === '4') {
         selectMode('sock');
+      } else if (e.key === '2') {
+        selectMode('taper');
+      } else if (e.key === '3') {
+        selectMode('shoulder');
+      } else if (e.key === '4') {
+        selectMode('curve');
       }
     });
 

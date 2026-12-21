@@ -104,9 +104,8 @@
     if (bedMode === 'double') {
       const q = half / 2;
       const dbBed = `L${q}–R${q}`;
-      const cuffRows = cuffStyle === 'tubular'
-        ? 2 * Math.max(2, roundHalfUp(2 * o.cuffCm * rowsCm))
-        : evenRows(o.cuffCm * rowsCm);
+      const effectiveCuffStyle = 'tubular';
+      const cuffRows = 2 * Math.max(2, roundHalfUp(2 * o.cuffCm * rowsCm));
       const legRows = 2 * Math.max(1, roundHalfUp(Math.max(1, o.legCm - o.cuffCm) * rowsCm));
       const footLenAdj = startFrom === 'tube'
         ? Math.max(1, footLen * FOOT_LENGTH_FIT - cupDepthCm / 2)
@@ -114,13 +113,18 @@
       const footRows = 2 * Math.max(1, roundHalfUp(footLenAdj * rowsCm));
       const khRange = `KH ${dbBed}`;
       const krRange = `KR ${dbBed}`;
+      const tipQ = q - k;
+      const tipRange = `L${tipQ}–R${tipQ}`;
+      const tipWorking = n - 4 * k;
 
       if (startFrom === 'toe') {
-        steps.push({ section: 'cast-on', rc, kind: 'caston_db_toe', needles: dbBed, dir: 'R', working: n });
-        steps.push({ section: 'toe', rc, kind: 'holdhalf_db', needles: krRange, bed: 'KH', working: half });
-        steps.push(...shortRowSteps('toe', rc, 'left', half, k).map(s => Object.assign({}, s, { bed: 'KH' })));
-        rc += shortRows;
-        steps.push({ section: 'foot', rc, kind: 'releasehalf_db', needles: krRange, working: n });
+        steps.push({ section: 'cast-on', rc, kind: 'caston_db_toe', needles: tipRange, dir: 'R', working: tipWorking });
+        for (let i = 0; i < k; i++) {
+          const curQ = tipQ + (i + 1);
+          const curW = tipWorking + 4 * (i + 1);
+          steps.push({ section: 'toe', rc, kind: 'inc_toe_db', needles: `L${curQ}–R${curQ}`, rows: 4, dir: 'RL', working: curW });
+          rc += 4;
+        }
         steps.push({ section: 'foot', rc, kind: 'knit_db', rows: footRows, tension: 'T6', dir: 'RL', working: n });
         rc += footRows;
         steps.push({ section: 'heel', rc, kind: 'holdhalf_db', needles: krRange, bed: 'KH', working: half });
@@ -129,30 +133,15 @@
         steps.push({ section: 'leg', rc, kind: 'releasehalf_db', needles: krRange, working: n });
         steps.push({ section: 'leg', rc, kind: 'knit_db', rows: legRows, tension: 'T6', dir: 'RL', working: n });
         rc += legRows;
-        if (cuffStyle === 'tubular') {
-          steps.push({ section: 'cuff', rc, kind: 'knit_db', rows: cuffRows, tension: 'T4', dir: 'RL', working: n });
-          rc += cuffRows;
-          steps.push({ section: 'cuff', rc, kind: 'tophem_db', needles: dbBed, working: n });
-          steps.push({ section: 'finish', rc, kind: 'graft_start', needles: `${khRange} ↔ ${krRange}`, working: half });
-        } else {
-          steps.push({ section: 'cuff', rc, kind: 'knit_rib', rows: cuffRows, tension: 'T4', dir: 'RL', working: n });
-          rc += cuffRows;
-          steps.push({ section: 'cuff', rc, kind: 'rib_bindoff', working: n });
-          steps.push({ section: 'finish', rc, kind: 'graft_start', needles: `${khRange} ↔ ${krRange}`, working: half });
-          steps.push({ section: 'finish', rc, kind: 'seam_cuff', working: n });
-        }
+        steps.push({ section: 'cuff', rc, kind: 'knit_db', rows: cuffRows, tension: 'T4', dir: 'RL', working: n });
+        rc += cuffRows;
+        steps.push({ section: 'cuff', rc, kind: 'tophem_db', needles: dbBed, working: n });
+        steps.push({ section: 'finish', rc, kind: 'graft_start', needles: `KH ${tipRange} ↔ KR ${tipRange}`, working: tipWorking / 2 });
       } else if (startFrom === 'tube') {
-        if (cuffStyle === 'tubular') {
-          steps.push({ section: 'cast-on', rc, kind: 'caston_db_toe', needles: dbBed, dir: 'R', working: n });
-          steps.push({ section: 'cuff', rc, kind: 'knit_db', rows: cuffRows, tension: 'T4', dir: 'RL', working: n });
-          rc += cuffRows;
-          steps.push({ section: 'cuff', rc, kind: 'hem_db', needles: dbBed, working: n });
-        } else {
-          steps.push({ section: 'cast-on', rc, kind: 'caston_db', needles: dbBed, dir: 'R', working: n });
-          steps.push({ section: 'cuff', rc, kind: 'knit_rib', rows: cuffRows, tension: 'T4', dir: 'RL', working: n });
-          rc += cuffRows;
-          steps.push({ section: 'leg', rc, kind: 'tubular_start', needles: dbBed, working: n });
-        }
+        steps.push({ section: 'cast-on', rc, kind: 'caston_db_toe', needles: dbBed, dir: 'R', working: n });
+        steps.push({ section: 'cuff', rc, kind: 'knit_db', rows: cuffRows, tension: 'T4', dir: 'RL', working: n });
+        rc += cuffRows;
+        steps.push({ section: 'cuff', rc, kind: 'hem_db', needles: dbBed, working: n });
         steps.push({ section: 'leg', rc, kind: 'knit_db', rows: legRows, tension: 'T6', dir: 'RL', working: n });
         rc += legRows;
         steps.push({ section: 'heel', rc, kind: 'lifeline', needles: khRange, dir: 'L', working: half });
@@ -165,25 +154,14 @@
           steps.push({ section: 'toe', rc, kind: 'dec_toe_db', needles: `L${curQ}–R${curQ}`, rows: 4, dir: 'RL', working: remW });
           rc += 4;
         }
-        const tipQ = q - k;
-        const tipRange = `L${tipQ}–R${tipQ}`;
-        const tipWorking = n - 4 * k;
         steps.push({ section: 'finish', rc, kind: 'waste_db', rows: WASTE_ROWS, dir: 'RL', working: tipWorking });
         steps.push({ section: 'finish', rc, kind: 'graft', needles: `KH ${tipRange} ↔ KR ${tipRange}`, working: tipWorking / 2 });
         steps.push({ section: 'finish', rc, kind: 'afterthought_heel', needles: khRange, working: half });
-        if (cuffStyle === 'fnr') steps.push({ section: 'finish', rc, kind: 'seam_cuff', working: n });
       } else {
-        if (cuffStyle === 'tubular') {
-          steps.push({ section: 'cast-on', rc, kind: 'caston_db_toe', needles: dbBed, dir: 'R', working: n });
-          steps.push({ section: 'cuff', rc, kind: 'knit_db', rows: cuffRows, tension: 'T4', dir: 'RL', working: n });
-          rc += cuffRows;
-          steps.push({ section: 'cuff', rc, kind: 'hem_db', needles: dbBed, working: n });
-        } else {
-          steps.push({ section: 'cast-on', rc, kind: 'caston_db', needles: dbBed, dir: 'R', working: n });
-          steps.push({ section: 'cuff', rc, kind: 'knit_rib', rows: cuffRows, tension: 'T4', dir: 'RL', working: n });
-          rc += cuffRows;
-          steps.push({ section: 'leg', rc, kind: 'tubular_start', needles: dbBed, working: n });
-        }
+        steps.push({ section: 'cast-on', rc, kind: 'caston_db_toe', needles: dbBed, dir: 'R', working: n });
+        steps.push({ section: 'cuff', rc, kind: 'knit_db', rows: cuffRows, tension: 'T4', dir: 'RL', working: n });
+        rc += cuffRows;
+        steps.push({ section: 'cuff', rc, kind: 'hem_db', needles: dbBed, working: n });
         steps.push({ section: 'leg', rc, kind: 'knit_db', rows: legRows, tension: 'T6', dir: 'RL', working: n });
         rc += legRows;
         steps.push({ section: 'heel', rc, kind: 'holdhalf_db', needles: krRange, bed: 'KH', working: half });
@@ -192,12 +170,14 @@
         steps.push({ section: 'foot', rc, kind: 'releasehalf_db', needles: krRange, working: n });
         steps.push({ section: 'foot', rc, kind: 'knit_db', rows: footRows, tension: 'T6', dir: 'RL', working: n });
         rc += footRows;
-        steps.push({ section: 'toe', rc, kind: 'holdhalf_db', needles: krRange, bed: 'KH', working: half });
-        steps.push(...shortRowSteps('toe', rc, 'left', half, k).map(s => Object.assign({}, s, { bed: 'KH' })));
-        rc += shortRows;
-        steps.push({ section: 'finish', rc, kind: 'waste_db', rows: WASTE_ROWS, dir: 'RL', working: n });
-        steps.push({ section: 'finish', rc, kind: 'graft', needles: `${khRange} ↔ ${krRange}`, working: half });
-        if (cuffStyle === 'fnr') steps.push({ section: 'finish', rc, kind: 'seam_cuff', working: n });
+        for (let i = 0; i < k; i++) {
+          const curQ = q - (i + 1);
+          const remW = n - 4 * (i + 1);
+          steps.push({ section: 'toe', rc, kind: 'dec_toe_db', needles: `L${curQ}–R${curQ}`, rows: 4, dir: 'RL', working: remW });
+          rc += 4;
+        }
+        steps.push({ section: 'finish', rc, kind: 'waste_db', rows: WASTE_ROWS, dir: 'RL', working: tipWorking });
+        steps.push({ section: 'finish', rc, kind: 'graft', needles: `KH ${tipRange} ↔ KR ${tipRange}`, working: tipWorking / 2 });
       }
 
       const warnings = [];
@@ -207,10 +187,10 @@
       return {
         gauge: { sts10: o.sts10, rows10: o.rows10 },
         footLengthCm: footLen, footCircCm: footCirc, easePct: o.easePct,
-        legCm: o.legCm, cuffCm: o.cuffCm, bedMode, cuffStyle, heelSide: 'KH', toeSide: 'KH', instepSide: 'KR',
+        legCm: o.legCm, cuffCm: o.cuffCm, bedMode, cuffStyle: effectiveCuffStyle, heelSide: 'KH', toeSide: 'KH+KR', instepSide: 'KR',
         startFrom,
         n, half, k, centre,
-        cuffRows, legRows, heelRows: startFrom === 'tube' ? 2 : shortRows, footRows, toeRows: shortRows, totalRows: rc,
+        cuffRows, legRows, heelRows: startFrom === 'tube' ? 2 : shortRows, footRows, toeRows: 4 * k, totalRows: rc,
         bed: dbBed, soleRange: khRange, instepRange: krRange, warnings, steps
       };
     }

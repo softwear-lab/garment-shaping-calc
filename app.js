@@ -144,24 +144,17 @@
       sTopHem: 'Folded cuff hem (cuff end): hang loops of marked 1st T4 row onto the needles, knit 1 loose row (T10) & latch bind-off',
       sGraftStart: 'Remove starting ravel cord/waste yarn & Kitchener-graft the toe under the foot: {needles}',
       sSeamSimple: 'Mattress-stitch the side seam toe → cuff (align cuff marker); weave in ends',
-      sCastonDb: 'Full Needle Rib (FNR) cast-on (KH+KR {needles}, H pitch, {n} sts total): zigzag row + 3 circular cast-on rows; carriage on the right',
       sCastonDbToe: 'Tubular waste-yarn cast-on (KH+KR {needles}, H pitch, {n} sts total): ~8 passes waste yarn + ravel cord; carriage on the right',
-      sKnitRib: 'Full Needle Rib (FNR) cuff ({t}): knit {rows} passes (flat strip — MARKER: mark cuff start & end)',
-      sTubularStart: 'Switch to tubular (circular) knitting on KH+KR ({needles}): KH Left PART + KR Right P.R. (2 passes = 1 round)',
       sKnitDb: 'Tubular main yarn, {t}: knit {rows} passes ({rounds} rounds)',
       sKnitDbCuff: 'Tubular cuff ({t}): knit {rows} passes ({rounds} rounds) — MARKER: mark 1st T4 round (cuff start) to hang hem later',
       sHemDb: 'Folded tubular hem (cuff end): fold cuff, hang marked 1st T4 round loops onto KH & KR ({needles}), remove waste yarn; set T6 (seamless)',
       sTophemDb: 'Folded tubular hem (cuff end): fold cuff, hang marked 1st T4 round loops onto KH & KR ({needles}), knit 1 loose round (T10) & latch bind-off (seamless)',
-      sRibBindoff: 'Cuff end: stretchy latch-tool bind-off across all stitches (MARKER: cuff end)',
-      sSeamCuff: 'Mattress-stitch the short FNR cuff side seam (~{cuffCm} cm); weave in ends',
-      sockCuffStyle: 'Double-bed cuff',
-      sockCuffFnr: 'FNR rib (sew cuff)',
-      sockCuffTubular: 'Tubular folded (seamless)',
       sHoldHalfDb: 'Set {otherBed} to slip both ways (holds {needles}); set {bed} cam to H for short rows',
       sReleaseHalfDb: 'Re-engage tubular knitting on KH+KR (cancel H, restore circular cams) → all {n} sts in work',
       sLifeline: 'Afterthought heel marker: set KR to slip, knit 2 passes on {needles} with contrasting waste yarn / ravel cord; resume main yarn',
       sWasteDb: 'Cancel H, knit {rows} circular passes waste yarn on KH+KR ({n} sts) & release',
       sDecToeDb: 'Decrease 1 st at both edges of KH & KR (−4 sts → {needles}, outer needles to A); knit {rows} tubular passes (2 rounds)',
+      sIncToeDb: 'Increase 1 st at both edges of KH & KR (+4 sts → {needles}, bring outer needles to B & e-wrap/pick up bar); knit {rows} tubular passes (2 rounds)',
       sAfterthoughtHeel: 'Afterthought heel: pick up loops above & below waste-yarn lifeline on {needles}, remove lifeline, knit short-row heel cup (or decrease in round & graft)',
       glossaryLabel: 'Glossary',
       glossaryTitle: 'Glossary & Controls',
@@ -355,24 +348,17 @@
       sTopHem: 'Podwinięty mankiet (koniec mankietu): zawieś oczka zaznaczonego 1. rzędu T4 na igły, przerób 1 luźny rząd (T10) i zamknij szydełkiem',
       sGraftStart: 'Wyciągnij nitkę początkową / włóczkę pomocniczą i zszyj palce ściegiem Kitchener pod stopą: {needles}',
       sSeamSimple: 'Zszyj szew boczny ściegiem materacowym od palców do mankietu (wyrównaj znacznik mankietu); schowaj nitki',
-      sCastonDb: 'Nabieranie ściągacza FNR (KH+KR {needles}, podział H, {n} ocz.): rząd zygzak + 3 rzędy okrągłe; sanki po prawej',
       sCastonDbToe: 'Okrągłe nabieranie włóczką pomocniczą (KH+KR {needles}, podział H, {n} ocz.): ~8 przejść pomocniczej + nitka do prucia; sanki po prawej',
-      sKnitRib: 'Mankiet ściągaczowy FNR ({t}): przerób {rows} przejść (na płasko — ZNACZNIK: zaznacz początek i koniec mankietu)',
-      sTubularStart: 'Przełącz na dzianie okrągłe KH+KR ({needles}): KH Lewy PART + KR Prawy P.R. (2 przejścia = 1 okrążenie)',
       sKnitDb: 'Dzianie okrągłe, {t}: przerób {rows} przejść ({rounds} okrążeń)',
       sKnitDbCuff: 'Mankiet okrągły ({t}): przerób {rows} przejść ({rounds} okr.) — ZNACZNIK: zaznacz 1. okr. T4 (początek), by zawiesić lamówkę',
       sHemDb: 'Podwinięty mankiet okrągły (koniec): złóż mankiet, zawieś oczka 1. okr. T4 na KH i KR ({needles}), wypruj nitkę; ustaw T6 (bez szwu)',
       sTophemDb: 'Podwinięty mankiet okrągły (koniec): złóż mankiet, zawieś oczka 1. okr. T4 na KH i KR ({needles}), 1 luźne okr. (T10) i zamknij (bez szwu)',
-      sRibBindoff: 'Koniec mankietu: elastyczne zamknięcie szydełkiem na wszystkich oczkach (ZNACZNIK: koniec mankietu)',
-      sSeamCuff: 'Zszyj krótki szew boczny mankietu FNR (~{cuffCm} cm) ściegiem materacowym; schowaj nitki',
-      sockCuffStyle: 'Mankiet (2 łoża)',
-      sockCuffFnr: 'Ściągacz FNR (zszyj mankiet)',
-      sockCuffTubular: 'Podwinięty okrągły (bez szwu)',
       sHoldHalfDb: 'Ustaw {otherBed} na omijanie w obie strony (trzyma {needles}); ustaw {bed} na H do rzędów skróconych',
       sReleaseHalfDb: 'Przywróć dzianie okrągłe KH+KR (wyłącz H, ustaw krzywki okrągłe) → wszystkie {n} ocz. w pracy',
       sLifeline: 'Znacznik pięty afterthought: KR na omijanie, przerób 2 przejścia na {needles} kontrastową włóczką / nitką do prucia; wróć do włóczki głównej',
       sWasteDb: 'Wyłącz H, przerób {rows} przejść okrągłych włóczką pomocniczą na KH+KR ({n} ocz.) i zdejmij',
       sDecToeDb: 'Odejmij po 1 oczku po obu stronach KH i KR (−4 ocz. → {needles}, puste igły do A); przerób {rows} przejścia okrągłe (2 okr.)',
+      sIncToeDb: 'Dodaj po 1 oczku po obu stronach KH i KR (+4 ocz. → {needles}, wysuń skrajne igły do B i nawiń); przerób {rows} przejścia okrągłe (2 okr.)',
       sAfterthoughtHeel: 'Pięta afterthought: nabierz oczka nad i pod kontrastową nitką na {needles}, wyprój nitkę i wydziergaj piętę rzędami skróconymi (lub zamknij na okrągło)',
       glossaryLabel: 'Słownik',
       glossaryTitle: 'Słownik i Przyciski',
@@ -712,23 +698,19 @@
     if (kind === 'graft_start') return t('sGraftStart', { needles: s.needles });
     if (kind === 'seam') return t('sSeam');
     if (kind === 'seam_simple') return t('sSeamSimple');
-    if (kind === 'caston_db') return t('sCastonDb', { needles: s.needles, n: plan.n });
-    if (kind === 'caston_db_toe') return t('sCastonDbToe', { needles: s.needles, n: plan.n });
-    if (kind === 'knit_rib') return t('sKnitRib', { t: s.tension, rows: s.rows });
-    if (kind === 'tubular_start') return t('sTubularStart', { needles: s.needles });
+    if (kind === 'caston_db_toe') return t('sCastonDbToe', { needles: s.needles, n: s.working || plan.n });
     if (kind === 'knit_db') {
       if (s.section === 'cuff') return t('sKnitDbCuff', { t: s.tension, rows: s.rows, rounds: Math.floor(s.rows / 2) });
       return t('sKnitDb', { t: s.tension, rows: s.rows, rounds: Math.floor(s.rows / 2) });
     }
     if (kind === 'hem_db') return t('sHemDb', { needles: s.needles });
     if (kind === 'tophem_db') return t('sTophemDb', { needles: s.needles });
-    if (kind === 'rib_bindoff') return t('sRibBindoff');
-    if (kind === 'seam_cuff') return t('sSeamCuff', { cuffCm: plan.cuffCm });
     if (kind === 'holdhalf_db') return t('sHoldHalfDb', { bed: s.bed, otherBed: s.bed === 'KH' ? 'KR' : 'KH', needles: s.needles });
     if (kind === 'releasehalf_db') return t('sReleaseHalfDb', { n: plan.n });
     if (kind === 'lifeline') return t('sLifeline', { needles: s.needles });
     if (kind === 'waste_db') return t('sWasteDb', { rows: s.rows, n: s.working || plan.n });
     if (kind === 'dec_toe_db') return t('sDecToeDb', { needles: s.needles, rows: s.rows });
+    if (kind === 'inc_toe_db') return t('sIncToeDb', { needles: s.needles, rows: s.rows });
     if (kind === 'afterthought_heel') return t('sAfterthoughtHeel', { needles: s.needles });
     return kind;
   }
@@ -737,7 +719,6 @@
     const tubeOpt = document.getElementById('opt-sock-tube');
     const startEl = document.getElementById('sock-start-from');
     const heelWrap = document.getElementById('sock-heel-side-wrap');
-    const cuffWrap = document.getElementById('sock-cuff-style-wrap');
     const isDouble = bedMode === 'double';
     if (tubeOpt) {
       tubeOpt.hidden = !isDouble;
@@ -751,18 +732,12 @@
       const sel = document.getElementById('sock-heel-side');
       if (sel) sel.disabled = isDouble;
     }
-    if (cuffWrap) {
-      cuffWrap.classList.toggle('hidden', !isDouble);
-    }
   }
 
   function computeSock(g) {
     const bedEl = document.getElementById('sock-bed');
     const bedMode = (bedEl && bedEl.value === 'double') ? 'double' : 'single';
     syncSockBedUi(bedMode);
-
-    const cuffStyleEl = document.getElementById('sock-cuff-style');
-    const cuffStyle = (cuffStyleEl && cuffStyleEl.value === 'tubular') ? 'tubular' : 'fnr';
 
     const sizeSel = document.getElementById('sock-size');
     const euSize = sizeSel ? sizeSel.value : '39-40';
@@ -788,7 +763,7 @@
       heelSide,
       startFrom,
       bedMode,
-      cuffStyle
+      cuffStyle: 'tubular'
     });
 
     const rows = plan.steps.map((s, idx) => ({
@@ -802,7 +777,7 @@
     }));
 
     const bedRange = bedMode === 'double'
-      ? `KH+KR ${plan.bed} (${plan.n} sts · ${plan.half}/bed${startFrom === 'tube' ? ' · afterthought heel' : ' · heel & toe on KH'})`
+      ? `KH+KR ${plan.bed} (${plan.n} sts · ${plan.half}/bed${startFrom === 'tube' ? ' · afterthought heel' : ' · heel on KH'})`
       : `${plan.bed} (${plan.n} sts · ${plan.soleRange} heel / ${plan.instepRange} toe)`;
 
     return {
@@ -1030,8 +1005,7 @@
         parts.push(`<line x1="${xL.toFixed(1)}" y1="${yCuff.toFixed(1)}" x2="${xR.toFixed(1)}" y2="${yCuff.toFixed(1)}" stroke="${strokeAccent}" stroke-dasharray="4 2" stroke-width="1.2"/>`);
         parts.push(`<circle cx="${xR.toFixed(1)}" cy="${yCuffStart.toFixed(1)}" r="3.2" fill="${strokeAccent}"/>`);
         parts.push(`<circle cx="${xR.toFixed(1)}" cy="${yCuff.toFixed(1)}" r="3.2" fill="${strokeAccent}"/>`);
-        const cuffSvgLbl = p.cuffStyle === 'tubular' ? '◆ TUBULAR CUFF (T4) MARKERS' : '◆ FNR RIB (T4) MARKERS';
-        parts.push(`<text x="${(xR + 8).toFixed(1)}" y="${((yCuffStart + yCuff) / 2 + 3).toFixed(1)}" fill="${textCol}" font-family="JetBrains Mono, monospace" font-size="9">${cuffSvgLbl}</text>`);
+        parts.push(`<text x="${(xR + 8).toFixed(1)}" y="${((yCuffStart + yCuff) / 2 + 3).toFixed(1)}" fill="${textCol}" font-family="JetBrains Mono, monospace" font-size="9">◆ TUBULAR CUFF (T4) MARKERS</text>`);
 
         const drawDbCup = (y0, y1, label) => {
           const ym = (y0 + y1) / 2;
@@ -1047,21 +1021,32 @@
           parts.push(`<text x="${cx}" y="${(ym + 3).toFixed(1)}" fill="${textCol}" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" text-anchor="middle">${label}</text>`);
         };
 
+        const drawDbToe = (y0, y1, isInc) => {
+          const pts = isInc
+            ? [
+              `${(cx - neckHalf).toFixed(1)},${y0.toFixed(1)}`,
+              `${xL.toFixed(1)},${y1.toFixed(1)}`,
+              `${xR.toFixed(1)},${y1.toFixed(1)}`,
+              `${(cx + neckHalf).toFixed(1)},${y0.toFixed(1)}`
+            ].join(' ')
+            : [
+              `${xL.toFixed(1)},${y0.toFixed(1)}`,
+              `${(cx - neckHalf).toFixed(1)},${y1.toFixed(1)}`,
+              `${(cx + neckHalf).toFixed(1)},${y1.toFixed(1)}`,
+              `${xR.toFixed(1)},${y0.toFixed(1)}`
+            ].join(' ');
+          parts.push(`<polygon points="${pts}" fill="${strokeAccent}" fill-opacity="0.22" stroke="${strokeAccent}" stroke-width="1.4"/>`);
+          parts.push(`<text x="${cx}" y="${((y0 + y1) / 2 + 3).toFixed(1)}" fill="${textCol}" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" text-anchor="middle">${isInc ? 'TOE (INC)' : 'TOE (DEC)'}</text>`);
+        };
+
         if (p.startFrom === 'tube') {
           const yLife = (yHeel0 + yHeel1) / 2;
           parts.push(`<line x1="${xL.toFixed(1)}" y1="${yLife.toFixed(1)}" x2="${xR.toFixed(1)}" y2="${yLife.toFixed(1)}" stroke="${strokeAccent}" stroke-dasharray="5 3" stroke-width="2"/>`);
           parts.push(`<text x="${(xR + 8).toFixed(1)}" y="${(yLife + 3).toFixed(1)}" fill="${strokeAccent}" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600">← AFTERTHOUGHT HEEL (KH)</text>`);
-          const toePts = [
-            `${xL.toFixed(1)},${yToe0.toFixed(1)}`,
-            `${(cx - neckHalf).toFixed(1)},${yToe1.toFixed(1)}`,
-            `${(cx + neckHalf).toFixed(1)},${yToe1.toFixed(1)}`,
-            `${xR.toFixed(1)},${yToe0.toFixed(1)}`
-          ].join(' ');
-          parts.push(`<polygon points="${toePts}" fill="${strokeAccent}" fill-opacity="0.22" stroke="${strokeAccent}" stroke-width="1.4"/>`);
-          parts.push(`<text x="${cx}" y="${((yToe0 + yToe1) / 2 + 3).toFixed(1)}" fill="${textCol}" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" text-anchor="middle">TOE (DEC)</text>`);
+          drawDbToe(yToe0, yToe1, false);
         } else {
           drawDbCup(yHeel0, yHeel1, 'HEEL (KH)');
-          drawDbCup(yToe0, yToe1, 'TOE (KH)');
+          drawDbToe(yToe0, yToe1, p.startFrom === 'toe');
         }
 
         parts.push(`<text x="${cx}" y="${topY - 8}" fill="${textCol}" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" text-anchor="middle">KH+KR ${p.bed} (${p.n} sts tubular) · ${p.totalRows} RC passes</text>`);
@@ -1956,8 +1941,6 @@
     }
     const sockBedEl = document.getElementById('sock-bed');
     if (sockBedEl) sockBedEl.addEventListener('change', recalculate);
-    const sockCuffStyleEl = document.getElementById('sock-cuff-style');
-    if (sockCuffStyleEl) sockCuffStyleEl.addEventListener('change', recalculate);
     const sockHeelEl = document.getElementById('sock-heel-side');
     if (sockHeelEl) sockHeelEl.addEventListener('change', recalculate);
     const sockStartEl = document.getElementById('sock-start-from');

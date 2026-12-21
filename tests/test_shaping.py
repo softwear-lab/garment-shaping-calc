@@ -141,11 +141,18 @@ def run_suite() -> int:
             page.wait_for_timeout(120)
             assert "KH+KR L16–R16" in page.inner_text("#bed-range-note")
             assert page.locator("#opt-sock-tube").is_enabled(), "Tube option should be enabled in double-bed mode"
+            assert page.locator("#sock-cuff-style").count() == 0, "FNR cuff style selector should be removed"
+            assert "Folded tubular hem" in page.locator("#rc-tbody").inner_text()
+            assert "TUBULAR CUFF" in page.locator("#svg-stage svg").text_content()
+            assert "Decrease 1 st" in page.locator("#rc-tbody tr", has_text="TOE").first.inner_text()
+            assert "TOE (DEC)" in page.locator("#svg-stage svg").text_content()
 
             page.select_option("#sock-start-from", "toe")
             page.wait_for_timeout(120)
-            assert "KH" in page.locator("#rc-tbody tr", has_text="TOE").first.inner_text()
-            assert "[KH]" in page.locator("#rc-tbody tr", has_text="TOE").nth(1).inner_text()
+            assert "Increase 1 st" in page.locator("#rc-tbody tr", has_text="TOE").first.inner_text()
+            assert "TOE (INC)" in page.locator("#svg-stage svg").text_content()
+            assert "[KH]" in page.locator("#rc-tbody tr", has_text="HEEL").nth(1).inner_text()
+            assert "Folded tubular hem" in page.locator("#rc-tbody").inner_text()
 
             page.select_option("#sock-start-from", "tube")
             page.wait_for_timeout(120)
@@ -153,15 +160,7 @@ def run_suite() -> int:
             assert "AFTERTHOUGHT HEEL" in page.locator("#svg-stage svg").text_content()
             assert "TOE (DEC)" in page.locator("#svg-stage svg").text_content()
             assert "Decrease 1 st" in page.locator("#rc-tbody tr", has_text="TOE").first.inner_text()
-            assert page.is_visible("#sock-cuff-style"), "Double-bed cuff style selector should be visible"
-            assert "Mattress-stitch the short FNR cuff side seam" in page.locator("#rc-tbody").inner_text()
-
-            page.select_option("#sock-cuff-style", "tubular")
-            page.wait_for_timeout(120)
             assert "Folded tubular hem" in page.locator("#rc-tbody").inner_text()
-            assert "TUBULAR CUFF" in page.locator("#svg-stage svg").text_content()
-            page.select_option("#sock-cuff-style", "fnr")
-            page.wait_for_timeout(80)
 
             page.select_option("#sock-bed", "single")
             page.wait_for_timeout(100)

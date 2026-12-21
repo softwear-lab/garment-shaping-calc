@@ -224,6 +224,28 @@ def run_suite() -> int:
             assert "Kopiuj" in page.inner_text("#btn-copy-schedule")
             print("[PASS] EN / PL bilingual, ?mode=hood deep link, footer Help & embedded hub postMessage sync")
 
+            # 8. Yarn weight presets & automatic custom fallback
+            page.goto(f"http://127.0.0.1:{port}/index.html", wait_until="networkidle")
+            if page.inner_text("#lang-toggle-btn").strip() == "PL":
+                page.click("#lang-toggle-btn")
+                page.wait_for_timeout(100)
+            assert page.input_value("#gauge-yarn-weight") == "fingering"
+            assert "Dial T6 (cuff T4)" in page.inner_text("#metric-tension")
+            page.select_option("#gauge-yarn-weight", "sport")
+            page.wait_for_timeout(120)
+            assert page.input_value("#gauge-sts") == "25" and page.input_value("#gauge-rows") == "34"
+            assert "Dial T8 (cuff T5)" in page.inner_text("#metric-tension")
+            assert "T5:" in page.inner_text("#rc-tbody")
+            page.select_option("#gauge-yarn-weight", "worsted")
+            page.wait_for_timeout(120)
+            assert page.input_value("#gauge-sts") == "17" and page.input_value("#gauge-rows") == "24"
+            assert "EON" in page.inner_text("#metric-tension")
+            page.fill("#gauge-sts", "30")
+            page.wait_for_timeout(100)
+            assert page.input_value("#gauge-yarn-weight") == "custom"
+            assert "Custom swatch" in page.inner_text("#metric-tension")
+            print("[PASS] Yarn weight presets (Lace..Worsted EON, tension dial sync & custom fallback)")
+
             if page_errors:
                 failures.append(f"Page errors: {page_errors}")
             browser.close()
